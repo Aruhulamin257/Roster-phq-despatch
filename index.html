@@ -167,6 +167,26 @@ body{background-image:linear-gradient(180deg,rgba(30,58,138,.07),transparent 340
 .tw td.cb{background:var(--b-bg)!important;color:var(--b-tx)!important}
 .tw td.cr{background:var(--r-bg)!important;color:var(--r-tx)!important}
 .tw td.cg{background:var(--g-bg)!important;color:var(--g-tx)!important;font-size:1.08em}
+
+/* ম্যানুয়াল এন্ট্রির প্রিমিয়াম কার্ড */
+.lmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.lmh h2{margin:0!important}
+.lmb{font-size:12px;font-weight:700;padding:3px 13px;border-radius:99px;background:var(--acbg);color:var(--ac);border:1px solid var(--gd);white-space:nowrap}
+.lmc{margin-bottom:14px;padding:14px;border:2px solid transparent;border-radius:18px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--ac),var(--gd)) border-box;box-shadow:0 6px 18px rgba(16,24,40,.09)}
+.lmt{display:flex;align-items:center;gap:12px}
+.lmav{display:inline-flex;flex:none;padding:3px;border-radius:50%;background:linear-gradient(135deg,var(--gd),var(--ac))}
+.lmav img,.lmav div{border:2px solid var(--card)!important}
+.lmi{min-width:0;flex:1}
+.lmn{font-weight:700;font-size:15px;line-height:1.4}
+.lmq{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.lmty{background:var(--acbg);color:var(--ac);font-weight:700;font-size:12px;padding:3px 12px;border-radius:99px;letter-spacing:.3px}
+.lmd{background:var(--wrbg);color:var(--wr);font-weight:700;font-size:12px;padding:3px 12px;border-radius:99px}
+.lmnt{margin-top:11px;padding:8px 12px;border-radius:12px;background:var(--bg);border-left:3px solid var(--gd);color:var(--mu);font-size:13px;line-height:1.55}
+.lma{display:flex;gap:18px;margin-top:13px;padding-top:11px;border-top:1px dashed var(--bd)}
+.lma button{flex:1;padding:9px 10px;border-radius:12px;font-weight:600;font-size:13px;border:1px solid transparent}
+.lma .lme{background:var(--acbg);color:var(--ac)}
+.lma .lmx{background:rgba(185,28,28,.09);color:var(--t-ban)}
+.lmem{text-align:center;padding:22px 12px;border:1px dashed var(--bd);border-radius:16px;color:var(--mu)}
 </style></head>
 <body><main id="app"></main>
 <script type="application/json" id="data">{"start":"2026-11-06","people":[]}</script>
@@ -542,10 +562,10 @@ function leaveTab(out,sp){
   h+='<div class="row"><b>বছর:</b><select data-a="ly">'+[y-1,y,y+1].map(v=>'<option value="'+v+'"'+(v===y?' selected':'')+'>'+bn(v)+'</option>').join('')+'</select><button class="pri" data-a="xls">📥 এক্সেল (.xlsx)</button><button data-a="pdf">🖨 PDF/প্রিন্ট</button></div>';
   h+='<div class="sub">CL (Casual Leave) প্রতি সদস্যের বছরে '+bn(q)+' দিন পাওনা। অন্য ছুটির নির্দিষ্ট সংখ্যা নেই।</div><div class="row" style="margin:6px 0"><button data-a="lrole">'+(ui.lrole?'🙈 নিয়োজিত দায়িত্ব লুকান':'👁 নিয়োজিত দায়িত্ব দেখান')+'</button></div><div class="sub" style="margin-bottom:6px">এক্সেল ও PDF/প্রিন্টেও এই অবস্থা প্রযোজ্য হবে।</div><div class="card tw"><table><tr><th>নাম</th>'+(ui.lrole?'<th>নিয়োজিত দায়িত্ব</th>':'')+'<th class="hb">CL পাওনা</th><th class="hr">CL ভোগ</th><th class="hg">CL বাকি</th>'+LTS.map(t=>'<th>'+(t==='CL+PL'?'CL+PL (যুক্ত)':t)+'</th>').join('')+'<th>মোট ভোগ</th></tr>'+ps.map(p=>{const st=lvStat(p.id,y);return '<tr><td><span class="ia">'+avt(p.id,22)+'<span data-a="prof" data-id="'+p.id+'" class="lk2">'+esc(fullnm(p.id))+'</span></span></td>'+(ui.lrole?'<td class="rl">'+(p.role?esc(p.role):'—')+'</td>':'')+'<td class="cb">'+bn(q)+'</td><td class="cr">'+bn(st.clU)+'</td><td class="cg">'+(st.clRem<0?'−'+bn(-st.clRem)+' (বেশি)':bn(st.clRem))+'</td>'+LTS.map(t=>'<td>'+bn(st.c[t]||0)+'</td>').join('')+'<td><b>'+bn(st.tot)+'</b></td></tr>'}).join('')+'</table></div>';
   const endOf=l=>lspans(l).reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00'),act=ls.filter(l=>endOf(l)>=tn),ended=ls.filter(l=>endOf(l)<tn);
-  h+=prioHtml()+'<div class="row"><button data-a="lvt"'+(ui.lvl?' class="pri"':'')+'>📋 ছুটির তালিকা '+(ui.lvl?'লুকান':'দেখুন')+' ('+bn(act.length)+')</button><button data-a="lvht">🕘 ছুটির ইতিহাস '+(ui.lvh?'লুকান':'দেখুন')+' ('+bn(ended.length)+')</button>'+(editor?'<button data-a="lmt">✍ ম্যানুয়াল এন্ট্রির তালিকা '+bn(y)+' '+(ui.lmShow?'লুকান':'দেখুন')+'</button>':'')+'</div>';
+  h+=prioHtml()+'<div class="row"><button data-a="lvt"'+(ui.lvl?' class="pri"':'')+'>📋 ছুটির তালিকা '+(ui.lvl?'লুকান':'দেখুন')+' ('+bn(act.length)+')</button><button data-a="lvht">🕘 ছুটির ইতিহাস '+(ui.lvh?'লুকান':'দেখুন')+' ('+bn(ended.length)+')</button>'+(editor?'<button data-a="lmt"'+(ui.lmShow?' class="pri"':'')+'>✍ ম্যানুয়াল এন্ট্রির তালিকা '+bn(y)+' '+(ui.lmShow?'লুকান':'দেখুন')+'</button>':'')+'</div>';
   if(ui.lvl)h+='<div class="wlist">'+(act.map(l=>leaveCard(l,out,sp)).join('')||'<div class="sub">চলমান বা আসন্ন কোনো ছুটি নেই</div>')+'</div>';
   if(ui.lvh)h+='<div class="row" style="margin:6px 0"><select data-a="lvhm"><option value="">সব সদস্য</option>'+[...new Set(lvEnded(true).map(l=>l.pid))].filter(pid=>P(pid)).map(pid=>'<option value="'+pid+'"'+(ui.lvhm===pid?' selected':'')+'>'+esc(fullnm(pid))+'</option>').join('')+'</select><button class="pri" data-a="lvhp">🖨 ইতিহাস প্রিন্ট</button></div><div class="wlist">'+(lvEnded().map(l=>'<div class="cr" style="flex-wrap:wrap">'+avt(l.pid,26)+'<div class="cnm">'+esc(fullnm(l.pid))+'</div><span class="chip c3">'+esc(l.type)+'</span>'+(editor?'<button data-a="led" data-id="'+l.id+'" class="mini">✎</button><button data-a="lrm" data-id="'+l.id+'" class="mini">🗑</button>':'')+lvDet(l)+'</div>').join('')||'<div class="sub">কোনো ছুটির ইতিহাস নেই</div>')+'</div>';
-  if(editor&&ui.lmShow){const lm=(S.lvm||[]).filter(m=>m.year===y);h+='<h2>ম্যানুয়াল এন্ট্রি ('+bn(y)+')</h2>'+(lm.length?lm.map(m=>'<div class="note n2c"><span class="ia">'+avt(m.pid,22)+'<b>'+esc(fullnm(m.pid))+'</b></span> — '+esc(m.type)+' · '+bn(m.days)+' দিন'+(m.note?' · '+esc(m.note):'')+' <b data-a="lmed" data-id="'+m.id+'" class="lk">✎ এডিট</b> <b data-a="lmrm" data-id="'+m.id+'" class="lk">✕ মুছুন</b></div>').join(''):'<div class="sub">কোনো ম্যানুয়াল এন্ট্রি নেই</div>')}
+  if(editor&&ui.lmShow){const lm=(S.lvm||[]).filter(m=>m.year===y);h+='<div class="lmh"><h2>ম্যানুয়াল এন্ট্রি ('+bn(y)+')</h2><span class="lmb">মোট '+bn(lm.length)+' টি · '+bn(lm.reduce((a,m)=>a+(+m.days||0),0))+' দিন</span></div>'+(lm.length?lm.map(m=>'<div class="lmc"><div class="lmt"><span class="lmav">'+avt(m.pid,46)+'</span><div class="lmi"><div class="lmn">'+esc(fullnm(m.pid))+'</div><div class="lmq"><span class="lmty">'+esc(m.type)+'</span><span class="lmd">'+bn(m.days)+' দিন</span></div></div></div>'+(m.note?'<div class="lmnt">'+esc(m.note)+'</div>':'')+'<div class="lma"><button class="lme" data-a="lmed" data-id="'+m.id+'">✎ এডিট</button><button class="lmx" data-a="lmrm" data-id="'+m.id+'">🗑 মুছুন</button></div></div>').join(''):'<div class="lmem">কোনো ম্যানুয়াল এন্ট্রি নেই</div>')}
   return h}
 function memTab(out,sp,cur){
   const ids=memIds(),cn=counts(out,sp,cur),y=new Date().getFullYear();
@@ -778,7 +798,7 @@ document.addEventListener('click',e=>{
     lcd(){const k=b.dataset.d;ui.lc.marks[k]=!ui.lc.marks[k];render()},
     lcp(){ui.lc.m--;if(ui.lc.m<0){ui.lc.m=11;ui.lc.y--}render()},lcn(){ui.lc.m++;if(ui.lc.m>11){ui.lc.m=0;ui.lc.y++}render()},lcc(){ui.lc.marks={};render()},
     lcok(){const ks=Object.keys(ui.lc.marks).filter(k=>ui.lc.marks[k]).sort();if(ks.length){ui.ld=ui.ld||{};if(ui.lc.t==='2'){ui.ld.pf=ks[0];ui.ld.pe=ks[ks.length-1]}else{ui.ld.f=ks[0];ui.ld.e=ks[ks.length-1]}}ui.dlg=null;render()},
-    lmrm(){S.lvm=S.lvm.filter(x=>x.id!==b.dataset.id);save()},
+    lmrm(){const e=S.lvm.find(x=>x.id===b.dataset.id);if(!e)return;if(!confirm((fullnm(e.pid)||'')+' — '+e.type+' · '+bn(e.days)+' দিনের এই ম্যানুয়াল এন্ট্রিটি মুছবেন?'))return;S.lvm=S.lvm.filter(x=>x.id!==b.dataset.id);save()},
     lrm(){S.leaves=S.leaves.filter(x=>x.id!==b.dataset.id);save()},
     rmday(){delete S.day[d];save()},dayd(){ui.dlg={k:'day',d:d};render()},
     dayyes(){const g=ui.dlg,v=$('dsub').value;if(v)S.day[g.d]={id:v,reason:$('drsn').value,note:($('dnote').value||'').trim()};ui.dlg=null;save()},
@@ -1361,7 +1381,7 @@ function ntcRefresh(){try{
   const e=$('nbtn');if(e)e.innerHTML=nbtnLabel();
 }catch(e){}}
 function ntcDay(t){try{return new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'})}catch(e){return ''}}
-function ntcDayLbl(t){const d=ntcDay(t),n=Date.now();if(d===ntcDay(n))return 'আজ';if(d===ntcDay(n-864e5))return 'গতকাল';try{return new Date(t).toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+function ntcDayLbl(t){const d=ntcDay(t),n=Date.now();let w='';try{w=new Date(t).toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',weekday:'long'})}catch(e){}const sf=w?' ('+w+')':'';if(d===ntcDay(n))return 'আজ'+sf;if(d===ntcDay(n-864e5))return 'গতকাল'+sf;try{return new Date(t).toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',day:'numeric',month:'long',year:'numeric'})+sf}catch(e){return d+sf}}
 function ntcName(m){const p=pOfM(m),pf=m.prof||{};return p?fullnm(p.id):(pf.name?((pf.des||'')+(pf.rn?'/'+bn(pf.rn):'')+' '+pf.name).trim():'বিপি-'+m.bp)}
 function ntcWho(x){return (x.bps||[]).map(bp=>{const m=(MEMS||[]).find(k=>String(k.bp)===String(bp));return m?ntcName(m):'বিপি-'+bp})}
 function nboxHtml(){
@@ -1379,7 +1399,7 @@ function nboxHtml(){
       meta+='<span class="pill">'+(x.all?'সবাইকে':'নির্দিষ্টজনকে')+'</span><span class="pill dv">📱 '+bn(x.sent||0)+' ডিভাইসে</span>';
     }
     let who='';
-    if(isAdm){const w=ntcWho(x);if(w.length)who='<details><summary>👥 কাদের ডিভাইসে গেছে ('+bn(w.length)+' জন) ▾</summary><div class="who">'+w.map(n=>'<span>'+esc(n)+'</span>').join('')+'</div></details>'}
+    if(isAdm){let w=ntcWho(x),ap=false;if(!w.length&&x.kind==='a'){w=(MEMS||[]).filter(m=>m.approved&&!m.banned&&(m.fcm||[]).length).map(ntcName);ap=true}if(w.length)who='<details><summary>👥 '+(ap?'এখন নোটিফিকেশন চালু আছেন':'কাদের ডিভাইসে গেছে')+' ('+bn(w.length)+' জন) ▾</summary>'+(ap?'<div class="sub" style="margin:4px 0">অটো বার্তার সঠিক প্রাপকের তালিকা সংরক্ষিত নেই; এটি বর্তমান তালিকা, তাই হুবহু না-ও মিলতে পারে।</div>':'')+'<div class="who">'+w.map(n=>'<span>'+esc(n)+'</span>').join('')+'</div></details>'}
     list+='<div class="nc'+(au?' au':'')+(isNew?' nw':'')+'">'+(isNew?'<span class="newp">নতুন</span>':'')+'<div class="t1">'+esc(x.title||'বার্তা')+'</div><div class="t2">'+esc(x.body||'')+'</div><div class="t3">'+meta+'</div>'+who+'</div>';
   });
   if(!L.length)list='<div class="nem"><b>🔔</b>এখনো কোনো নোটিফিকেশন নেই</div>';
