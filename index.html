@@ -251,6 +251,7 @@ function norm(){
   const d={status:{},sub:{},tpl:{},manual:{},absent:{},absr:{},att:{},sent:{},notices:[],leaves:[],spov:{},spsent:{},onsent:{},auto:{on:false,thu:true,fs:true,tt:'16:00',tf:'09:00',ts:'09:00',sb:true,sd:true,tsb:'16:00',tsd:'09:00'},orders:[],sporder:[],morder:[],lvm:[],day:{},spfix:{},tk:{on:true,text:'',color:'#1e3a8a'},opts:{des:[],role:[]},holdel:{}};
   for(const k in d)if(!S[k])S[k]=d[k];
   if(!S.hol)S.hol=Object.assign({},DEFHOL);
+  (S.leaves||[]).forEach(l=>{['from','to'].forEach(k=>{if(l[k])l[k]=fixYr(l[k])});['cl','pl'].forEach(k=>{if(l[k])l[k]=l[k].map(fixYr)});if(l.ab){if(l.ab.d)l.ab.d=fixYr(l.ab.d);if(l.ab.r)l.ab.r=fixYr(l.ab.r)}});
   if(!S.start)S.start=curFri();
   if(S.holv!==2){const h=S.hol;for(let y=2026;y<=2040;y++)[['02-21','শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস'],['03-26','স্বাধীনতা দিবস'],['04-14','পহেলা বৈশাখ'],['05-01','মে দিবস'],['08-05','গণঅভ্যুত্থান দিবস'],['12-16','বিজয় দিবস'],['12-25','বড়দিন']].forEach(x=>{const k=y+'-'+x[0];if(!(k in h)&&k>=S.start)h[k]=x[1]});S.holv=2}
   S.people.forEach(p=>{if(p.sp===undefined)p.sp=false});
@@ -380,6 +381,8 @@ const initN=k=>(k==='r'||k==='h')?rosterCount():spCount();
 const MLP={r:'rN',s:'sN',h:'hN',sh:'shN'};
 const lim=k=>ui[MLP[k]]!=null?ui[MLP[k]]:initN(k);
 const retDate=l=>addD(lspans(l).reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00'),1);
+function fixYr(v){const m=/^00(\d\d)-(\d\d-\d\d)$/.exec(v||'');return m?'20'+m[1]+'-'+m[2]:v}
+function okLvDate(v){return /^20\d\d-\d\d-\d\d$/.test(v||'')}
 const lvFrom=l=>lspans(l).reduce((m,x)=>x[0]<m?x[0]:m,'9999-99-99');
 const lvSoonN=f=>days(iso(new Date()),f)-1;
 const lvSd=d=>bn(d.slice(8))+'/'+bn(d.slice(5,7));
@@ -590,6 +593,7 @@ function leaveTab(out,sp){
   const nw2=new Date(),nd=iso(nw2),hr2=nw2.getHours(),phf=l=>{if(abAct(l))return 'ab';const sp=lspans(l);if(sp.some(x=>x[0]<=nd&&x[1]>=nd))return 'on';if(hr2>=12&&sp.some(x=>addD(x[0],-1)===nd))return 'go';if(hr2<12&&sp.some(x=>addD(x[1],1)===nd))return 'ret';return null};
   const nowL=(S.leaves||[]).map(l=>({l:l,p:phf(l)})).filter(x=>x.p&&P(x.l.pid)&&!P(x.l.pid).gone),onN=new Set(nowL.filter(x=>x.p==='on').map(x=>x.l.pid)).size,lab={on:'ছুটিতে আছেন',go:'🧳 আজকে ছুটিতে যাবেন (দুপুর ১২টার পর)',ret:'🏢 আজকে হাজির হবেন (দুপুর ১২টার আগে)',ab:'⚠ গরহাজির — হাজির হননি'};
   let h='<h2>🏖 ছুটির হিসাব</h2><div class="note'+(onN?'':' n2c')+'" style="font-size:14px"><b>'+(onN?'বর্তমানে '+bn(onN)+' জন সদস্য ছুটিতে আছেন':'বর্তমানে কেউ ছুটিতে নেই')+'</b>'+(nowL.some(x=>x.p==='ab')?'<br><b style="color:#b91c1c">গরহাজির: '+bn(nowL.filter(x=>x.p==='ab').length)+' জন</b>':'')+nowL.map(x=>'<div class="ia lvi">'+avt(x.l.pid,28)+'<span><b data-a="prof" data-id="'+x.l.pid+'" class="lk2">'+esc(fullnm(x.l.pid))+'</b> — '+esc(x.l.type)+' · '+lvText(x.l)+'<br><b>'+lab[x.p]+'</b>'+(x.p==='ab'?abTxt(x.l):x.p!=='ret'?'<br><b>কর্মস্থলে হাজির: '+fd(retDate(x.l))+' ('+wkdn(retDate(x.l))+', দুপুর ১২টার আগে)</b>':'')+(editor&&x.p==='ret'?'<br><button data-a="lvab" data-id="'+x.l.id+'">❌ হাজির হননি</button>':'')+(editor&&x.p==='ab'?'<br><button class="pri" data-a="lvar" data-id="'+x.l.id+'">✅ হাজির হয়েছেন</button>':'')+'</span></div>').join('')+'</div>';
+  if(ui.lok&&Date.now()-(ui.lokT||0)<30000)h+='<div class="sent" style="margin:8px 0">'+esc(ui.lok)+'</div>';
   const upc=lvUpc().filter(l=>!nowL.some(x=>x.l.id===l.id));
   if(upc.length)h+='<div class="upl"><div class="uph"><b>📅 সামনে ছুটিতে যাবেন</b><span class="lmb">'+bn(upc.length)+' জন</span></div>'+upc.map(l=>{const f=lvFrom(l);return '<div class="upc"><span class="lmav">'+avt(l.pid,34)+'</span><div class="upi"><div class="upn" data-a="prof" data-id="'+l.pid+'">'+esc(fullnm(l.pid))+'</div><div class="upm"><span class="lmty">'+esc(l.type)+'</span><span class="upr">'+lvRng(l)+'</span></div><div class="upr">হাজির: '+fd(retDate(l))+' ('+wkdn(retDate(l))+')</div></div>'+lvBadge(f)+'</div>'}).join('')+'</div>';
   if(editor)h+=lvFormHtml();
@@ -811,22 +815,22 @@ document.addEventListener('click',e=>{
      hedsv(){const g=ui.dlg,nd=$('hedate').value,nn=$('hename').value.trim();if(!g||!nd||!nn){alert('তারিখ ও নাম দিন');return}if(nd!==g.d&&S.hol[nd]){alert('ওই তারিখে আগে থেকেই ছুটি আছে');return}if(nd!==g.d){delete S.hol[g.d];if(S.spov[g.d]){S.spov[nd]=S.spov[g.d];delete S.spov[g.d]}}S.hol[nd]=nn;if(S.holdel)delete S.holdel[nd];ui.dlg=null;save()},
      hrest(){const t=(S.holdel||{})[d];if(!t)return;if(!S.hol[d]){S.hol[d]=t.n;if(t.sp)S.spov[d]=t.sp}delete S.holdel[d];save()},
      hdef(){const y=ui.cm.y,mm=String(ui.cm.m+1).padStart(2,'0');let n=0;ANNUAL.forEach(x=>{if(x[0].slice(0,2)!==mm)return;const k=y+'-'+x[0];if(!S.hol[k]){S.hol[k]=x[1];n++}if(S.holdel)delete S.holdel[k]});if(n)save();else alert('এ মাসে ফিরিয়ে আনার মতো ডিফল্ট ছুটি নেই')},
-    ladd(){const pid=$('lp').value,ty=$('lt').value,f=$('lf').value,e2=$('le').value,pf=$('lpf').value,pe=$('lpe').value;
-      if(!pid||!f||!e2||e2<f){alert('শুরু ও শেষের তারিখ ঠিকমতো দিন');return}
+    ladd(){const pid=$('lp').value,ty=$('lt').value,f=fixYr($('lf').value),e2=fixYr($('le').value),pf=fixYr($('lpf').value),pe=fixYr($('lpe').value);
+      if(!pid||!okLvDate(f)||!okLvDate(e2)||e2<f){alert('শুরু ও শেষের তারিখ ঠিকমতো দিন (বছর ৪ অঙ্কে, যেমন ২০২৬)');return}
       const rec={id:Date.now().toString(36),pid:pid,type:ty,from:f,to:e2,note:($('ln').value||'').trim()};
-      if(ty==='CL+PL'){if(!pf||!pe||pe<pf){alert('CL+PL-এর জন্য PL-এর শুরু ও শেষের তারিখও দিন');return}rec.cl=[f,e2];rec.pl=[pf,pe];rec.from=f<pf?f:pf;rec.to=e2>pe?e2:pe}
+      if(ty==='CL+PL'){if(!okLvDate(pf)||!okLvDate(pe)||pe<pf){alert('CL+PL-এর জন্য PL-এর শুরু ও শেষের তারিখও ঠিকমতো দিন');return}rec.cl=[f,e2];rec.pl=[pf,pe];rec.from=f<pf?f:pf;rec.to=e2>pe?e2:pe}
       if(ty==='CL'||ty==='CL+PL'){const yr=+f.slice(0,4),st=lvStat(pid,yr),add=days(f,e2);if(st.clRem-add<0&&!confirm('CL পাওনা '+bn(CLQ())+' দিন। এই ছুটিতে '+bn(add-Math.max(st.clRem,0))+' দিন বেশি হয়ে যাচ্ছে। তবুও যোগ করবেন?'))return}
-      S.leaves.push(rec);ui.ld=null;save()},
+      S.leaves.push(rec);ui.lok='✔ ছুটি যোগ হয়েছে: '+fullnm(pid)+' — '+ty+' · শুরু '+fd(f)+' ('+wkdn(f)+') · শেষ '+fd(e2)+' ('+wkdn(e2)+') · '+bn(days(f,e2))+' দিন';ui.lokT=Date.now();ui.ld=null;save()},
     lmdlg(){ui.dlg={k:'lm'};render()},
-    lmyes(){const pid=$('lmp').value,yr=+$('lmy').value,ty=$('lmt').value,dy=+$('lmd').value;if(!pid||!yr||!(dy>0)){alert('সদস্য, বছর ও দিন সংখ্যা ঠিকমতো দিন');return}const rec={pid:pid,year:yr,type:ty,days:dy,note:($('lmn').value||'').trim()},ex=ui.dlg.id&&S.lvm.find(x=>x.id===ui.dlg.id);if(ex)Object.assign(ex,rec);else S.lvm.push(Object.assign({id:Date.now().toString(36)},rec));ui.dlg=null;save()},
+    lmyes(){const pid=$('lmp').value,yr=(v=>v>0&&v<100?2000+v:v)(+$('lmy').value),ty=$('lmt').value,dy=+$('lmd').value;if(!pid||!yr||!(dy>0)){alert('সদস্য, বছর ও দিন সংখ্যা ঠিকমতো দিন');return}const rec={pid:pid,year:yr,type:ty,days:dy,note:($('lmn').value||'').trim()},ex=ui.dlg.id&&S.lvm.find(x=>x.id===ui.dlg.id);if(ex)Object.assign(ex,rec);else S.lvm.push(Object.assign({id:Date.now().toString(36)},rec));ui.dlg=null;save()},
     lmed(){ui.dlg={k:'lm',id:b.dataset.id};render()},
     led(){ui.dlg={k:'le',id:b.dataset.id};render()},
     clrj(){const e=document.querySelector('[data-f="join"][data-i="'+b.dataset.i+'"]');if(e){e.value='';e.dispatchEvent(new Event('change',{bubbles:true}));b.textContent='✔ মুছে গেছে — এবার সংরক্ষণ করুন';b.disabled=true}},
     lvab(){const l=S.leaves.find(x=>x.id===b.dataset.id);if(!l)return;if(!confirm(fullnm(l.pid)+' আজ হাজির হননি — গরহাজির হিসেবে চিহ্নিত করবেন?'))return;l.ab={d:retDate(l),r:''};save()},
     lvar(){const l=S.leaves.find(x=>x.id===b.dataset.id);if(!l||!l.ab)return;l.ab.r=iso(new Date());save()},
-    lesv(){const l=S.leaves.find(x=>x.id===ui.dlg.id);if(!l)return;const ty=$('let').value,f=$('lef').value,e2=$('lee').value,pf=$('lepf').value,pe=$('lepe').value;if(!f||!e2||e2<f){alert('শুরু ও শেষের তারিখ ঠিকমতো দিন');return}
+    lesv(){const l=S.leaves.find(x=>x.id===ui.dlg.id);if(!l)return;const ty=$('let').value,f=fixYr($('lef').value),e2=fixYr($('lee').value),pf=fixYr($('lepf').value),pe=fixYr($('lepe').value);if(!okLvDate(f)||!okLvDate(e2)||e2<f){alert('শুরু ও শেষের তারিখ ঠিকমতো দিন (বছর ৪ অঙ্কে, যেমন ২০২৬)');return}
       l.pid=$('lep').value;l.type=ty;l.note=($('len').value||'').trim();delete l.cl;delete l.pl;l.from=f;l.to=e2;
-      if(ty==='CL+PL'){if(!pf||!pe||pe<pf){alert('PL-এর শুরু ও শেষের তারিখও দিন');return}l.cl=[f,e2];l.pl=[pf,pe];l.from=f<pf?f:pf;l.to=e2>pe?e2:pe}
+      if(ty==='CL+PL'){if(!okLvDate(pf)||!okLvDate(pe)||pe<pf){alert('PL-এর শুরু ও শেষের তারিখও ঠিকমতো দিন');return}l.cl=[f,e2];l.pl=[pf,pe];l.from=f<pf?f:pf;l.to=e2>pe?e2:pe}
       if($('leab')&&$('leab').checked){const ad=$('lead').value||retDate(l),ar=$('lear').value;if(ar&&ar<ad){alert('হাজির হওয়ার তারিখ গরহাজিরের শুরুর আগে হতে পারে না');return}l.ab={d:ad,r:ar||''}}else delete l.ab;
       ui.dlg=null;save()},
     lcal(){ldRead();const n=new Date();ui.lc={t:b.dataset.t,y:n.getFullYear(),m:n.getMonth(),marks:{}};ui.dlg={k:'lcal'};render()},
