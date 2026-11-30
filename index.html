@@ -197,6 +197,21 @@ body{background-image:linear-gradient(180deg,rgba(30,58,138,.07),transparent 340
 .cd .cl.oc{font-size:8.5px;font-weight:600;line-height:1.2;max-width:100%;color:var(--wr);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .cd .cl.sd{margin-top:2px;padding:0 6px;border-radius:99px;background:rgba(217,119,6,.16);color:var(--wr);font-weight:700;line-height:15px}
 .cd.we .cl.wkl{color:var(--mu)}
+
+/* আসন্ন ছুটির কমপ্যাক্ট কার্ড */
+.upl{margin:14px 0 6px}
+.uph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.uph b{font-size:15px}
+.upc{display:flex;align-items:center;gap:9px;margin-bottom:7px;padding:7px 9px;border:1.5px solid transparent;border-radius:14px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--ac),var(--gd)) border-box;box-shadow:0 2px 6px rgba(16,24,40,.07)}
+.upi{min-width:0;flex:1}
+.upn{font-weight:700;font-size:13px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.upm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:3px}
+.upr{font-size:11.5px;color:var(--mu);line-height:1.4}
+.upd{flex:none;min-width:56px;padding:5px 8px;border-radius:12px;text-align:center;color:#fff;line-height:1.1;background:linear-gradient(135deg,#3b5bdb,#1e3a8a);box-shadow:0 2px 6px rgba(30,58,138,.35)}
+.upd b{display:block;font-size:17px;font-weight:800}
+.upd small{display:block;font-size:9.5px;font-weight:600;opacity:.92}
+.upd.near{background:linear-gradient(135deg,#f59e0b,#b45309);box-shadow:0 2px 6px rgba(180,83,9,.35)}
+.upd.now{background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 2px 6px rgba(185,28,28,.35)}
 </style></head>
 <body><main id="app"></main>
 <script type="application/json" id="data">{"start":"2026-11-06","people":[]}</script>
@@ -366,6 +381,10 @@ const MLP={r:'rN',s:'sN',h:'hN',sh:'shN'};
 const lim=k=>ui[MLP[k]]!=null?ui[MLP[k]]:initN(k);
 const retDate=l=>addD(lspans(l).reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00'),1);
 const lvFrom=l=>lspans(l).reduce((m,x)=>x[0]<m?x[0]:m,'9999-99-99');
+const lvSoonN=f=>days(iso(new Date()),f)-1;
+const lvSd=d=>bn(d.slice(8))+'/'+bn(d.slice(5,7));
+const lvRng=l=>{const sp=lspans(l),f=lvFrom(l),t=sp.reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00');return lvSd(f)+' – '+lvSd(t)+' · '+bn(ltot(l))+' দিন'};
+const lvBadge=f=>{const n=lvSoonN(f),c=n<=0?' now':n<=3?' near':'';return '<div class="upd'+c+'">'+(n<=0?'<b>আজ</b><small>শুরু</small>':n===1?'<b>কাল</b><small>শুরু</small>':'<b>'+bn(n)+'</b><small>দিন পরে</small>')+'</div>'};
 const lvSoonTxt=f=>{const n=days(iso(new Date()),f)-1;return n<=0?'আজই':n===1?'আগামীকাল':bn(n)+' দিন পরে'};
 const lvUpc=()=>{const nd=iso(new Date());return (S.leaves||[]).filter(l=>lvFrom(l)>nd&&P(l.pid)&&!P(l.pid).gone).sort((a,b)=>lvFrom(a)<lvFrom(b)?-1:1)};
 
@@ -572,7 +591,7 @@ function leaveTab(out,sp){
   const nowL=(S.leaves||[]).map(l=>({l:l,p:phf(l)})).filter(x=>x.p&&P(x.l.pid)&&!P(x.l.pid).gone),onN=new Set(nowL.filter(x=>x.p==='on').map(x=>x.l.pid)).size,lab={on:'ছুটিতে আছেন',go:'🧳 আজকে ছুটিতে যাবেন (দুপুর ১২টার পর)',ret:'🏢 আজকে হাজির হবেন (দুপুর ১২টার আগে)',ab:'⚠ গরহাজির — হাজির হননি'};
   let h='<h2>🏖 ছুটির হিসাব</h2><div class="note'+(onN?'':' n2c')+'" style="font-size:14px"><b>'+(onN?'বর্তমানে '+bn(onN)+' জন সদস্য ছুটিতে আছেন':'বর্তমানে কেউ ছুটিতে নেই')+'</b>'+(nowL.some(x=>x.p==='ab')?'<br><b style="color:#b91c1c">গরহাজির: '+bn(nowL.filter(x=>x.p==='ab').length)+' জন</b>':'')+nowL.map(x=>'<div class="ia lvi">'+avt(x.l.pid,28)+'<span><b data-a="prof" data-id="'+x.l.pid+'" class="lk2">'+esc(fullnm(x.l.pid))+'</b> — '+esc(x.l.type)+' · '+lvText(x.l)+'<br><b>'+lab[x.p]+'</b>'+(x.p==='ab'?abTxt(x.l):x.p!=='ret'?'<br><b>কর্মস্থলে হাজির: '+fd(retDate(x.l))+' ('+wkdn(retDate(x.l))+', দুপুর ১২টার আগে)</b>':'')+(editor&&x.p==='ret'?'<br><button data-a="lvab" data-id="'+x.l.id+'">❌ হাজির হননি</button>':'')+(editor&&x.p==='ab'?'<br><button class="pri" data-a="lvar" data-id="'+x.l.id+'">✅ হাজির হয়েছেন</button>':'')+'</span></div>').join('')+'</div>';
   const upc=lvUpc().filter(l=>!nowL.some(x=>x.l.id===l.id));
-  if(upc.length)h+='<div class="card" style="margin-top:10px"><b>📅 সামনে ছুটিতে যাবেন ('+bn(upc.length)+' জন)</b>'+upc.map(l=>{const f=lvFrom(l);return '<div class="ia lvi">'+avt(l.pid,28)+'<span><b data-a="prof" data-id="'+l.pid+'" class="lk2">'+esc(fullnm(l.pid))+'</b> — '+esc(l.type)+' · '+lvText(l)+'<br><b>শুরু: '+fd(f)+' ('+wkdn(f)+') — '+lvSoonTxt(f)+'</b><br>কর্মস্থলে হাজির: '+fd(retDate(l))+' ('+wkdn(retDate(l))+')</span></div>'}).join('')+'</div>';
+  if(upc.length)h+='<div class="upl"><div class="uph"><b>📅 সামনে ছুটিতে যাবেন</b><span class="lmb">'+bn(upc.length)+' জন</span></div>'+upc.map(l=>{const f=lvFrom(l);return '<div class="upc"><span class="lmav">'+avt(l.pid,34)+'</span><div class="upi"><div class="upn" data-a="prof" data-id="'+l.pid+'">'+esc(fullnm(l.pid))+'</div><div class="upm"><span class="lmty">'+esc(l.type)+'</span><span class="upr">'+lvRng(l)+'</span></div><div class="upr">হাজির: '+fd(retDate(l))+' ('+wkdn(retDate(l))+')</div></div>'+lvBadge(f)+'</div>'}).join('')+'</div>';
   if(editor)h+=lvFormHtml();
   h+='<div class="row"><b>বছর:</b><select data-a="ly">'+[y-1,y,y+1].map(v=>'<option value="'+v+'"'+(v===y?' selected':'')+'>'+bn(v)+'</option>').join('')+'</select><button class="pri" data-a="xls">📥 এক্সেল (.xlsx)</button><button data-a="pdf">🖨 PDF/প্রিন্ট</button></div>';
   h+='<div class="sub">CL (Casual Leave) প্রতি সদস্যের বছরে '+bn(q)+' দিন পাওনা। অন্য ছুটির নির্দিষ্ট সংখ্যা নেই।</div><div class="row" style="margin:6px 0"><button data-a="lrole">'+(ui.lrole?'🙈 নিয়োজিত দায়িত্ব লুকান':'👁 নিয়োজিত দায়িত্ব দেখান')+'</button></div><div class="sub" style="margin-bottom:6px">এক্সেল ও PDF/প্রিন্টেও এই অবস্থা প্রযোজ্য হবে।</div><div class="card tw"><table><tr><th>নাম</th>'+(ui.lrole?'<th>নিয়োজিত দায়িত্ব</th>':'')+'<th class="hb">CL পাওনা</th><th class="hr">CL ভোগ</th><th class="hg">CL বাকি</th>'+LTS.map(t=>'<th>'+(t==='CL+PL'?'CL+PL (যুক্ত)':t)+'</th>').join('')+'<th>মোট ভোগ</th></tr>'+ps.map(p=>{const st=lvStat(p.id,y);return '<tr><td><span class="ia">'+avt(p.id,22)+'<span data-a="prof" data-id="'+p.id+'" class="lk2">'+esc(fullnm(p.id))+'</span></span></td>'+(ui.lrole?'<td class="rl">'+(p.role?esc(p.role):'—')+'</td>':'')+'<td class="cb">'+bn(q)+'</td><td class="cr">'+bn(st.clU)+'</td><td class="cg">'+(st.clRem<0?'−'+bn(-st.clRem)+' (বেশি)':bn(st.clRem))+'</td>'+LTS.map(t=>'<td>'+bn(st.c[t]||0)+'</td>').join('')+'<td><b>'+bn(st.tot)+'</b></td></tr>'}).join('')+'</table></div>';
@@ -703,7 +722,7 @@ function dlgHtml(){
     const stt=lvStat(g.id,y),lv=stt.c,lvt=stt.tot;
     const nr=out.filter(w=>w.date>=upStart()&&w.duty===g.id).slice(0,1).map(w=>fd(w.date)).join(', '),lr=out.slice().reverse().find(w=>w.date<cur&&w.duty===g.id),ns=sp.filter(x=>x.date>=td&&x.duty===g.id).slice(0,1).map(x=>fd(x.date)+' ('+x.name+')').join(', ');
     b=(okImg(p.photo)?'<img src="'+okImg(p.photo)+'" class="pp">':'<div class="pp" style="display:flex;align-items:center;justify-content:center;background:var(--acbg);font-size:52px">'+ico(p)+'</div>')+'<div class="dt" style="margin:8px 0">'+esc(p.name||'')+tg(g.id)+'</div>'+(absNow(g.id)?'<div class="note" style="color:#b91c1c;text-align:left"><b>⚠ গরহাজির: '+fd(absNow(g.id).ab.d)+' ('+wkdn(absNow(g.id).ab.d)+') থেকে — এখনো হাজির হননি</b></div>':'')
-     +(function(){return (S.leaves||[]).filter(l=>l.pid===g.id&&lspans(l).reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00')>=td).sort((a,b)=>lvFrom(a)<lvFrom(b)?-1:1).map(l=>{const f=lvFrom(l);return '<div class="note n2c" style="text-align:left"><b>'+(f<=td?'🏖 এখন ছুটিতে আছেন':'📅 সামনে ছুটিতে যাবেন ('+lvSoonTxt(f)+')')+'</b><br>'+esc(l.type)+' · '+lvText(l)+'<br>কর্মস্থলে হাজির: '+fd(retDate(l))+' ('+wkdn(retDate(l))+')</div>'}).join('')})()
+     +(function(){return (S.leaves||[]).filter(l=>l.pid===g.id&&lspans(l).reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00')>=td).sort((a,b)=>lvFrom(a)<lvFrom(b)?-1:1).map(l=>{const f=lvFrom(l);return '<div class="upc" style="text-align:left"><div class="upi"><div class="upn" style="white-space:normal;cursor:default">'+(f<=td?'🏖 এখন ছুটিতে আছেন':'📅 সামনে ছুটিতে যাবেন')+'</div><div class="upm"><span class="lmty">'+esc(l.type)+'</span><span class="upr">'+lvRng(l)+'</span></div><div class="upr">হাজির: '+fd(retDate(l))+' ('+wkdn(retDate(l))+')</div></div>'+(f>td?lvBadge(f):'')+'</div>'}).join('')})()
      +ln('পদবী',rk(g.id))+ln('নিয়োজিত দায়িত্ব',p.role)+ln('বিপি নম্বর',p.bp)+ln('লিঙ্গ',p.g==='m'?'👨 পুরুষ':p.g==='f'?'👩 মহিলা':'নির্ধারিত নয়')+ln('শাখায় যোগদান',p.join?fd(p.join):'')+ln('শাখায় সময়',sv)+ln('তদারকি অফিসার',p.sup)+(vcall()?ln('মোবাইল',p.phone):'')+(editor?ln('ইমেইল',emv(g.id)):'')
      +ln('রোস্টারে আছেন',elig(p,cur)||elig(p,nextF())?'হ্যাঁ':'না')+ln('বিশেষ ডিউটি তালিকায়',p.sp?'হ্যাঁ':'না')
      +ln('রোস্টার ডিউটি সম্পন্ন',bn(c.r)+' সপ্তাহ')+ln('দিন বেশি/কম',exTxt(c))+ln('শেষ রোস্টার ডিউটি',lr?fd(lr.date):'')+ln('পরবর্তী রোস্টার',nr)+ln('বিশেষ ডিউটি সম্পন্ন',bn(c.s)+' বার')+ln('পরবর্তী বিশেষ ডিউটি',ns)
