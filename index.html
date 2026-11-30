@@ -615,10 +615,10 @@ function leaveNote(l,imp){
   imp.spd.forEach(x=>{h+='<div class="note n2c">⭐ বিশেষ ডিউটি: '+fd(x.date)+' ('+esc(x.name)+') — <b>'+(x.duty?esc(fullnm(x.duty)):'কেউ নেই')+'</b> ডিউটি করবেন'+(editor?'<br><select data-a="spc" data-d="'+x.date+'"><option value="">বদলি: স্বয়ংক্রিয়</option>'+opt(S.spov[x.date],l.pid)+'</select>':'')+'</div>'});
   return h}
 function lvFormHtml(){const d=ui.ld||{},ps=lvIds().map(P),isC=d.type==='CL+PL',sl=(v,x)=>v===x?' selected':'';
-  return '<div class="card"><b>নতুন ছুটি যোগ করুন</b><select id="lp" class="fw">'+ps.map(p=>'<option value="'+p.id+'"'+sl(d.pid,p.id)+'>'+esc(fullnm(p.id))+'</option>').join('')+'</select><select id="lt" class="fw">'+LT.map(t=>'<option'+sl(d.type,t)+'>'+t+'</option>').join('')+'</select>'
+  return '<div class="card"><b>নতুন ছুটি যোগ করুন</b><select id="lp" class="fw">'+(d.pid===''?'<option value="" selected>— সদস্য বাছুন —</option>':'')+ps.map(p=>'<option value="'+p.id+'"'+sl(d.pid,p.id)+'>'+esc(fullnm(p.id))+'</option>').join('')+'</select><select id="lt" class="fw">'+LT.map(t=>'<option'+sl(d.type,t)+'>'+t+'</option>').join('')+'</select>'
    +'<div class="sub" id="lbl1">'+(isC?'CL-এর শুরু ও শেষের তারিখ:':'ছুটির শুরু ও শেষের তারিখ:')+'</div><div class="g"><input type="date" id="lf" value="'+esc(d.f||'')+'"><input type="date" id="le" value="'+esc(d.e||'')+'"></div><div class="row" style="margin-top:2px"><button data-a="lcal" data-t="1" class="mini">📅 ক্যালেন্ডার থেকে বাছুন</button></div>'
    +'<div id="plrow" style="display:'+(isC?'block':'none')+'"><div class="sub">PL-এর শুরু ও শেষের তারিখ:</div><div class="g"><input type="date" id="lpf" value="'+esc(d.pf||'')+'"><input type="date" id="lpe" value="'+esc(d.pe||'')+'"></div><div class="row" style="margin-top:2px"><button data-a="lcal" data-t="2" class="mini">📅 PL-এর তারিখ ক্যালেন্ডার থেকে বাছুন</button></div></div>'
-   +'<input id="ln" class="fw" placeholder="মন্তব্য (ঐচ্ছিক)" value="'+esc(d.note||'')+'"><div class="row"><button class="pri" data-a="ladd">+ ছুটি যোগ করুন</button><button data-a="lmdlg">✍ ম্যানুয়ালি ছুটি এন্ট্রি</button></div><div class="sub">CL বছরে '+bn(CLQ())+' দিন পাওনা — CL ছুটি দিলে এখান থেকে কাটা যাবে।</div></div>'}
+   +'<input id="ln" class="fw" placeholder="মন্তব্য (ঐচ্ছিক)" value="'+esc(d.note||'')+'"><div class="row"><button class="pri" data-a="ladd">+ ছুটি যোগ করুন</button><button data-a="lmdlg">✍ ম্যানুয়ালি ছুটি এন্ট্রি</button></div>'+(editor?'<div class="row"><button class="pri" data-a="lxcam">📷 আবেদনের ছবি তুলুন</button><button data-a="lxpick">🖼 গ্যালারি/PDF</button></div>'+(ui.lxm?'<div class="note" style="margin:6px 0">'+esc(ui.lxm)+'</div>':''):'')+'<div class="sub">CL বছরে '+bn(CLQ())+' দিন পাওনা — CL ছুটি দিলে এখান থেকে কাটা যাবে।</div></div>'}
 function leaveCard(l,out,sp){const imp=leaveImpact(l,out,sp),td=iso(new Date()),f=lvFrom(l),e=lvEndOf(l),ph=lvPhase(l),two=l.type==='CL+PL'&&l.cl&&l.pl,n=days(td,f)-1,cls=ph==='on'?'on':(ph==='go'||(ph==='up'&&n<=3))?'near':'up';
   const st=ph==='on'?'<b>🏖 চলছে</b><small>দিন '+bn(days(f,td))+'/'+bn(days(f,e))+'</small>':ph==='go'?'<b>🧳 আজ</b><small>যাচ্ছেন</small>':'<b>🧳 যাবেন</b><small>'+bn(n)+' দিন পরে</small>';
     return '<div class="wk lvc '+cls+'"><div class="wh"><div class="wm">'+avt(l.pid,40)+'<div class="wn"><div class="n1"><span data-a="prof" data-id="'+l.pid+'" class="lk2">'+esc(fullnm(l.pid))+'</span></div><div class="sub">শুরু: <b>'+fd(f)+' ('+wkdn(f)+')</b> · শেষ: <b>'+fd(e)+' ('+wkdn(e)+')</b>'+(two?'<br>'+lvText(l):' · মোট <b>'+bn(days(l.from,l.to))+' দিন</b>')+(l.note?' · '+esc(l.note):'')+'<br><b>কর্মস্থলে হাজির: '+fd(retDate(l))+' ('+wkdn(retDate(l))+', দুপুর ১২টার আগে)</b></div></div></div><div class="ws"><span class="chip c3">'+esc(l.type)+'</span><div class="lvst '+cls+'">'+st+'</div></div></div>'
@@ -861,7 +861,7 @@ document.addEventListener('click',e=>{
       const fin=()=>{S.leaves.push(rec);ui.lok='✔ ছুটি যোগ হয়েছে: '+fullnm(pid)+' — '+ty+' · শুরু '+fd(f)+' ('+wkdn(f)+') · শেষ '+fd(e2)+' ('+wkdn(e2)+') · '+bn(days(f,e2))+' দিন';ui.lokT=Date.now();ui.ld=null;ui.dlg=null;save()};
       if(ty==='CL'||ty==='CL+PL'){const w=clWarn(pid,f,e2);if(w){ldRead();ui.dlg={k:'clw',w:w,go:fin};render();return}}
       fin()},
-    lmdlg(){ui.dlg={k:'lm'};render()},
+    lmdlg(){ui.dlg={k:'lm'};render()},lxcam(){lxPick(true)},lxpick(){lxPick(false)},
     lmyes(){const pid=$('lmp').value,yr=(v=>v>0&&v<100?2000+v:v)(+$('lmy').value),ty=$('lmt').value,dy=+$('lmd').value;if(!pid||!yr||!(dy>0)){alert('সদস্য, বছর ও দিন সংখ্যা ঠিকমতো দিন');return}
       const nt=($('lmn').value||'').trim(),exId=ui.dlg.id,ex0=exId&&S.lvm.find(x=>x.id===exId);
       const fin=()=>{const rec={pid:pid,year:yr,type:ty,days:dy,note:nt},ex=exId&&S.lvm.find(x=>x.id===exId);if(ex)Object.assign(ex,rec);else S.lvm.push(Object.assign({id:Date.now().toString(36)},rec));ui.dlg=null;save()};
@@ -1497,6 +1497,60 @@ function nboxHtml(){
   return '<div class="nh"><div class="ni0">🔔</div><div class="nt0"><div class="nt1">নোটিফিকেশন ঘর</div><div class="nt2">'+sub+'</div></div><button data-a="dno" aria-label="বন্ধ">✕</button></div><div class="nl">'+list+(L.length>=100?'<div class="nf">সর্বশেষ ১০০টি বার্তা দেখানো হচ্ছে</div>':'')+'</div>'
 }
 // ===== নোটিফিকেশন (অ্যাডমিনের দিক) =====
+/* ===== আবেদনের ছবি থেকে ছুটি এন্ট্রি (ছবি কোথাও জমা হয় না) ===== */
+const lxD=s=>String(s||'').replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/\D/g,'');
+const lxNm=s=>String(s||'').replace(/মোঃ|মো:|মো\.|মোহাঃ|মোহা:|মোহাম্মদ|মুহাম্মদ|মোসাঃ|মোছাঃ|মোসা:|মোছা:/g,'').replace(/[\s.,:;ঃ\-_()\/।'"]/g,'').replace(/ূ/g,'ু').replace(/ী/g,'ি').replace(/[শষ]/g,'স').replace(/ণ/g,'ন');
+function lxLev(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function lxNmEq(a,b){if(!a||!b||a.length<3||b.length<3)return false;if(a===b||a.includes(b)||b.includes(a))return true;return 1-lxLev(a,b)/Math.max(a.length,b.length)>=0.8}
+function lxMsg(m,busy){ui.lxm=m||'';ui.lxb=!!busy;ldRead();render()}
+function lxPick(cam){
+  if(ui.lxb)return;
+  const inp=document.createElement('input');inp.type='file';inp.accept=cam?'image/*':'image/*,application/pdf';
+  if(cam)inp.setAttribute('capture','environment');
+  inp.style.display='none';
+  inp.onchange=()=>{const f=inp.files&&inp.files[0];window._lxin=null;if(f)lxRun(f)};
+  window._lxin=inp;inp.click()}
+function lxRead(f){return new Promise((res,rej)=>{
+  if(f.type==='application/pdf'){
+    if(f.size>9e6)return rej(new Error('PDF অনেক বড় (৯ MB এর বেশি)'));
+    const r=new FileReader();r.onload=()=>res({mime:'application/pdf',data:String(r.result).split(',')[1]});r.onerror=()=>rej(new Error('ফাইল পড়া যায়নি'));r.readAsDataURL(f);return}
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{try{const M=1800,s=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(url);res({mime:'image/jpeg',data:c.toDataURL('image/jpeg',0.85).split(',')[1]})}catch(e){rej(e)}};
+  im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('ছবি খোলা যায়নি'))};im.src=url})}
+function lxFind(r){
+  const ps=lvIds().map(P).filter(Boolean),bps=[r.bp,r.bp_alt].map(lxD).filter(x=>x.length>=6),rn=lxD(r.rank_no),nm=lxNm(r.name);
+  const sc=ps.map(p=>{const bpM=!!(p.bp&&bps.includes(lxD(p.bp))),rnM=!!(rn&&p.rn&&lxD(p.rn)===rn),nmM=lxNmEq(nm,lxNm(p.name));return{p:p,bpM:bpM,rnM:rnM,nmM:nmM,s:(bpM?4:0)+(rnM?2:0)+(nmM?2:0)}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  if(!sc.length)return{p:null,sure:false};
+  const b=sc[0],tie=sc[1]&&sc[1].s===b.s;
+  return{p:b.p,sure:!tie&&((b.bpM&&(b.rnM||b.nmM))||(b.rnM&&b.nmM))}}
+function lxBuild(r,p){
+  const td=iso(new Date()),ls=(r.leaves||[]).filter(x=>x&&x.from&&x.to),o={ok:false,why:''};
+  if(!ls.length){o.why='ছুটির তারিখ পড়া যায়নি';return o}
+  const bad=ls.find(x=>!okLvDate(x.from)||!okLvDate(x.to)||x.to<x.from);
+  if(bad){o.why='তারিখ ঠিকমতো পড়া যায়নি';o.type=LT.includes(ls[0].type)?ls[0].type:'';return o}
+  const cl=ls.find(x=>x.type==='CL'),pl=ls.find(x=>x.type==='PL');
+  if(ls.length===1&&LT.includes(ls[0].type)&&ls[0].type!=='CL+PL'){o.type=ls[0].type;o.f=ls[0].from;o.e=ls[0].to}
+  else if(ls.length===2&&cl&&pl){o.type='CL+PL';o.f=cl.from;o.e=cl.to;o.pf=pl.from;o.pe=pl.to}
+  else{o.why='ছুটির ধরন বা সংখ্যা এই অ্যাপের সাথে মেলেনি ('+ls.map(x=>x.type_text||x.type).join(' + ')+')';o.f=ls[0].from;o.e=ls[0].to;return o}
+  const all=ls.map(x=>[x.from,x.to]),mn=all.reduce((m,x)=>x[0]<m?x[0]:m,'9999'),mx=all.reduce((m,x)=>x[1]>m?x[1]:m,'0000');
+  if(ls.some(x=>x.days&&days(x.from,x.to)!==x.days)){o.why='আবেদনের দিন সংখ্যা আর তারিখের হিসাব মেলেনি';return o}
+  if(mx<td){o.why='ছুটির শেষ তারিখ পার হয়ে গেছে — আগে ভোগ করা ছুটি "✍ ম্যানুয়ালি ছুটি এন্ট্রি" থেকে দিন';return o}
+  if(mn>addD(td,366)){o.why='ছুটির তারিখ অনেক দূরের — যাচাই করুন';return o}
+  if(p&&(S.leaves||[]).some(l=>l.pid===p.id&&l.from<=mx&&l.to>=mn)){o.why='এই সময়ে এই সদস্যের ছুটি আগে থেকেই আছে';return o}
+  if(r.confident===false){o.why=r.problem||'পড়ায় নিশ্চিত হতে পারেনি';return o}
+  o.ok=true;return o}
+async function lxRun(file){
+  try{
+    lxMsg('⏳ আবেদন পড়া হচ্ছে… (১০–২০ সেকেন্ড লাগতে পারে)',true);
+    const f=await lxRead(file),idToken=await auth.currentUser.getIdToken(true);
+    const resp=await fetch(NOTIFY_URL,{method:'POST',redirect:'follow',body:JSON.stringify({act:'lvx',idToken:idToken,mime:f.mime,data:f.data})});
+    const j=await resp.json();if(!j.ok)throw new Error(j.error||'ব্যর্থ');
+    const r=j.r||{},m=lxFind(r),b=lxBuild(r,m.p),rd='পড়া হয়েছে: '+(r.rank||'')+' '+(r.name||'?')+(r.bp?' · বিপি '+r.bp:'');
+    ui.ld={pid:m.p?m.p.id:'',type:b.type||'CL',f:b.f||'',e:b.e||'',pf:b.pf||'',pe:b.pe||'',note:''};ui.lxb=false;
+    if(m.sure&&b.ok){ui.lxm='';render();setTimeout(()=>{const bt=document.querySelector('button[data-a="ladd"]');if(bt)bt.click()},60);return}
+    ui.lxm='⚠ '+(!m.p?'সদস্য নিশ্চিত হওয়া যায়নি — সদস্য বেছে নিন। ':!m.sure?'সদস্য নিশ্চিত নয় ('+fullnm(m.p.id)+' ধরা হয়েছে) — মিলিয়ে দেখুন। ':'')+(b.why?b.why+'। ':'')+'যা পড়া গেছে তা ফর্মে ভরা আছে; ঠিক থাকলে "+ ছুটি যোগ করুন" চাপুন। ['+rd+']';
+    render()
+  }catch(e){ui.lxb=false;ui.lxm='❌ '+(e.message||'ব্যর্থ')+' — আবার চেষ্টা করুন বা হাতে এন্ট্রি দিন';render()}}
 async function postNotify(ttl,body,tmap,idToken,opt){
   const tokens=Object.keys(tmap);
   const r=await fetch(NOTIFY_URL,{method:'POST',redirect:'follow',body:JSON.stringify({idToken:idToken,title:ttl,body:body,tokens:tokens,link:location.href.split('#')[0].split('?')[0],icon:new URL('icon-192.png',location.href).href})});
