@@ -618,7 +618,7 @@ function lvFormHtml(){const d=ui.ld||{},ps=lvIds().map(P),isC=d.type==='CL+PL',s
   return '<div class="card"><b>নতুন ছুটি যোগ করুন</b><select id="lp" class="fw">'+(d.pid===''?'<option value="" selected>— সদস্য বাছুন —</option>':'')+ps.map(p=>'<option value="'+p.id+'"'+sl(d.pid,p.id)+'>'+esc(fullnm(p.id))+'</option>').join('')+'</select><select id="lt" class="fw">'+LT.map(t=>'<option'+sl(d.type,t)+'>'+t+'</option>').join('')+'</select>'
    +'<div class="sub" id="lbl1">'+(isC?'CL-এর শুরু ও শেষের তারিখ:':'ছুটির শুরু ও শেষের তারিখ:')+'</div><div class="g"><input type="date" id="lf" value="'+esc(d.f||'')+'"><input type="date" id="le" value="'+esc(d.e||'')+'"></div><div class="row" style="margin-top:2px"><button data-a="lcal" data-t="1" class="mini">📅 ক্যালেন্ডার থেকে বাছুন</button></div>'
    +'<div id="plrow" style="display:'+(isC?'block':'none')+'"><div class="sub">PL-এর শুরু ও শেষের তারিখ:</div><div class="g"><input type="date" id="lpf" value="'+esc(d.pf||'')+'"><input type="date" id="lpe" value="'+esc(d.pe||'')+'"></div><div class="row" style="margin-top:2px"><button data-a="lcal" data-t="2" class="mini">📅 PL-এর তারিখ ক্যালেন্ডার থেকে বাছুন</button></div></div>'
-   +'<input id="ln" class="fw" placeholder="মন্তব্য (ঐচ্ছিক)" value="'+esc(d.note||'')+'"><div class="row"><button class="pri" data-a="ladd">+ ছুটি যোগ করুন</button><button data-a="lmdlg">✍ ম্যানুয়ালি ছুটি এন্ট্রি</button></div>'+(editor?'<div class="row"><button class="pri" data-a="lxcam">📷 আবেদনের ছবি তুলুন</button><button data-a="lxpick">🖼 গ্যালারি/PDF</button></div>'+(ui.lxm?'<div class="note" style="margin:6px 0">'+esc(ui.lxm)+'</div>':''):'')+'<div class="sub">CL বছরে '+bn(CLQ())+' দিন পাওনা — CL ছুটি দিলে এখান থেকে কাটা যাবে।</div></div>'}
+   +'<input id="ln" class="fw" placeholder="মন্তব্য (ঐচ্ছিক)" value="'+esc(d.note||'')+'"><div class="row"><button class="pri" data-a="ladd">+ ছুটি যোগ করুন</button><button data-a="lmdlg">✍ ম্যানুয়ালি ছুটি এন্ট্রি</button></div>'+(editor?'<div class="row" style="margin-top:6px"><button class="mini" data-a="lxcam">📷 স্ক্যান</button><button class="mini" data-a="lxpick">🖼 গ্যালারি/PDF</button></div>'+(ui.lxm?'<div class="note" style="margin:6px 0">'+esc(ui.lxm)+'</div>':''):'')+'<div class="sub">CL বছরে '+bn(CLQ())+' দিন পাওনা — CL ছুটি দিলে এখান থেকে কাটা যাবে।</div></div>'}
 function leaveCard(l,out,sp){const imp=leaveImpact(l,out,sp),td=iso(new Date()),f=lvFrom(l),e=lvEndOf(l),ph=lvPhase(l),two=l.type==='CL+PL'&&l.cl&&l.pl,n=days(td,f)-1,cls=ph==='on'?'on':(ph==='go'||(ph==='up'&&n<=3))?'near':'up';
   const st=ph==='on'?'<b>🏖 চলছে</b><small>দিন '+bn(days(f,td))+'/'+bn(days(f,e))+'</small>':ph==='go'?'<b>🧳 আজ</b><small>যাচ্ছেন</small>':'<b>🧳 যাবেন</b><small>'+bn(n)+' দিন পরে</small>';
     return '<div class="wk lvc '+cls+'"><div class="wh"><div class="wm">'+avt(l.pid,40)+'<div class="wn"><div class="n1"><span data-a="prof" data-id="'+l.pid+'" class="lk2">'+esc(fullnm(l.pid))+'</span></div><div class="sub">শুরু: <b>'+fd(f)+' ('+wkdn(f)+')</b> · শেষ: <b>'+fd(e)+' ('+wkdn(e)+')</b>'+(two?'<br>'+lvText(l):' · মোট <b>'+bn(days(l.from,l.to))+' দিন</b>')+(l.note?' · '+esc(l.note):'')+'<br><b>কর্মস্থলে হাজির: '+fd(retDate(l))+' ('+wkdn(retDate(l))+', দুপুর ১২টার আগে)</b></div></div></div><div class="ws"><span class="chip c3">'+esc(l.type)+'</span><div class="lvst '+cls+'">'+st+'</div></div></div>'
@@ -772,7 +772,7 @@ function dlgHtml(){
      +'<div class="row" style="justify-content:center">'+(vcall()?callBtn(g.id):'')+'<button data-a="pprint" data-id="'+g.id+'">🖨 প্রোফাইল প্রিন্ট</button><button data-a="pprintl" data-id="'+g.id+'">🖨 ছুটিসহ প্রিন্ট</button><button data-a="dno">বন্ধ</button></div>'}
   else if(g.k==='day'){const wk=pd(g.d).getDay()===5?g.d:addD(g.d,-1),w=sim().find(x=>x.date===wk);if(!w)return '';const X=w.duty,fr=g.d===wk,o=S.day[g.d]||{};
     b='<div class="ic">↔</div><div class="dt">শুধু '+(fr?'শুক্রবার':'শনিবার')+' ('+fd(g.d)+') বদলি</div><div class="sub">নির্ধারিত: '+esc(fullnm(X))+'</div><div class="sub" style="text-align:left">কারণ</div><select id="drsn" class="fw">'+RS.map(r=>'<option'+(o.reason===r?' selected':'')+'>'+r+'</option>').join('')+'</select><input id="dnote" class="fw" placeholder="মন্তব্য (ঐচ্ছিক)" value="'+esc(o.note||'')+'"><div class="sub" style="text-align:left">ওই দিন কে ডিউটি করবেন?</div><select id="dsub" class="fw">'+S.people.filter(p=>!p.gone&&p.id!==X).map(p=>'<option value="'+p.id+'"'+(o.id===p.id?' selected':'')+'>'+esc(fullnm(p.id))+'</option>').join('')+'</select><div class="sub">শুধু ওই একদিনের জন্য মেসেজ যাবে। দিন বেশি/কম এক্সেলে ও হিসাবে দেখাবে।</div>'+yn(['dayyes','নিশ্চিত করুন'],['dno','বাতিল'])}
-  else if(g.k==='lm'){const m=g.id&&(S.lvm||[]).find(x=>x.id===g.id)||{};b='<div class="ic">✍</div><div class="dt">ম্যানুয়ালি ছুটি এন্ট্রি'+(g.id?' (এডিট)':'')+'</div><div class="sub">আগে ভোগ করা ছুটি, যার তারিখ নেই — শুধু দিন সংখ্যা দিন</div><select id="lmp" class="fw">'+lvIds(m.pid).map(i=>'<option value="'+i+'"'+(m.pid===i?' selected':'')+'>'+esc(fullnm(i))+'</option>').join('')+'</select><div class="g"><input id="lmy" type="number" value="'+(m.year||ui.lyear)+'" placeholder="বছর"><select id="lmt">'+['CL','PL','LAP','RRL'].map(x=>'<option'+(m.type===x?' selected':'')+'>'+x+'</option>').join('')+'</select></div><input id="lmd" type="number" min="1" class="fw" placeholder="কত দিন ভোগ করেছেন" value="'+(m.days||'')+'"><input id="lmn" class="fw" placeholder="মন্তব্য (ঐচ্ছিক)" value="'+esc(m.note||'')+'"><div class="sub">CL দিলে বছরের '+bn(CLQ())+' দিনের পাওনা থেকে কাটা যাবে।</div>'+yn(['lmyes','সংরক্ষণ করুন'],['dno','বাতিল'])}
+  else if(g.k==='lm'){const m=g.id&&(S.lvm||[]).find(x=>x.id===g.id)||{};b='<div class="ic">✍</div><div class="dt">ম্যানুয়ালি ছুটি এন্ট্রি'+(g.id?' (এডিট)':'')+'</div><div class="sub">আগে ভোগ করা ছুটি, যার তারিখ নেই — শুধু দিন সংখ্যা দিন</div>'+(editor?'<div class="row" style="justify-content:center;margin:6px 0 2px"><button class="mini" data-a="lxmcam">📷 স্ক্যান</button><button class="mini" data-a="lxmpick">🖼 গ্যালারি/PDF</button></div><div id="lmx" class="sub" style="min-height:4px"></div>':'')+'<select id="lmp" class="fw">'+lvIds(m.pid).map(i=>'<option value="'+i+'"'+(m.pid===i?' selected':'')+'>'+esc(fullnm(i))+'</option>').join('')+'</select><div class="g"><input id="lmy" type="number" value="'+(m.year||ui.lyear)+'" placeholder="বছর"><select id="lmt">'+['CL','PL','LAP','RRL'].map(x=>'<option'+(m.type===x?' selected':'')+'>'+x+'</option>').join('')+'</select></div><input id="lmd" type="number" min="1" class="fw" placeholder="কত দিন ভোগ করেছেন" value="'+(m.days||'')+'"><input id="lmn" class="fw" placeholder="মন্তব্য (ঐচ্ছিক)" value="'+esc(m.note||'')+'"><div class="sub">CL দিলে বছরের '+bn(CLQ())+' দিনের পাওনা থেকে কাটা যাবে।</div>'+yn(['lmyes','সংরক্ষণ করুন'],['dno','বাতিল'])}
   else if(g.k==='le'){const l=(S.leaves||[]).find(x=>x.id===g.id);if(!l)return '';const isC=l.type==='CL+PL'&&l.cl&&l.pl,f=isC?l.cl[0]:l.from,e=isC?l.cl[1]:l.to;
     b='<div class="ic">✎</div><div class="dt">ছুটি এডিট</div><select id="lep" class="fw">'+lvIds(l.pid).map(i=>'<option value="'+i+'"'+(l.pid===i?' selected':'')+'>'+esc(fullnm(i))+'</option>').join('')+'</select><select id="let" class="fw">'+LT.map(x=>'<option'+(l.type===x?' selected':'')+'>'+x+'</option>').join('')+'</select><div class="sub" style="text-align:left" id="lelbl">'+(isC?'CL-এর':'ছুটির')+' শুরু ও শেষের তারিখ:</div><div class="g"><input type="date" id="lef" value="'+f+'"><input type="date" id="lee" value="'+e+'"></div><div id="leplr" style="display:'+(isC?'block':'none')+'"><div class="sub" style="text-align:left">PL-এর শুরু ও শেষের তারিখ:</div><div class="g"><input type="date" id="lepf" value="'+(isC?l.pl[0]:'')+'"><input type="date" id="lepe" value="'+(isC?l.pl[1]:'')+'"></div></div><input id="len" class="fw" value="'+esc(l.note||'')+'" placeholder="মন্তব্য"><label style="display:flex;gap:6px;align-items:center;text-align:left;margin-top:6px"><input type="checkbox" id="leab" style="width:auto"'+(l.ab?' checked':'')+'> গরহাজির (ছুটি শেষে হাজির হননি)</label><div class="sub" style="text-align:left">গরহাজির শুরুর তারিখ:</div><input type="date" id="lead" class="fw" value="'+(l.ab?l.ab.d:retDate(l))+'"><div class="sub" style="text-align:left">হাজির হয়েছেন (খালি রাখলে এখনো গরহাজির):</div><input type="date" id="lear" class="fw" value="'+(l.ab&&l.ab.r?l.ab.r:'')+'">'+yn(['lesv','সংরক্ষণ'],['dno','বাতিল'])}
   else if(g.k==='lcal'){const L=ui.lc,first=new Date(L.y,L.m,1),dim=new Date(L.y,L.m+1,0).getDate(),off=first.getDay(),ks=Object.keys(L.marks).filter(k=>L.marks[k]).sort();let cells='';['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'].forEach(d=>cells+='<div class="ch">'+d+'</div>');for(let i=0;i<off;i++)cells+='<div></div>';for(let d=1;d<=dim;d++){const k=iso(new Date(L.y,L.m,d));cells+='<button data-a="lcd" data-d="'+k+'" class="lcb'+(L.marks[k]?' on':'')+'">'+bn(d)+'</button>'}
@@ -861,7 +861,7 @@ document.addEventListener('click',e=>{
       const fin=()=>{S.leaves.push(rec);ui.lok='✔ ছুটি যোগ হয়েছে: '+fullnm(pid)+' — '+ty+' · শুরু '+fd(f)+' ('+wkdn(f)+') · শেষ '+fd(e2)+' ('+wkdn(e2)+') · '+bn(days(f,e2))+' দিন';ui.lokT=Date.now();ui.ld=null;ui.dlg=null;save()};
       if(ty==='CL'||ty==='CL+PL'){const w=clWarn(pid,f,e2);if(w){ldRead();ui.dlg={k:'clw',w:w,go:fin};render();return}}
       fin()},
-    lmdlg(){ui.dlg={k:'lm'};render()},lxcam(){lxPick(true)},lxpick(){lxPick(false)},
+    lmdlg(){ui.dlg={k:'lm'};render()},lxcam(){lxPick(true)},lxpick(){lxPick(false)},lxmcam(){lxPickM(true)},lxmpick(){lxPickM(false)},
     lmyes(){const pid=$('lmp').value,yr=(v=>v>0&&v<100?2000+v:v)(+$('lmy').value),ty=$('lmt').value,dy=+$('lmd').value;if(!pid||!yr||!(dy>0)){alert('সদস্য, বছর ও দিন সংখ্যা ঠিকমতো দিন');return}
       const nt=($('lmn').value||'').trim(),exId=ui.dlg.id,ex0=exId&&S.lvm.find(x=>x.id===exId);
       const fin=()=>{const rec={pid:pid,year:yr,type:ty,days:dy,note:nt},ex=exId&&S.lvm.find(x=>x.id===exId);if(ex)Object.assign(ex,rec);else S.lvm.push(Object.assign({id:Date.now().toString(36)},rec));ui.dlg=null;save()};
@@ -1510,6 +1510,36 @@ function lxPick(cam){
   inp.style.display='none';
   inp.onchange=()=>{const f=inp.files&&inp.files[0];window._lxin=null;if(f)lxRun(f)};
   window._lxin=inp;inp.click()}
+function lxPickM(cam){
+  if(window._lxmb)return;
+  const inp=document.createElement('input');inp.type='file';inp.accept=cam?'image/*':'image/*,application/pdf';
+  if(cam)inp.setAttribute('capture','environment');
+  inp.style.display='none';
+  inp.onchange=()=>{const f=inp.files&&inp.files[0];window._lxin=null;if(f)lxRunM(f)};
+  window._lxin=inp;inp.click()}
+/* ম্যানুয়াল ছুটি ফর্মের জন্য স্ক্যান — শুধু ফর্ম ভরে দেয়, কিছু সংরক্ষণ করে না */
+async function lxRunM(file){
+  const say=m=>{const e=$('lmx');if(e)e.textContent=m};
+  if(window._lxmb)return;window._lxmb=true;
+  try{
+    if(!NOTIFY_URL)throw new Error('NOTIFY_URL বসানো হয়নি');
+    say('⏳ আবেদন পড়া হচ্ছে… (১০–২০ সেকেন্ড লাগতে পারে)');
+    const f=await lxRead(file),idToken=await auth.currentUser.getIdToken(true);
+    const resp=await fetch(NOTIFY_URL,{method:'POST',redirect:'follow',body:JSON.stringify({act:'lvx',idToken:idToken,mime:f.mime,data:f.data})});
+    const j=await resp.json();if(!j.ok)throw new Error(j.error||'ব্যর্থ');
+    const r0=j.r||{},r=Array.isArray(r0)?(r0[0]||{}):r0,m=lxFind(r),ls=(r.leaves||[]).filter(x=>x&&okLvDate(x.from)&&okLvDate(x.to)&&x.to>=x.from);
+    if(!ls.length){say('⚠ ছুটির তারিখ পড়া যায়নি — হাতে লিখুন'+(r.problem?' [AI: '+r.problem+']':(j.raw?' [raw: '+String(j.raw).slice(0,200)+']':'')));return}
+    const x=ls[0],ty=['CL','PL','LAP','RRL'].includes(x.type)?x.type:'',dy=+x.days||days(x.from,x.to);
+    const sp=$('lmp');if(m.p&&sp&&[...sp.options].some(o=>o.value===m.p.id))sp.value=m.p.id;
+    if($('lmy'))$('lmy').value=+x.from.slice(0,4);
+    if(ty&&$('lmt'))$('lmt').value=ty;
+    if($('lmd'))$('lmd').value=dy;
+    const w=[];
+    if(!m.p)w.push('সদস্য নিশ্চিত নয় — বেছে নিন');else if(!m.sure)w.push('সদস্য ('+fullnm(m.p.id)+') মিলিয়ে দেখুন');
+    if(!ty)w.push('ছুটির ধরন বেছে নিন');
+    if(ls.length>1)w.push(bn(ls.length)+'টি ছুটি পাওয়া গেছে, প্রথমটি ভরা হয়েছে — বাকিগুলো আলাদা এন্ট্রি দিন');
+    say((w.length?'⚠ '+w.join('। ')+'। ':'✅ ফর্মে ভরা হয়েছে, মিলিয়ে সংরক্ষণ করুন। ')+'['+(r.rank||'')+' '+(r.name||'?')+']')
+  }catch(e){say('❌ '+(e.message||'ব্যর্থ')+' — হাতে এন্ট্রি দিন')}finally{window._lxmb=false}}
 function lxRead(f){return new Promise((res,rej)=>{
   if(f.type==='application/pdf'){
     if(f.size>9e6)return rej(new Error('PDF অনেক বড় (৯ MB এর বেশি)'));
@@ -1545,7 +1575,7 @@ async function lxRun(file){
     const f=await lxRead(file),idToken=await auth.currentUser.getIdToken(true);
     const resp=await fetch(NOTIFY_URL,{method:'POST',redirect:'follow',body:JSON.stringify({act:'lvx',idToken:idToken,mime:f.mime,data:f.data})});
     const j=await resp.json();if(!j.ok)throw new Error(j.error||'ব্যর্থ');
-    const r=j.r||{},m=lxFind(r),b=lxBuild(r,m.p),rd='পড়া হয়েছে: '+(r.rank||'')+' '+(r.name||'?')+(r.bp?' · বিপি '+r.bp:'');
+    const r0=j.r||{},r=Array.isArray(r0)?(r0[0]||{}):r0,m=lxFind(r),b=lxBuild(r,m.p),rd='পড়া হয়েছে: '+(r.rank||'')+' '+(r.name||'?')+(r.bp?' · বিপি '+r.bp:'')+(r.problem?' — AI: '+r.problem:'')+(!r.name&&!r.leaves&&j.raw?' — raw: '+String(j.raw).slice(0,200):'');
     ui.ld={pid:m.p?m.p.id:'',type:b.type||'CL',f:b.f||'',e:b.e||'',pf:b.pf||'',pe:b.pe||'',note:''};ui.lxb=false;
     if(m.sure&&b.ok){ui.lxm='';render();setTimeout(()=>{const bt=document.querySelector('button[data-a="ladd"]');if(bt)bt.click()},60);return}
     ui.lxm='⚠ '+(!m.p?'সদস্য নিশ্চিত হওয়া যায়নি — সদস্য বেছে নিন। ':!m.sure?'সদস্য নিশ্চিত নয় ('+fullnm(m.p.id)+' ধরা হয়েছে) — মিলিয়ে দেখুন। ':'')+(b.why?b.why+'। ':'')+'যা পড়া গেছে তা ফর্মে ভরা আছে; ঠিক থাকলে "+ ছুটি যোগ করুন" চাপুন। ['+rd+']';
