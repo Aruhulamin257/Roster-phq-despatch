@@ -421,7 +421,7 @@ const lvFrom=l=>lspans(l).reduce((m,x)=>x[0]<m?x[0]:m,'9999-99-99');
 const lvPhase=l=>{const td=iso(new Date()),f=lvFrom(l),e=lvEndOf(l);return e<td?'done':f>td?(f===addD(td,1)?'go':'up'):'on'};
 const lvSoonN=f=>days(iso(new Date()),f)-1;
 const lvSd=d=>bn(d.slice(8))+'/'+bn(d.slice(5,7));
-const lvRng=l=>{if(l.type==='CL+PL'&&l.cl&&l.pl)return [['CL',l.cl],['PL',l.pl]].sort((x,y)=>x[1][0]<y[1][0]?-1:1).map(x=>x[0]+' '+lvSd(x[1][0])+' – '+lvSd(x[1][1])+' ('+bn(days(x[1][0],x[1][1]))+' দিন)').join(' · ');const sp=lspans(l),f=lvFrom(l),t=sp.reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00');return lvSd(f)+' – '+lvSd(t)+' · '+bn(ltot(l))+' দিন'};
+const lvRng=l=>{if(l.type==='CL+PL'&&l.cl&&l.pl)return [['CL',l.cl],['PL',l.pl]].sort((x,y)=>x[1][0]<y[1][0]?-1:1).map(x=>x[0]+' '+lvSd(x[1][0])+' – '+lvSd(x[1][1])+' ('+bn(days(x[1][0],x[1][1]))+' দিন)').join('<br>');const sp=lspans(l),f=lvFrom(l),t=sp.reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00');return lvSd(f)+' – '+lvSd(t)+' · '+bn(ltot(l))+' দিন'};
 const lvBadge=f=>{const n=lvSoonN(f),c=n<=0?' now':n<=3?' near':'';return '<div class="upd'+c+'"><i>🧳</i>'+(n<=0?'<b>আজ</b><small>শুরু</small>':n===1?'<b>কাল</b><small>শুরু</small>':'<b>'+bn(n)+'</b><small>দিন পরে</small>')+'</div>'};
 const lvSoonTxt=f=>{const n=days(iso(new Date()),f)-1;return n<=0?'আজই':n===1?'আগামীকাল':bn(n)+' দিন পরে'};
 const lvUpc=()=>{const nd=iso(new Date());return (S.leaves||[]).filter(l=>lvFrom(l)>addD(nd,1)&&P(l.pid)&&!P(l.pid).gone).sort((a,b)=>lvFrom(a)<lvFrom(b)?-1:1)};
