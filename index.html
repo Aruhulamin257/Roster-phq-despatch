@@ -1525,7 +1525,7 @@ async function lxRunM(file){
     if(!NOTIFY_URL)throw new Error('NOTIFY_URL বসানো হয়নি');
     say('⏳ আবেদন পড়া হচ্ছে… (১০–২০ সেকেন্ড লাগতে পারে)');
     const f=await lxRead(file),idToken=await auth.currentUser.getIdToken(true);
-    const resp=await fetch(NOTIFY_URL,{method:'POST',redirect:'follow',body:JSON.stringify({act:'lvx',idToken:idToken,mime:f.mime,data:f.data})});
+    const resp=await lxPost(f,idToken);
     const j=await resp.json();if(!j.ok)throw new Error(j.error||'ব্যর্থ');
     const r0=j.r||{},r=Array.isArray(r0)?(r0[0]||{}):r0,m=lxFind(r),ls=(r.leaves||[]).filter(x=>x&&okLvDate(x.from)&&okLvDate(x.to)&&x.to>=x.from);
     if(!ls.length){say('⚠ ছুটির তারিখ পড়া যায়নি — হাতে লিখুন'+(r.problem?' [AI: '+r.problem+']':(j.raw?' [raw: '+String(j.raw).slice(0,200)+']':'')));return}
@@ -1540,12 +1540,17 @@ async function lxRunM(file){
     if(ls.length>1)w.push(bn(ls.length)+'টি ছুটি পাওয়া গেছে, প্রথমটি ভরা হয়েছে — বাকিগুলো আলাদা এন্ট্রি দিন');
     say((w.length?'⚠ '+w.join('। ')+'। ':'✅ ফর্মে ভরা হয়েছে, মিলিয়ে সংরক্ষণ করুন। ')+'['+(r.rank||'')+' '+(r.name||'?')+']')
   }catch(e){say('❌ '+(e.message||'ব্যর্থ')+' — হাতে এন্ট্রি দিন')}finally{window._lxmb=false}}
+function lxPost(f,idToken){
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),100000);
+  return fetch(NOTIFY_URL,{method:'POST',redirect:'follow',signal:ac.signal,body:JSON.stringify({act:'lvx',idToken:idToken,mime:f.mime,data:f.data})})
+    .catch(e=>{throw new Error(e&&e.name==='AbortError'?'১০০ সেকেন্ডেও উত্তর আসেনি (সার্ভার ধীর বা আটকে আছে)':(e.message||'নেটওয়ার্ক সমস্যা'))})
+    .finally(()=>clearTimeout(tm))}
 function lxRead(f){return new Promise((res,rej)=>{
   if(f.type==='application/pdf'){
     if(f.size>9e6)return rej(new Error('PDF অনেক বড় (৯ MB এর বেশি)'));
     const r=new FileReader();r.onload=()=>res({mime:'application/pdf',data:String(r.result).split(',')[1]});r.onerror=()=>rej(new Error('ফাইল পড়া যায়নি'));r.readAsDataURL(f);return}
   const url=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{try{const M=1800,s=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(url);res({mime:'image/jpeg',data:c.toDataURL('image/jpeg',0.85).split(',')[1]})}catch(e){rej(e)}};
+  im.onload=()=>{try{const M=1400,s=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(url);res({mime:'image/jpeg',data:c.toDataURL('image/jpeg',0.85).split(',')[1]})}catch(e){rej(e)}};
   im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('ছবি খোলা যায়নি'))};im.src=url})}
 function lxFind(r){
   const ps=lvIds().map(P).filter(Boolean),bps=[r.bp,r.bp_alt].map(lxD).filter(x=>x.length>=6),rn=lxD(r.rank_no),nm=lxNm(r.name);
@@ -1558,6 +1563,9 @@ function lxBuild(r,p){
   if(!ls.length){o.why='ছুটির তারিখ পড়া যায়নি';return o}
   const bad=ls.find(x=>!okLvDate(x.from)||!okLvDate(x.to)||x.to<x.from);
   if(bad){o.why='তারিখ ঠিকমতো পড়া যায়নি';o.type=LT.includes(ls[0].type)?ls[0].type:'';return o}
+  let yfix=false;
+  {const t0=ls.reduce((m,x)=>x.to>m?x.to:m,'0000'),f0=ls.reduce((m,x)=>x.from<m?x.from:m,'9999'),sh=v=>(+v.slice(0,4)+1)+v.slice(4);
+   if(t0<td&&sh(t0)>=td&&sh(f0)<=addD(td,60)){ls.forEach(x=>{x.from=sh(x.from);x.to=sh(x.to)});yfix=true}}
   const cl=ls.find(x=>x.type==='CL'),pl=ls.find(x=>x.type==='PL');
   if(ls.length===1&&LT.includes(ls[0].type)&&ls[0].type!=='CL+PL'){o.type=ls[0].type;o.f=ls[0].from;o.e=ls[0].to}
   else if(ls.length===2&&cl&&pl){o.type='CL+PL';o.f=cl.from;o.e=cl.to;o.pf=pl.from;o.pe=pl.to}
@@ -1567,13 +1575,14 @@ function lxBuild(r,p){
   if(mx<td){o.why='ছুটির শেষ তারিখ পার হয়ে গেছে — আগে ভোগ করা ছুটি "✍ ম্যানুয়ালি ছুটি এন্ট্রি" থেকে দিন';return o}
   if(mn>addD(td,366)){o.why='ছুটির তারিখ অনেক দূরের — যাচাই করুন';return o}
   if(p&&(S.leaves||[]).some(l=>l.pid===p.id&&l.from<=mx&&l.to>=mn)){o.why='এই সময়ে এই সদস্যের ছুটি আগে থেকেই আছে';return o}
+  if(yfix){o.why='পড়ায় বছর এক বছর আগের এসেছিল — এ বছরের ধরা হয়েছে, কাগজের তারিখ মিলিয়ে নিন';return o}
   if(r.confident===false){o.why=r.problem||'পড়ায় নিশ্চিত হতে পারেনি';return o}
   o.ok=true;return o}
 async function lxRun(file){
   try{
     lxMsg('⏳ আবেদন পড়া হচ্ছে… (১০–২০ সেকেন্ড লাগতে পারে)',true);
     const f=await lxRead(file),idToken=await auth.currentUser.getIdToken(true);
-    const resp=await fetch(NOTIFY_URL,{method:'POST',redirect:'follow',body:JSON.stringify({act:'lvx',idToken:idToken,mime:f.mime,data:f.data})});
+    const resp=await lxPost(f,idToken);
     const j=await resp.json();if(!j.ok)throw new Error(j.error||'ব্যর্থ');
     const r0=j.r||{},r=Array.isArray(r0)?(r0[0]||{}):r0,m=lxFind(r),b=lxBuild(r,m.p),rd='পড়া হয়েছে: '+(r.rank||'')+' '+(r.name||'?')+(r.bp?' · বিপি '+r.bp:'')+(r.problem?' — AI: '+r.problem:'')+(!r.name&&!r.leaves&&j.raw?' — raw: '+String(j.raw).slice(0,200):'');
     ui.ld={pid:m.p?m.p.id:'',type:b.type||'CL',f:b.f||'',e:b.e||'',pf:b.pf||'',pe:b.pe||'',note:''};ui.lxb=false;
