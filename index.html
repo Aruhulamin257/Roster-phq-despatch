@@ -858,6 +858,8 @@ document.addEventListener('click',e=>{
       const rec={id:Date.now().toString(36),pid:pid,type:ty,from:f,to:e2,note:($('ln').value||'').trim()};
       if(ty==='CL+PL'){if(!okLvDate(pf)||!okLvDate(pe)||pe<pf){alert('CL+PL-এর জন্য PL-এর শুরু ও শেষের তারিখও ঠিকমতো দিন');return}rec.cl=[f,e2];rec.pl=[pf,pe];rec.from=f<pf?f:pf;rec.to=e2>pe?e2:pe}
       if(rec.to<iso(new Date())){alert('এই ছুটির শেষ তারিখ ('+fd(rec.to)+') পার হয়ে গেছে।\nআগে ভোগ করা ছুটি "✍ ম্যানুয়ালি ছুটি এন্ট্রি" থেকে দিন।');return}
+      {const ov=(S.leaves||[]).find(l=>l.pid===pid&&l.from<=rec.to&&l.to>=rec.from);
+       if(ov&&!confirm('⚠ সতর্কতা!\n'+fullnm(pid)+'-এর ছুটি এই সময়ে আগে থেকেই আছে:\n'+ov.type+' · '+fd(ov.from)+' – '+fd(ov.to)+'\n\nতবুও আরেকটি ছুটি যোগ করবেন? (একই ছুটি দুবার হয়ে যেতে পারে)'))return}
       const fin=()=>{S.leaves.push(rec);ui.lok='✔ ছুটি যোগ হয়েছে: '+fullnm(pid)+' — '+ty+' · শুরু '+fd(f)+' ('+wkdn(f)+') · শেষ '+fd(e2)+' ('+wkdn(e2)+') · '+bn(days(f,e2))+' দিন';ui.lokT=Date.now();ui.ld=null;ui.dlg=null;save()};
       if(ty==='CL'||ty==='CL+PL'){const w=clWarn(pid,f,e2);if(w){ldRead();ui.dlg={k:'clw',w:w,go:fin};render();return}}
       fin()},
