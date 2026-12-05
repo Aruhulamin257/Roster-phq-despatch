@@ -1339,6 +1339,7 @@ let wlk=null;
 function wlWant(){try{const v=localStorage.getItem('wl');if(v!==null)return v==='1'}catch(e){}return !!(window.matchMedia&&matchMedia('(min-width:960px)').matches)}
 async function wlOn(){try{if(wlWant()&&('wakeLock' in navigator)&&!wlk&&document.visibilityState==='visible'){wlk=await navigator.wakeLock.request('screen');wlk.addEventListener('release',()=>{wlk=null})}}catch(e){}}
 function setWl(on){try{localStorage.setItem('wl',on?'1':'0')}catch(e){}if(on)wlOn();else if(wlk){try{wlk.release()}catch(e){}wlk=null}}
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.ntf)setTimeout(()=>{_ntfPend=Date.now();ntfTry()},1500)})}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wlOn();setTimeout(()=>{try{if(typeof NTC!=='undefined'&&NTC&&NTC.length&&ntcUnseen()>0&&Date.now()-(NTC[0].t||0)<180000&&!ui.dlg){_ntfPend=Date.now();ntfTry()}}catch(e){}},1200)}});
 document.addEventListener('click',()=>{wlOn()});
 wlOn();
