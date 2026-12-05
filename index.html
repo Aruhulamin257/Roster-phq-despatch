@@ -252,6 +252,84 @@ body{background-image:linear-gradient(180deg,rgba(30,58,138,.07),transparent 340
 .nvp{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
 .nvtt{font-weight:800;font-size:17px;margin-bottom:6px}.nvm{white-space:pre-wrap;line-height:1.65;font-size:15px}
 .nc .nav{float:right;margin:0 0 4px 8px}
+
+/* theme toggle */
+.ban .thm{position:absolute;z-index:5;right:10px;bottom:10px;width:52px;height:28px;padding:0;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid var(--gd)}
+.ban .thm i{position:absolute;top:2px;left:3px;width:22px;height:22px;border-radius:50%;background:#f3df9c;font-style:normal;font-size:13px;line-height:22px;text-align:center;transition:left .25s}.ban .thm.dk i{left:27px}
+/* settings sheet */
+.shw{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.shb{background:var(--bg);width:100%;max-width:560px;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.shh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(135deg,#2a3fa8,#162263);color:#fff;border-bottom:3px solid var(--gd)}.shh b{font-size:16px}.shh button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:99px;padding:4px 12px;font-size:13px}
+.shc{overflow:auto;padding:10px 12px calc(20px + env(safe-area-inset-bottom,0px));flex:1;-webkit-overflow-scrolling:touch}.shc .card.set{box-shadow:none;border:0;padding:0;background:transparent}
+.shc summary.ct{cursor:pointer;font-size:15px;padding:10px 12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;list-style:none}.shc details[open]>summary.ct{margin-bottom:8px}
+
+/* premium look */
+body{background:radial-gradient(130% 55% at 50% 0%,var(--acbg) 0%,var(--bg) 62%) fixed,var(--bg)}
+.pri{background:linear-gradient(135deg,#3553d6,#1e3a8a 60%,#14286b);border-color:#1e3a8a;color:#fff;box-shadow:0 4px 12px rgba(30,58,138,.32)}
+.tabs button.on,.stb button.on,.chip.c1{background:linear-gradient(135deg,#3553d6,#1e3a8a 65%,#14286b);color:#fff;border-color:#1e3a8a;box-shadow:0 3px 10px rgba(30,58,138,.3)}
+.wk,.card{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--acbg)))}
+.wk.cur,.mgw.now{background:linear-gradient(135deg,var(--acbg),var(--card) 70%)}
+.db{background:linear-gradient(160deg,var(--acbg),var(--card) 80%);box-shadow:inset 0 0 0 1px rgba(201,162,74,.25)}
+.hero{background:linear-gradient(135deg,var(--acbg),var(--card) 60%,rgba(201,162,74,.12))}
+.mgh,.shh{background:linear-gradient(135deg,#3553d6 0%,#1e3a8a 55%,#14286b 100%);box-shadow:inset 0 -3px 0 var(--gd)}
+/* time-of-day sky */
+.ban[data-ph=dawn]{background:radial-gradient(120% 90% at 50% 0%,#6a7ce6 0%,#3d52bd 38%,#223389 68%,#b9855a 135%)}
+.ban[data-ph=eve]{background:linear-gradient(180deg,#2b3fa0 0%,#5249a8 58%,#d1805e 130%)}
+.ban[data-ph=night]{background:radial-gradient(1.6px 1.6px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 31% 58%,#fff,transparent),radial-gradient(1.5px 1.5px at 68% 24%,#ffe9a8,transparent),radial-gradient(1px 1px at 86% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 52% 14%,#fff,transparent),radial-gradient(120% 90% at 50% 0%,#1d2f8a 0%,#0c1546 72%)}
+.sky{position:absolute;z-index:2;left:14px;top:56px;width:26px;height:26px;border-radius:50%;pointer-events:none;animation:bob 5s ease-in-out infinite}
+.ban[data-ph=day] .sky{background:radial-gradient(circle,#fff8cf,#ffd45a);box-shadow:0 0 18px 6px rgba(255,214,90,.5)}
+.ban[data-ph=dawn] .sky{top:70px;background:radial-gradient(circle,#ffe3b0,#ffa95e);box-shadow:0 0 18px 6px rgba(255,160,90,.5)}
+.ban[data-ph=eve] .sky{top:66px;background:radial-gradient(circle,#ffd0a0,#ff8a5a);box-shadow:0 0 20px 7px rgba(255,120,80,.5)}
+.ban[data-ph=night] .sky{background:transparent;box-shadow:inset -8px -3px 0 0 #f3df9c,0 0 14px 2px rgba(243,223,156,.35)}
+/* weather fx */
+.fxw{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1}
+.fxw s{position:absolute;text-decoration:none;display:block}
+.fxw .shn{inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.13) 50%,transparent 62%);background-size:250% 100%;animation:sheen 8s ease-in-out infinite}
+.fxw .rd{top:0;width:1.5px;height:16px;background:linear-gradient(transparent,rgba(190,215,255,.8));animation:fall linear infinite}
+.fxw .sn{top:0;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.9;animation:fall2 linear infinite}
+.fxw .cl{left:0;width:110px;height:32px;border-radius:50px;background:rgba(255,255,255,.17);filter:blur(7px);animation:drift linear infinite}
+.fxw .ms{left:0;bottom:8px;width:65%;height:46px;background:rgba(225,238,255,.15);filter:blur(12px);animation:drift 16s linear infinite}
+.fxw .gl{right:-30px;top:-30px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.55),transparent 65%);animation:pulse 4s ease-in-out infinite}
+.fxw .sp{width:3px;height:3px;border-radius:50%;background:#fff;animation:twk 2.4s ease-in-out infinite}
+.fxw .fl{inset:0;background:#fff;opacity:0;animation:flash 6s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes sheen{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@keyframes fall{from{transform:translate(0,-20px) rotate(8deg)}to{transform:translate(-22px,260px) rotate(8deg)}}
+@keyframes fall2{0%{transform:translate(0,-10px)}50%{transform:translate(14px,120px)}100%{transform:translate(-6px,260px)}}
+@keyframes drift{from{transform:translateX(-30%)}to{transform:translateX(420%)}}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.15)}}
+@keyframes flash{0%,92%,100%{opacity:0}94%,98%{opacity:.5}96%{opacity:.12}}
+@keyframes twk{0%,100%{opacity:.25}50%{opacity:1}}
+.tabs button.on span,.mgh .ic,.ban .lg,.wxi{animation:bob 3s ease-in-out infinite}.wxi{display:inline-block}.tabs button:active span{transform:scale(1.25)}
+@media(prefers-reduced-motion:reduce){.fxw s,.sky,.tabs button.on span,.mgh .ic,.ban .lg,.wxi{animation:none!important}}
+/* settings tabs */
+.stb{display:flex;gap:6px;margin:0 0 10px;position:sticky;top:-10px;z-index:3;background:var(--bg);padding:6px 0}.stb button{flex:1;border-radius:99px;padding:6px 4px;font-size:13px}
+.sec{display:none}.sec.on{display:block}.stk{position:sticky;bottom:0;background:var(--bg);padding:8px 0;z-index:3}
+
+/* hover / tap animations */
+.mgi .wh{transform-box:fill-box;transform-origin:center}.mgi .bk{transform-box:fill-box;transform-origin:center}.mgi .sl{opacity:0}
+:is(button,.mgh,.mgw):is(:hover,:active) .mgi .wh{animation:spin .45s linear infinite}
+:is(button,.mgh,.mgw):is(:hover,:active) .mgi .bk{animation:ride .35s ease-in-out infinite}
+:is(button,.mgh,.mgw):is(:hover,:active) .mgi .sl{opacity:.7;animation:zoom .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ride{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes zoom{0%{transform:translateX(4px);opacity:.1}50%{opacity:.8}100%{transform:translateX(-4px);opacity:.1}}
+@keyframes jump{0%,100%{transform:translateY(0)}35%{transform:translateY(-7px)}60%{transform:translateY(0)}78%{transform:translateY(-3px)}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes spinstar{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.25)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes popi{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes swayi{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes ring{0%,40%,100%{transform:rotate(0)}4%{transform:rotate(18deg)}8%{transform:rotate(-16deg)}12%{transform:rotate(14deg)}16%{transform:rotate(-12deg)}20%{transform:rotate(8deg)}24%{transform:rotate(-6deg)}28%{transform:rotate(3deg)}}
+.tabs button span,.opt .oi{display:inline-block;transform-origin:50% 80%}
+.tabs button[data-t=h]:is(:hover,:active) span,.opt[data-t=h]:is(:hover,:active) .oi,.tabs button[data-t=m]:is(:hover,:active) span,.opt[data-t=m]:is(:hover,:active) .oi{animation:jump .7s ease infinite}
+.tabs button[data-t=r]:is(:hover,:active) span,.opt[data-t=r]:is(:hover,:active) .oi{animation:wig .6s ease-in-out infinite}
+.tabs button[data-t=s]:is(:hover,:active) span,.opt[data-t=s]:is(:hover,:active) .oi{animation:spinstar 1s ease-in-out infinite}
+.tabs button[data-t=c]:is(:hover,:active) span,.opt[data-t=c]:is(:hover,:active) .oi,.tabs button[data-t=ri]:is(:hover,:active) span,.opt[data-t=ri]:is(:hover,:active) .oi{animation:popi .6s ease-in-out infinite}
+.tabs button[data-t=l]:is(:hover,:active) span,.opt[data-t=l]:is(:hover,:active) .oi{animation:swayi .9s ease-in-out infinite}
+.nbell .nbi{display:inline-block;transform-origin:50% 10%}
+.nbell:has(.nbd) .nbi{animation:ring 3.4s ease-in-out infinite}
+.nbell:is(:hover,:active) .nbi{animation:ring 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.mgi *,.tabs button span,.opt .oi,.nbell .nbi{animation:none!important}}
 </style></head>
 <body><main id="app"></main>
 <script type="application/json" id="data">{"start":"2026-11-06","people":[]}</script>
@@ -311,7 +389,7 @@ const bpf=id=>{const p=P(id);return p&&p.bp?'বিপি-'+p.bp:''};
 const fullnm=id=>((rk(id)?rk(id)+' ':'')+((P(id)||{}).name||'')).trim();
 const ico=p=>p.g==='f'?'👮‍♀️':p.g==='m'?'👮‍♂️':'👤';
 function avt(id,sz){const p=P(id)||{};sz=sz||34;const st='width:'+sz+'px;height:'+sz+'px;border-radius:50%;flex:none;';return okImg(p.photo)?'<img src="'+okImg(p.photo)+'" style="'+st+'object-fit:cover;border:2px solid var(--bd)">':'<div style="'+st+'background:var(--acbg);display:flex;align-items:center;justify-content:center;font-size:'+Math.round(sz*.55)+'px">'+ico(p)+'</div>'}
-const pxT=id=>{const p=P(id);return p&&p.px?' <span class="tag" style="background:#e0f2fe;color:#075985">👮 মেসেঞ্জার</span>':''};
+const pxT=id=>{const p=P(id);if(p&&p.ri)return ' <span class="tag" style="background:#fce7f3;color:#9d174d">🏢 আর আই অফিস</span>';return p&&p.px?' <span class="tag" style="background:#e0f2fe;color:#075985">👮 মেসেঞ্জার</span>':''};
 const tg=id=>{const p=P(id);return (p&&p.sr?' <span class="tag">সিনিয়র</span>':'')+pxT(id)+(absNow(id)?' <span class="tag" style="background:#fee2e2;color:#991b1b">গরহাজির</span>':'')};
 function ordAt(d){let v=null;(S.orders||[]).forEach(o=>{if(o.from<=d)v=o});const b=v?v.ids.filter(id=>P(id)):[];return b.concat(S.people.map(p=>p.id).filter(id=>!b.includes(id)))}
 function reasonOf(d,X){if((S.absent[d]||[]).includes(X)){const r=S.absr[d]||{};return (r.reason||'অনুপস্থিত')+(r.note?' — '+r.note:'')}const l=leaveOf(d,X);return l?'ছুটি ('+l.type+')':'অনুপস্থিত'}
@@ -442,12 +520,20 @@ const lvBadge=f=>{const n=lvSoonN(f),c=n<=0?' now':n<=3?' near':'';return '<div 
 const lvSoonTxt=f=>{const n=days(iso(new Date()),f)-1;return n<=0?'আজই':n===1?'আগামীকাল':bn(n)+' দিন পরে'};
 const lvUpc=()=>{const nd=iso(new Date());return (S.leaves||[]).filter(l=>lvFrom(l)>addD(nd,1)&&P(l.pid)&&!P(l.pid).gone).sort((a,b)=>lvFrom(a)<lvFrom(b)?-1:1)};
 
-function banner(){return '<div class="ban"><div class="wx" id="wx"></div>'+nbtnTop()+'<div class="bis">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><img class="lg" src="'+LOGO+'" alt="লোগো"><div class="o">পুলিশ হেডকোয়ার্টার্স</div><div class="b">কেন্দ্রীয় ডেসপাচ শাখা</div><div class="m">✉️ চিঠিপত্র গ্রহণ ও বিতরণ</div><div class="r">রোস্টার ডিউটি ও ছুটির হিসাব</div><div class="ck" id="clk"></div></div><div class="sub" style="text-align:center;margin:6px 0 2px">প্রতি শুক্র–শনিবার রোস্টার ডিউটি, বিশেষ ডিউটি রোস্টার এবং ছুটির হিসাব</div>'}
+const thmGet=()=>{try{return localStorage.getItem('th')||''}catch(e){return ''}};
+const thmDk=()=>{const v=thmGet();return v==='dark'||(!v&&matchMedia('(prefers-color-scheme:dark)').matches)};
+function thmApply(){const v=thmGet(),r=document.documentElement;if(v)r.setAttribute('data-theme',v);else r.removeAttribute('data-theme');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=thmDk()?'#0f1419':'#1e3a8a'}
+function thmSet(){try{localStorage.setItem('th',thmDk()?'light':'dark')}catch(e){}thmApply();render()}
+const thmBtn=()=>'<button data-a="thm" class="thm'+(thmDk()?' dk':'')+'" aria-label="ডার্ক/লাইট মোড"><i>'+(thmDk()?'🌙':'☀️')+'</i></button>';
+function banner(){return '<div class="ban" data-ph="'+phase()+'"><div class="fxw" id="fxw">'+fxHtml()+'</div><div class="sky"></div><div class="wx" id="wx"></div>'+nbtnTop()+thmBtn()+'<div class="bis">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><img class="lg" src="'+LOGO+'" alt="লোগো"><div class="o">পুলিশ হেডকোয়ার্টার্স</div><div class="b">কেন্দ্রীয় ডেসপাচ শাখা</div><div class="m">✉️ চিঠিপত্র গ্রহণ ও বিতরণ</div><div class="r">রোস্টার ডিউটি ও ছুটির হিসাব</div><div class="ck" id="clk"></div></div><div class="sub" style="text-align:center;margin:6px 0 2px">প্রতি শুক্র–শনিবার রোস্টার ডিউটি, বিশেষ ডিউটি রোস্টার এবং ছুটির হিসাব</div>'}
+function homeMgRi(){if(!mgOn()&&!riOn())return '';const b=(tb,ic,ti,sb)=>'<button class="opt" data-a="tab" data-t="'+tb+'"><span class="oi">'+ic+'</span><span class="ot">'+ti+'</span><span class="os">'+(sb||'')+'</span></button>';
+  const w=mgOn()?(mgSim(1)[0]||{}):{};
+  return '<div class="opts" style="margin-top:10px">'+(mgOn()?b('x',MGI(46),'মেসেঞ্জার ডিউটি',w.duty?'এই সপ্তাহ: '+esc(fullnm(w.duty)):'চিঠি আনা-নেওয়া'):'')+(riOn()?b('ri','🏢','আর আই অফিস','ছুটি ও ডাক সিসি'):'')+'</div>'}
 function homeTab(out,sp,cur){const t=iso(new Date()),nw=out.find(w=>w.date>=upStart()&&w.duty),ns=sp.find(x=>x.date>=t&&x.duty);
   const opt=(tb,ic,ti,sb)=>'<button class="opt" data-a="tab" data-t="'+tb+'"><span class="oi">'+ic+'</span><span class="ot">'+ti+'</span><span class="os">'+(sb||'')+'</span></button>';
-  return (editor?'<div class="row" style="justify-content:flex-end;margin:0 0 6px"><button data-a="bc">✉ জরুরি মেসেজ পাঠান</button></div>':'')+'<h2>কী দেখতে চান?</h2><div class="opts">'+opt('r','📋','রোস্টার ডিউটির তালিকা',nw?'পরবর্তী: '+esc(fullnm(nw.duty)):'')+opt('s','⭐','বিশেষ ডিউটির তালিকা',ns?esc(fullnm(ns.duty))+' — '+fd(ns.date):'কোনো বিশেষ ডিউটি নেই')+'</div><div class="opts opts3">'+opt('c',calIco(true),'ক্যালেন্ডার','')+opt('l','🏖','ছুটির হিসাব','')+opt('m','👥','সদস্য','')+'</div>'}
+  return (editor?'<div class="row" style="justify-content:flex-end;margin:0 0 6px"><button data-a="bc">✉ জরুরি মেসেজ পাঠান</button></div>':'')+'<h2>কী দেখতে চান?</h2><div class="opts">'+opt('r','📋','রোস্টার ডিউটির তালিকা',nw?'পরবর্তী: '+esc(fullnm(nw.duty)):'')+opt('s','⭐','বিশেষ ডিউটির তালিকা',ns?esc(fullnm(ns.duty))+' — '+fd(ns.date):'কোনো বিশেষ ডিউটি নেই')+'</div><div class="opts opts3">'+opt('c',calIco(true),'ক্যালেন্ডার','')+opt('l','🏖','ছুটির হিসাব','')+opt('m','👥','সদস্য','')+'</div>'+homeMgRi()}
 function calIco(big){const q=iso(new Date()).split('-'),M=['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];return '<i class="dcal'+(big?' big':'')+'"><u>'+M[(+q[1]||1)-1]+'</u><b>'+bn(+q[2])+'</b></i>'}
-function tabsHtml(){return '<div class="tabs">'+[['h','🏠','হোম'],['r','📋','রোস্টার'],['s','⭐','বিশেষ'],['c',calIco(),'ক্যালেন্ডার'],['l','🏖','ছুটি']].concat(mgOn()?[['x','👮','মেসেঞ্জার']]:[],[['m','👥','সদস্য']]).map(t=>'<button data-a="tab" data-t="'+t[0]+'" class="'+(ui.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join('')+'</div>'}
+function tabsHtml(){return '<div class="tabs">'+[['h','🏠','হোম'],['r','📋','রোস্টার'],['s','⭐','বিশেষ'],['c',calIco(),'ক্যালেন্ডার'],['l','🏖','ছুটি']].concat(mgOn()?[['x',MGI(24),'মেসেঞ্জার']]:[],riOn()?[['ri','🏢','আর আই অফিস']]:[],[['m','👥','সদস্য']]).map(t=>'<button data-a="tab" data-t="'+t[0]+'" class="'+(ui.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join('')+'</div>'}
 const TKC=['#1e3a8a','#0f766e','#b45309','#9f1239','#4c1d95','#166534','#111827'];
 function tkSet(){const tk=S.tk||{};return '<div class="card"><label><input type="checkbox" id="tkon"'+(tk.on!==false?' checked':'')+' style="width:auto"> বিজ্ঞপ্তি-পট্টি চালু</label><input id="tktx" class="fw" value="'+esc(tk.text||'')+'" placeholder="বিজ্ঞপ্তির লেখা (ফাঁকা রাখলে নোটিশগুলো চলবে)"><div class="sub">চলার গতি:</div><select id="tksp">'+[['0.5','খুব ধীর'],['0.75','ধীর'],['1','স্বাভাবিক'],['1.5','দ্রুত'],['2','খুব দ্রুত']].map(o=>'<option value="'+o[0]+'"'+(String(tk.sp||1)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><div class="sub">রং বাছুন:</div><div class="row">'+TKC.map(c=>'<button data-a="tkc" data-c="'+c+'" style="background:'+c+';width:30px;height:30px;padding:0;border:'+(tk.color===c?'3px solid var(--gd)':'1px solid var(--bd)')+'"></button>').join('')+'<input type="color" id="tkcol" value="'+esc(tk.color||'#1e3a8a')+'" style="width:44px;padding:0;height:32px"></div><div class="row"><button class="pri" data-a="tksv">সংরক্ষণ করুন</button></div></div>'}
 function tickerHtml(){const tk=S.tk||{},tx=(tk.text||'').trim()||(S.notices||[]).map(n=>n.t.replace(/\s+/g,' ')).join('   •   ');const D=Math.max(6,Math.round(Math.max(14,Math.round(tx.length*.3))/(parseFloat(tk.sp)||1)));let h='';
@@ -681,7 +767,7 @@ function personForm(p,i){
   return '<div class="pf">'+(p.ext?'<div class="sub">🆕 নিজে খোলা অ্যাকাউন্ট থেকে নেওয়া সদস্য</div>':'')+'<div class="g">'+f('name','নাম')+f('phone','মোবাইল','tel')+'</div><div class="g">'+combo('des','পদবী (লিখুন বা বাছুন)',optList('des'))+f('rn','পদবীর নম্বর')+'</div><div class="g">'+'<input data-f="bp" data-i="'+i+'" autocomplete="off" value="'+esc(p.bp||'')+'" placeholder="বিপি নম্বর"'+(p.bp?' readonly style="background:#f3f4f6"':'')+'>'+combo('role','নিয়োজিত দায়িত্ব (লিখুন বা বাছুন)',optList('role'))+'</div>'+(p.bp?'<label class="sub" style="display:flex;align-items:center;gap:6px"><input type="checkbox" style="width:auto" onchange="var e=this.closest(\'.pf\').querySelector(\'[data-f=bp]\');e.readOnly=!this.checked;e.style.background=this.checked?\'\':\'#f3f4f6\';if(this.checked)e.focus()"> বিপি নম্বর বদলাতে টিক দিন</label>':'')+f('sup','তদারকি অফিসার')+'<input data-f="email" data-i="'+i+'" type="email" autocomplete="off" value="'+esc(p.email||'')+'" placeholder="ইমেইল (Gmail)"'+(p.email?' readonly style="background:#f3f4f6"':'')+'>'+(p.email?'<label class="sub" style="display:flex;align-items:center;gap:6px"><input type="checkbox" style="width:auto" onchange="var e=this.closest(\'.pf\').querySelector(\'[data-f=email]\');e.readOnly=!this.checked;e.style.background=this.checked?\'\':\'#f3f4f6\';if(this.checked)e.focus()"> ইমেইল বদলাতে টিক দিন</label>':'')
    +'<div class="g"><select data-f="g" data-i="'+i+'"><option value="">লিঙ্গ</option><option value="m"'+(p.g==='m'?' selected':'')+'>পুরুষ</option><option value="f"'+(p.g==='f'?' selected':'')+'>মহিলা</option></select>'+f('join','','date')+'</div><div class="sub">বামে: লিঙ্গ · ডানে: শাখায় যোগদানের তারিখ</div>'+(p.join?'<div class="row"><button type="button" class="mini" data-a="clrj" data-i="'+i+'">✕ যোগদানের তারিখ মুছুন (জানা নেই)</button></div>':'')
    +'<input type="file" accept="image/*" data-pf="'+i+'">'+(okImg(p.photo)?'<img src="'+okImg(p.photo)+'" style="width:56px;height:70px;object-fit:cover;border-radius:6px">':'')
-   +'<div class="row"><label><input type="checkbox" data-f="du" data-i="'+i+'"'+(elig(p,nextF())?' checked':'')+'> রোস্টার</label><label><input type="checkbox" data-f="sp" data-i="'+i+'"'+(p.sp?' checked':'')+'> বিশেষ ডিউটি</label><label><input type="checkbox" data-f="sr" data-i="'+i+'"'+(p.sr?' checked':'')+'> সিনিয়র</label><label><input type="checkbox" data-f="px" data-i="'+i+'"'+(p.px?' checked':'')+'> 👮 মেসেঞ্জার</label><label><input type="checkbox" data-f="lv" data-i="'+i+'"'+(p.nl?'':' checked')+'> ছুটি</label><button data-a="rpl" data-i="'+i+'" class="mini">🔁 বদলি</button><button data-a="rmp" data-i="'+i+'" class="mini">সরান</button></div>'+prForm(p,i)+'</div>'}
+   +'<div class="row"><label><input type="checkbox" data-f="du" data-i="'+i+'"'+(elig(p,nextF())?' checked':'')+'> রোস্টার</label><label><input type="checkbox" data-f="sp" data-i="'+i+'"'+(p.sp?' checked':'')+'> বিশেষ ডিউটি</label><label><input type="checkbox" data-f="sr" data-i="'+i+'"'+(p.sr?' checked':'')+'> সিনিয়র</label><label><input type="checkbox" data-f="px" data-i="'+i+'"'+(p.px?' checked':'')+'> 👮 মেসেঞ্জার</label><label><input type="checkbox" data-f="ri" data-i="'+i+'"'+(p.ri?' checked':'')+'> 🏢 আর আই অফিস</label><label><input type="checkbox" data-f="lv" data-i="'+i+'"'+(p.nl?'':' checked')+'> ছুটি</label><button data-a="rpl" data-i="'+i+'" class="mini">🔁 বদলি</button><button data-a="rmp" data-i="'+i+'" class="mini">সরান</button></div>'+prForm(p,i)+'</div>'}
 const autoHtml=()=>{const a=S.auto||{};
   const tm=(id,v)=>'<input type="time" id="'+id+'" value="'+esc(v)+'" step="300" style="width:auto;min-width:130px">';
   const WD=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],WB={thu:4,fri:5,sat:6};
@@ -709,17 +795,20 @@ const autoHtml=()=>{const a=S.auto||{};
   +'<label style="display:block;margin:8px 0 2px"><input type="checkbox" id="au_mg" style="width:auto"'+(a.mg!==false?' checked':'')+'> মেসেঞ্জারদের অটো মেসেজ চালু</label>'
   +'<div class="sub" style="margin:0 0 6px 26px">চালু থাকলে মেসেঞ্জারের নিজের ডিউটির মেসেজ যাবে এবং ঘোষণায় মেসেঞ্জারের নাম ও ফোন থাকবে। বন্ধ থাকলে শুধু আমাদের পাশের (রোস্টার) সদস্যদের মেসেজ যাবে।</div>'
   +'<div class="sub">সংরক্ষণ চাপলে চালু/বন্ধ, দিন ও সময় কার্যকর হয়। "দিন" বদলালে প্রতি সপ্তাহের স্বাভাবিক দিনের চেয়ে নির্ধারিত দিন আগে বা পরে মেসেজ যাবে। Google প্রায় ১৫ মিনিট পরপর দেখে, তাই ঠিক সময়ের ০–১৫ মিনিটের মধ্যে যায়। যাঁকে আগেই ডিউটির মেসেজ পাঠানো চিহ্নিত আছে, তাঁকে বৃহস্পতিবারে আর যাবে না।</div></div>'};
+const stOn=k=>(ui.st||'m')===k?' on':'';
+const stabs=()=>'<div class="stb">'+[['m','👥 সদস্য'],['g','🔧 সাধারণ'],['t','✉ মেসেজ']].map(x=>'<button data-a="stab" data-s="'+x[0]+'" class="'+((ui.st||'m')===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
 function settingsHtml(){
   seedOpts();
   const tp=(id,l,v,d)=>'<div class="sub" style="margin:10px 0 3px;font-weight:600;color:var(--tx)">'+l+'</div><textarea id="'+id+'" rows="4" class="ta" placeholder="'+esc(d)+'">'+esc(v||'')+'</textarea>';
-  return '<div class="card set"><div class="ct">⚙ সদস্য ও সেটিংস</div>'+S.people.map((p,i)=>p.gone?'':personBox(p,i)).join('')+'<div class="row"><button data-a="addp">+ নতুন সদস্য</button></div>'
+  return '<div class="card set">'+stabs()+'<div class="sec'+(stOn('m'))+'"><details'+(ui.memOpen?' open':'')+' ontoggle="ui.memOpen=this.open"><summary class="ct">👥 সদস্য ('+bn(S.people.filter(p=>!p.gone).length)+' জন)</summary>'+S.people.map((p,i)=>p.gone?'':personBox(p,i)).join('')+'<div class="row"><button data-a="addp">+ নতুন সদস্য</button></div></details></div><div class="sec'+stOn('g')+'">'+'<div class="ct" style="font-size:15px;margin-top:4px">🔧 সাধারণ সেটিংস</div>'
    +'<details style="margin-top:10px"'+(ui.optOpen?' open':'')+' ontoggle="ui.optOpen=this.open"><summary class="sub" style="cursor:pointer;font-size:14px">📋 পদবী ও দায়িত্বের সংরক্ষিত তালিকা (চাপলে খুলবে)</summary><div class="sub" style="margin-top:6px">পদবীর তালিকা — প্রতি লাইনে একটি। সদস্যের ফর্মে নতুন লিখলে নিজে থেকেই যোগ হয়।</div><textarea id="optdes" rows="4" class="ta">'+esc(S.opts.des.join('\n'))+'</textarea><div class="sub" style="margin-top:8px">দায়িত্বের তালিকা — প্রতি লাইনে একটি</div><textarea id="optrole" rows="4" class="ta">'+esc(S.opts.role.join('\n'))+'</textarea></details>'
    +'<div class="sub" style="margin-top:10px">অফিসের সরকারি নম্বর</div><input id="off" value="'+esc(S.office||'')+'" placeholder="যেমন 02-1234567" inputmode="tel">'
    +'<div class="row"><label><input type="checkbox" id="vc"'+(S.vcall!==false?' checked':'')+' style="width:auto"> দর্শকদের জন্য ছোট কল বাটন চালু</label></div>'
    +'<div class="row"><label><input type="checkbox" id="pra"'+(S.prShow===true?' checked':'')+' style="width:auto"> অগ্রাধিকারের বাইরের সদস্যদের তালিকা সবাইকে দেখান</label></div><div class="sub">বন্ধ থাকলে শুধু অ্যাডমিন/এডিটররা এই তালিকা দেখবেন।</div>'
    +'<div class="row"><label><input type="checkbox" id="mg_on"'+(mgOn()?' checked':'')+' style="width:auto"> 👮 মেসেঞ্জার রোস্টার ডিউটি চালু</label></div><div class="sub">চালু করলে সবাই "মেসেঞ্জার" ঘর দেখবেন; বন্ধ করলে কেউ দেখবেন না। সদস্যের ঘরে "👮 মেসেঞ্জার" টিক দিলে তিনি এই তালিকায় যাবেন।</div>'
+   +'<div class="row"><label><input type="checkbox" id="ri_on"'+(riOn()?' checked':'')+' style="width:auto"> 🏢 আর আই অফিস ট্যাব চালু</label></div><div class="sub">চালু করলে আলাদা "আর আই অফিস" ট্যাব দেখা যাবে; বন্ধ করলে কেউ দেখবেন না। সদস্যের ঘরে "🏢 আর আই অফিস" টিক দিন।</div>'
    +'<div class="sub" style="margin:8px 0 3px">প্রথম রোস্টারের শুক্রবার</div><input type="date" id="stt" value="'+esc(S.start)+'">'
-   +'<div style="margin-top:14px;border-top:1px solid var(--bd);padding-top:10px"><div class="ct" style="font-size:16px">✉ মেসেজের টেমপ্লেট</div><div class="sub">ঘর ফাঁকা রাখলে ধূসর রঙের ডিফল্ট মেসেজটি যাবে। নিজের মতো লিখলে সেটিই যাবে। ব্যবহারযোগ্য শব্দ: {পদবী} {নাম} {বিপি} {শুক্র} {শনি} {তারিখ} {ছুটি} {অনুপস্থিত} {বদলি} {পরবর্তী} {কারণ}</div></div>'
+   +'</div><div class="sec'+stOn('t')+'"><div style="margin-top:4px"><div class="ct" style="font-size:16px">✉ মেসেজের টেমপ্লেট</div><div class="sub">ঘর ফাঁকা রাখলে ধূসর রঙের ডিফল্ট মেসেজটি যাবে। নিজের মতো লিখলে সেটিই যাবে। ব্যবহারযোগ্য শব্দ: {পদবী} {নাম} {বিপি} {শুক্র} {শনি} {তারিখ} {ছুটি} {অনুপস্থিত} {বদলি} {পরবর্তী} {কারণ}</div></div>'
    +'<div class="ct" style="margin-top:12px">📋 সাপ্তাহিক রোস্টার ডিউটি</div>'
    +tp('tpl','ডিউটির মেসেজ — যাঁর ডিউটি তাঁকে',S.tpl.duty,DDUTY)
    +tp('tplr','বদলি ডিউটির মেসেজ — যিনি বদলি করবেন তাঁকে',S.tpl.rep,DREP)
@@ -730,7 +819,7 @@ function settingsHtml(){
    +tp('tpls','বিশেষ ডিউটির মেসেজ — যাঁর ডিউটি তাঁকে',S.tpl.sp,DSP)
    +tp('tplsr','বিশেষ ডিউটির বদলি মেসেজ — যিনি বদলি করবেন তাঁকে',S.tpl.spr,DSPR)
    +tp('tplsa','ছুটির দিনের ঘোষণা — সবাইকে (অটো সকালে)',S.tpl.spa,DSPA)
-   +'<div class="row"><button class="pri" data-a="save">সংরক্ষণ করুন</button></div></div>'}
+   +'</div><div class="row stk"><button class="pri" data-a="save" style="width:100%">সংরক্ষণ করুন</button></div></div>'}
 
 
 // ===== নোটিফিকেশন (সদস্যের দিক) =====
@@ -815,6 +904,20 @@ function dlgHtml(){
   return '<div class="mdl"><div class="box'+(g.k==='nbox'?' nbx':g.k==='ntfv'?' ntv':'')+'">'+b+'</div></div>'}
 /* ===== মেসেঞ্জার রোস্টার ===== */
 const mgOn=()=>!!(S.msgr&&S.msgr.on);
+const MGI=s=>'<svg class="mgi" viewBox="0 0 64 64" width="'+s+'" height="'+s+'" style="vertical-align:middle;overflow:visible" aria-hidden="true">'
+ +'<g class="sl" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 30h9M0 40h8M3 50h6"/></g>'
+ +'<g class="bk"><g class="wh" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="13" cy="50" r="7"/><path d="M13 44.5v11M7.5 50h11" stroke-width="1.5"/></g><g class="wh" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="52" cy="50" r="7"/><path d="M52 44.5v11M46.5 50h11" stroke-width="1.5"/></g>'
+ +'<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 50L25 41H40L52 50"/><path d="M44 38L52 50"/><path d="M43 35L50 33"/></g>'
+ +'<path d="M26 37h13l3 4H24z" fill="#c9a24a"/>'
+ +'<path d="M22 40L26 23h9l-2 15z" fill="#3553d6" stroke="#fff" stroke-width=".8"/>'
+ +'<path d="M33 25L45 34" stroke="#3553d6" stroke-width="4" stroke-linecap="round"/><path d="M27 40L36 48" stroke="#243fb0" stroke-width="4.5" stroke-linecap="round"/><path d="M34 48h5" stroke="#111" stroke-width="3" stroke-linecap="round"/>'
+ +'<circle cx="31" cy="16" r="5" fill="#f2c9a0"/><path d="M25 16a6 6 0 0 1 12 0z" fill="#1e3a8a" stroke="#fff" stroke-width=".8"/><path d="M25 16h12" stroke="#c9a24a" stroke-width="1.6"/>'
+ +'<path d="M29 23L22 37" stroke="#c9a24a" stroke-width="1.8"/><rect x="12" y="33" width="12" height="10" rx="2" fill="#b8872b" stroke="#fff" stroke-width=".8"/><path d="M12 33h12l-6 5z" fill="#e0bc66"/></g></svg>';
+const riOn=()=>!!(S.ri&&S.ri.on);
+const sideOf=id=>{const p=P(id)||{};return p.ri?'ri':p.px?'mg':'ro'};
+const SIDEN={ro:'রোস্টার (ডেসপাচ)',mg:'মেসেঞ্জার',ri:'আর আই অফিস'};
+let PSIDE='all';
+function psIds(){window._ps='';let a=memIds();if(PSIDE==='ro')a=a.filter(id=>sideOf(id)==='ro');if(PSIDE==='sep'){const o=['ro','mg','ri'];a=a.slice().sort((x,y)=>o.indexOf(sideOf(x))-o.indexOf(sideOf(y)))}return a}
 const mgNotifOn=()=>mgOn()&&!(S.auto&&S.auto.mg===false);
 const phn=id=>{const q=P(id);return q&&q.phone?String(q.phone).trim():''};
 function mgList(){const g=S.msgr||{},base=S.people.filter(p=>!p.gone&&p.px).map(p=>p.id),o=(g.ord||[]).filter(id=>base.includes(id));return o.concat(base.filter(id=>!o.includes(id)))}
@@ -839,22 +942,39 @@ function mgReset(d){S.msgr=S.msgr||{};if(S.msgr.ov)delete S.msgr.ov[d];if(S.msgr
 const mgCall=p=>p&&p.phone?'<a class="mgp" href="tel:'+esc(String(p.phone).replace(/[^\d+]/g,''))+'">📞 '+esc(p.phone)+'</a>':'';
 function mgHome(){
   if(!mgOn())return '';const w=mgSim(1)[0];if(!w||!w.duty)return '';const p=P(w.duty)||{};
-  return '<div class="mgw now" style="margin:0 0 10px">'+avt(w.duty,48)+'<div class="mn"><div class="sub">👮 মেসেঞ্জার ডিউটি · '+rgs(w.date)+'</div><b>'+esc(fullnm(w.duty))+'</b>'+mgCall(p)+'<button class="mini" data-a="tab" data-t="x">সব দেখুন</button></div></div>'}
-function mgTab(){
-  const ws=mgSim(10),L=mgList(),ed=editor&&hasPerm('ro'),g=S.msgr||{};
-  let h='<div class="mgh"><div class="ic">👮</div><div><b>মেসেঞ্জার রোস্টার ডিউটি</b><span>চিঠি আনা-নেওয়ার দায়িত্ব · প্রতি সপ্তাহে শুক্র ও শনিবার</span></div></div>';
+  return '<div class="mgw now" style="margin:0 0 10px">'+avt(w.duty,36)+'<div class="mn"><div class="sub">'+MGI(16)+' মেসেঞ্জার ডিউটি · '+rgs(w.date)+'</div><b>'+esc(fullnm(w.duty))+'</b>'+mgCall(p)+'<button class="mini" data-a="tab" data-t="x">সব দেখুন</button></div></div>'}
+function mgTab(){return mgTab0()}
+const RIT=[['lc','ছুটির সিসি প্রদান','📤'],['ld','ছুটির সিসি জমা গ্রহণ','📥'],['lr','ছুটি থেকে হাজির','✅'],['dc','ডাক সিসি প্রদান','📨'],['dr','ডাক সিসি গ্রহণ','📬']];
+const riCan=()=>hasPerm('ri');
+function riTab(){
+  const L=S.people.filter(p=>!p.gone&&p.ri).map(p=>p.id),log=(S.ri&&S.ri.log)||[],can=riCan(),td=iso(new Date());
+  let h='<div class="mgh"><div class="ic">🏢</div><div><b>আর আই অফিস</b><span>ছুটির সিসি · ছুটি থেকে হাজির · ডাক সিসি</span></div></div>';
+  h+='<div class="row" style="margin:0 0 8px">'+RIT.map(x=>'<span class="chip c3">'+x[2]+' '+x[1]+': <b>'+bn(log.filter(l=>l.t===x[0]).length)+'</b></span>').join('')+'</div>';
+  if(can)h+='<div class="card"><div class="ct" style="font-size:15px">➕ নতুন এন্ট্রি</div><select id="riT" class="fw">'+RIT.map(x=>'<option value="'+x[0]+'">'+x[2]+' '+x[1]+'</option>').join('')+'</select><div class="g"><input id="riN" placeholder="সদস্যের নাম / বিষয়"><input id="riD" type="date" value="'+td+'"></div><input id="riX" class="fw" placeholder="মন্তব্য / স্মারক নম্বর (ঐচ্ছিক)"><div class="row"><button class="pri" data-a="riadd">সংরক্ষণ করুন</button></div></div>';
+  h+='<h2>সাম্প্রতিক এন্ট্রি</h2>';
+  h+=log.length?log.slice(0,40).map((l,i)=>{const x=RIT.find(z=>z[0]===l.t)||RIT[0];return '<div class="wk"><div class="wh"><div class="wm"><div style="font-size:26px">'+x[2]+'</div><div class="wn"><div class="n1">'+esc(l.n)+'</div><div class="sub">'+x[1]+' · '+fd(l.d)+'</div>'+(l.x?'<div class="sub">'+esc(l.x)+'</div>':'')+(l.by?'<div class="sub">এন্ট্রি: '+esc(l.by)+'</div>':'')+'</div></div>'+(can?'<div class="ws"><button class="mini" data-a="rirm" data-i="'+i+'">✕</button></div>':'')+'</div></div>'}).join(''):'<div class="card sub">এখনো কোনো এন্ট্রি নেই।</div>';
+  h+='<h2>🏢 অফিসের সদস্য</h2>';
+  h+=L.length?L.map(id=>{const p=P(id)||{};return '<div class="wk"><div class="wh"><div class="wm">'+avt(id,42)+'<div class="wn"><div class="n1"><span data-a="prof" data-id="'+id+'" class="lk2">'+esc(fullnm(id))+'</span>'+tg(id)+'</div>'+(p.role?'<div class="sub">'+esc(p.role)+'</div>':'')+'<div class="sub">'+(p.bp?'বিপি-'+esc(p.bp):'')+'</div></div></div><div class="ws">'+(vcall()?callBtn(id,'📞','mini'):'')+'</div></div></div>'}).join(''):'<div class="card sub">সেটিংসে সদস্যের ঘরে "🏢 আর আই অফিস" টিক দিলে এখানে আসবে।</div>';
+  return h}
+function mgCard(w,i,cur){
+  const ed=editor&&hasPerm('ro'),g=S.msgr||{},L=mgList(),p=P(w.duty)||{},now=w.date===cur,open=ed&&(ui.mgo===w.date),all=mgSim(0,w.date,addD(w.date,7*L.length+7));
+  const nx=all.find(x=>x.date>w.date&&x.duty===w.duty),nxt=nx?'পরের ডিউটি '+bn(gap(w.date,nx.date))+' দিন পরে ('+fd(nx.date)+')':'';
+  const done=w.date<cur;
+  let h='<div class="wk'+(now?' cur':'')+'"><div class="wh"'+(ed?' data-a="mgopen" data-d="'+w.date+'"':'')+'>'+dbBlock(w.date,cdW(w))+'<div class="wm">'
+   +(w.duty?avt(w.duty,42)+'<div class="wn"><div class="n1"><span data-a="prof" data-id="'+w.duty+'" class="lk2">'+esc(fullnm(w.duty))+'</span>'+tg(w.duty)+'</div>'+(p.role?'<div class="sub">'+esc(p.role)+'</div>':'')+'<div class="sub">'+(p.bp?'বিপি-'+esc(p.bp)+(nxt?' · ':''):'')+nxt+'</div></div>':'<div class="sub">কেউ নেই</div>')
+   +'</div><div class="ws">'+(now?'<span class="chip c1">এই সপ্তাহ</span>':done?'<span class="chip c2">✓ সম্পন্ন</span>':'<span class="chip c3">নির্ধারিত</span>')+(!editor&&vcall()&&w.duty?'<div style="margin-top:4px;text-align:right">'+callBtn(w.duty,'📞','mini')+'</div>':'')+'</div></div>';
+  if(w.sk.length)h+='<div class="note">🔁 <b>'+esc(w.sk.map(fullnm).join(', '))+'</b> অনুপস্থিত/ছুটিতে'+(w.duty?' — <b>'+esc(fullnm(w.duty))+'</b> ডিউটি করছেন':'')+'</div>';
+  if(w.man)h+='<div class="note n2c">✍ অ্যাডমিন নির্ধারিত</div>';
+  if(open){
+    h+='<div class="row"><select data-a="mgov" data-d="'+w.date+'"><option value="">স্বয়ংক্রিয় রোটেশন</option>'+L.map(id=>'<option value="'+id+'"'+((g.ov||{})[w.date]===id?' selected':'')+'>'+esc(fullnm(id))+'</option>').join('')+'</select>'
+     +(w.duty?callBtn(w.duty)+'<button data-a="mgab" data-d="'+w.date+'" data-id="'+w.duty+'">🚫 অনুপস্থিত</button>':'')
+     +((((g.ab||{})[w.date]||[]).length||(g.ov||{})[w.date])?'<button data-a="mgrs" data-d="'+w.date+'">↩ স্বয়ংক্রিয়</button>':'')+'</div>'}
+  return h+'</div>'}
+function mgTab0(){
+  const ws=mgSim(10),L=mgList(),ed=editor&&hasPerm('ro'),cur=curFri();
+  let h='<div class="mgh"><div class="ic">'+MGI(44)+'</div><div><b>মেসেঞ্জার রোস্টার ডিউটি</b><span>চিঠি আনা-নেওয়ার দায়িত্ব · প্রতি সপ্তাহে শুক্র ও শনিবার</span></div></div>';
   if(!L.length)return h+'<div class="card sub">এখনো কাউকে মেসেঞ্জার হিসেবে চিহ্নিত করা হয়নি। সেটিংসে সদস্যের ঘরে "👮 মেসেঞ্জার" টিক দিন।</div>';
-  ws.forEach((w,i)=>{
-    const p=P(w.duty)||{},now=w.date===curFri(),tag=now?'এই সপ্তাহ':i===1?'পরের সপ্তাহ':'';
-    h+='<div class="mgw'+(now?' now':'')+'">'+(w.duty?avt(w.duty,52):'<div style="font-size:34px">👮</div>')
-     +'<div class="mn"><div class="sub">'+(tag?tag+' · ':'')+rgs(w.date)+'</div>'
-     +(w.duty?'<b><span data-a="prof" data-id="'+w.duty+'" class="lk2">'+esc(fullnm(w.duty))+'</span></b>'+(p.role?'<div class="sub">'+esc(p.role)+'</div>':'')+mgCall(p):'<b>কেউ নেই</b>')
-     +(w.man?'<div class="sub">✍ অ্যাডমিন নির্ধারিত</div>':'')
-     +(w.sk.length?'<div class="sub">'+esc(w.sk.map(fullnm).join(', '))+' অনুপস্থিত/ছুটিতে — বদলি</div>':'')
-     +(ed?'<div class="row" style="margin-top:6px"><select data-a="mgov" data-d="'+w.date+'"><option value="">স্বয়ংক্রিয় রোটেশন</option>'+L.map(id=>'<option value="'+id+'"'+((g.ov||{})[w.date]===id?' selected':'')+'>'+esc(fullnm(id))+'</option>').join('')+'</select>'
-        +(w.duty?'<button class="mini" data-a="mgab" data-d="'+w.date+'" data-id="'+w.duty+'">🚫 অনুপস্থিত</button>':'')
-        +((((g.ab||{})[w.date]||[]).length||(g.ov||{})[w.date])?'<button class="mini" data-a="mgrs" data-d="'+w.date+'">↩ স্বয়ংক্রিয়</button>':'')+'</div>':'')
-     +'</div></div>'});
+  ws.forEach((w,i)=>{h+=mgCard(w,i,cur)});
   if(ed)h+='<div class="card"><div class="ct" style="font-size:15px">🔁 মেসেঞ্জারদের ক্রম</div>'+L.map((id,i)=>'<div class="cr">'+avt(id,26)+'<div class="cnm">'+bn(i+1)+'. '+esc(fullnm(id))+'</div><button class="mini" data-a="mgup" data-id="'+id+'">▲</button><button class="mini" data-a="mgdn" data-id="'+id+'">▼</button></div>').join('')+'<div class="sub">ছুটিতে বা অনুপস্থিত থাকলে পরের জন নিজে থেকে বদলি হন।</div></div>';
   return h}
 function msgMgr(w){return 'জনাব '+fullnm(w.duty)+', '+rgs(w.date)+' আপনার মেসেঞ্জার ডিউটি নির্ধারিত রয়েছে। অনুগ্রহ করে সকাল ৯টার আগেই অফিসে উপস্থিত হয়ে দায়িত্ব যথাযথভাবে পালন করবেন।\n— ডিসপ্যাচ শাখা'}
@@ -864,10 +984,10 @@ function aoffRead(){const o=Object.assign({},(S.auto&&S.auto.off)||{});Object.ke
 const relD=(send,ev)=>send===ev?'আজ':addD(send,1)===ev?'আগামীকাল':fd(ev)+' ('+wkdn(ev)+')';
 function renderApp(){
   attWatch();freezeSp();
-  if(ui.tab==='x'&&!mgOn())ui.tab='h';
+  if(ui.tab==='x'&&!mgOn())ui.tab='h';if(ui.tab==='ri'&&!riOn())ui.tab='h';
   const cur=curFri(),out=sim(),sp=simSp();
   const ctl=editor?'<div class="row">'+(canSet()?'<button data-a="set">'+(ui.showSet?'বন্ধ করুন':'⚙ সদস্য ও সেটিংস')+'</button>':'')+'<button data-a="mdlg">✍ ম্যানুয়াল এন্ট্রি</button></div>':'';
-  const m=(editor&&canSet()&&ui.showSet?settingsHtml():'')+(ui.tab==='h'?mgHome()+homeTab(out,sp,cur):ui.tab==='x'?mgTab():ui.tab==='r'?rosterTab(out,sp,cur):ui.tab==='s'?spTab(sp,cur):ui.tab==='c'?calHtml(out,sp):ui.tab==='l'?leaveTab(out,sp):memTab(out,sp,cur));
+  const m=(editor&&canSet()&&ui.showSet?'<div class="shw"><div class="shb"><div class="shh"><b>⚙ সদস্য ও সেটিংস</b><button data-a="set">✕ বন্ধ</button></div><div class="shc">'+settingsHtml()+'</div></div></div>':'')+(ui.tab==='h'?mgHome()+homeTab(out,sp,cur):ui.tab==='x'?mgTab():ui.tab==='ri'?riTab():ui.tab==='r'?rosterTab(out,sp,cur):ui.tab==='s'?spTab(sp,cur):ui.tab==='c'?calHtml(out,sp):ui.tab==='l'?leaveTab(out,sp):memTab(out,sp,cur));
   $('app').innerHTML='<div class="colL"><div class="a-ban">'+banner()+'</div><div class="a-nt">'+tickerHtml()+noticeHtml()+'</div><div class="a-hero">'+heroHtml(out,sp)+ctl+'</div></div><div class="colR"><div class="a-tabs">'+tabsHtml()+'</div><div class="a-main">'+m+'</div></div><div class="a-ft">'+adminBar()+'</div>'+dlgHtml();tick();wxShow();
 }
 let lastDay=iso(new Date());
@@ -883,11 +1003,12 @@ function collect(){
   if($('vc'))S.vcall=$('vc').checked;
   if($('pra'))S.prShow=$('pra').checked;
   if($('stt')&&$('stt').value)S.start=$('stt').value;
+  if($('ri_on')){S.ri=S.ri||{};S.ri.on=$('ri_on').checked}
   if($('mg_on')){S.msgr=S.msgr||{on:false,ord:[],ov:{},ab:{}};const on=$('mg_on').checked;if(on&&!S.msgr.on)S.msgr.start=curFri();S.msgr.on=on}
   if($('tpl'))S.tpl={duty:$('tpl').value.trim(),rep:$('tplr').value.trim(),abs:$('tpla').value.trim(),sp:$('tpls').value.trim(),on:($('tplo')||{value:''}).value.trim(),auto:($('tplm')||{value:''}).value.trim(),spr:($('tplsr')||{value:''}).value.trim(),spa:($('tplsa')||{value:''}).value.trim()};
   if($('au_on')){const tv=(id,d)=>{const v=($(id)||{}).value||'';return /^\d{2}:\d{2}$/.test(v)?v:d};S.auto={on:$('au_on').checked,thu:$('au_thu').checked,fs:$('au_fs').checked,tt:tv('au_tt','16:00'),tf:tv('au_tf','09:00'),ts:tv('au_ts','09:00'),sb:($('au_sb')||{checked:true}).checked,sd:($('au_sd')||{checked:true}).checked,tsb:tv('au_tsb','16:00'),tsd:tv('au_tsd','09:00'),lg:($('au_lg')||{checked:true}).checked,tlg:tv('au_tlg','08:00'),lr:($('au_lr')||{checked:true}).checked,tlr:tv('au_tlr','17:00'),mg:($('au_mg')||{checked:true}).checked,off:aoffRead()}}
   document.querySelectorAll('.set [data-f]').forEach(el=>{const p=S.people[+el.dataset.i];if(!p)return;const f=el.dataset.f;
-    if(f==='du'){if(elig(p,nextF())!==el.checked)setDuty(p,el.checked)}else if(f==='sp'||f==='sr'||f==='pr'||f==='px')p[f]=el.checked;else if(f==='lv')p.nl=!el.checked;else if(f==='name')p.name=el.value.trim()||p.name;else p[f]=el.value.trim()});
+    if(f==='du'){if(elig(p,nextF())!==el.checked)setDuty(p,el.checked)}else if(f==='sp'||f==='sr'||f==='pr'||f==='px'||f==='ri')p[f]=el.checked;else if(f==='lv')p.nl=!el.checked;else if(f==='name')p.name=el.value.trim()||p.name;else p[f]=el.value.trim()});
   S.opts=S.opts||{des:[],role:[]};
   [['des','optdes'],['role','optrole']].forEach(x=>{const a=$(x[1])?[...new Set($(x[1]).value.split('\n').map(v=>v.trim()).filter(Boolean))]:(S.opts[x[0]]||[]);S.people.forEach(p=>{if(p.gone)return;const v=String(p[x[0]]||'').trim();if(v&&!a.includes(v))a.push(v)});S.opts[x[0]]=a});
 }
@@ -907,7 +1028,7 @@ document.addEventListener('click',e=>{
       if(!confirm('"'+fullnm(p.id)+'"-এর জায়গায় নতুন সদস্য বসানো হবে।\nপুরোনো সদস্য তালিকা থেকে সরে যাবেন, নতুন সদস্য একই ক্রমে (আগামী শুক্রবার থেকে) বসবেন। চালিয়ে যাবেন?'))return;
       const nid='p'+Date.now().toString(36),on=elig(p,nextF()),nf=nextF();
       const np={id:nid,name:'নতুন সদস্য',phone:'',j:nf,hist:[{d:nf,on:!!on}],sp:!!p.sp};
-      ['sr','nl','px'].forEach(k=>{if(p[k])np[k]=p[k]});
+      ['sr','nl','px','ri'].forEach(k=>{if(p[k])np[k]=p[k]});
       const sw=a=>(a||[]).map(x=>x===p.id?nid:x);
       const ids=ordAt(nf).map(x=>x===p.id?nid:x);
       S.orders=(S.orders||[]).filter(o=>o.from!==nf);S.orders.push({from:nf,ids:ids});S.orders.sort((a,c)=>a.from<c.from?-1:a.from>c.from?1:0);
@@ -996,7 +1117,7 @@ document.addEventListener('click',e=>{
     bcnone(){document.querySelectorAll('[data-a=bcsel]').forEach(x=>{x.checked=false;ui.bc.sel[x.dataset.id]=false})},
     bcgo(){ui.bc.text=$('bctx').value.trim();ui.bc.list=Object.keys(ui.bc.sel).filter(k=>ui.bc.sel[k]);if(!ui.bc.list.length||!ui.bc.text){alert('অন্তত একজনকে টিক দিন ও মেসেজ লিখুন');return}ui.bc.step=2;render()},
     bcsent(){ui.bc.sent[b.dataset.id]=1;setTimeout(render,0)},
-    bcback(){ui.bc.step=1;render()},tall(){ui.tAll=!ui.tAll;render()},xw(){const cur=curFri();ui.xw[d]=!(ui.xw[d]!==undefined?ui.xw[d]:d===cur);render()},xs(){const t=iso(new Date());ui.xs[d]=!(ui.xs[d]!==undefined?ui.xs[d]:d===t);render()},mordt(){ui.mord=!ui.mord;render()},pdf(){printStatement()},
+    bcback(){ui.bc.step=1;render()},tall(){ui.tAll=!ui.tAll;render()},xw(){const cur=curFri();ui.xw[d]=!(ui.xw[d]!==undefined?ui.xw[d]:d===cur);render()},xs(){const t=iso(new Date());ui.xs[d]=!(ui.xs[d]!==undefined?ui.xs[d]:d===t);render()},mordt(){ui.mord=!ui.mord;render()},pdf(){pdfAsk()},thm(){thmSet()},riadd(){const N=($('riN')||{}).value.trim();if(!N){alert('নাম বা বিষয় লিখুন');return}S.ri=S.ri||{};S.ri.log=S.ri.log||[];S.ri.log.unshift({t:$('riT').value,n:N,d:$('riD').value||iso(new Date()),x:$('riX').value.trim(),by:(U&&(U.displayName||U.email))||adminEmail||''});S.ri.log=S.ri.log.slice(0,500);save()},rirm(){if(!confirm('এই এন্ট্রি মুছবেন?'))return;S.ri.log.splice(+b.dataset.i,1);save()},stab(){collect();ui.st=b.dataset.s;render()},mgopen(){ui.mgo=ui.mgo===b.dataset.d?null:b.dataset.d;render()},
     lvt(){ui.lvl=!ui.lvl;render()},prout(){ui.prOut=!ui.prOut;render()},lrole(){ui.lrole=!ui.lrole;try{localStorage.setItem('lvrole',ui.lrole?'1':'0')}catch(e){}render()},prvis(){if(!canSet()){alert('এই কাজের অনুমতি আপনার নেই');return}S.prShow=S.prShow!==true;save()},lvht(){ui.lvh=!ui.lvh;render()},lvhp(){printHtml(lvHistHtml())},lmt(){ui.lmShow=!ui.lmShow;render()},pprint(){printProfile(b.dataset.id,false)},pprintl(){printProfile(b.dataset.id,true)},
     xls(){dlXlsx()},
     login(){ui.lerr='';ui.dlg={k:'login'};render()},
@@ -1079,11 +1200,11 @@ function buildSheets(){
      rows.push({h:42,c:[{v:n,s:4},{v:fd(w.date)+' ('+wkdn(w.date)+')',s:3},{v:fd(sat)+' ('+wkdn(sat)+')',s:3},{v:'',s:3},{v:nm(w.duty),s:5},{v:bpv(w.duty),s:4}].concat(ph?[{v:phv(w.duty),s:4}]:[],[{v:(P(w.duty)||{}).role||'',s:3},{v:nt.join('; ')||'—',s:3}])})});
    rows.push({c:[]});rows.push({c:[{v:'মোট সপ্তাহ: '+bn(n),s:5}]});
    sheets.push({name:'মেসেঞ্জার রোস্টার',w:[6,20,20,8,32,16].concat(ph?[15]:[],[16,40]),rows:rows,imgs:imgs,merges:mg(cols.length)})}
-  {const ro=ordIds('r'),cols=['ক্রম','ছবি','নাম (পদবীসহ)','বিপি নম্বর'].concat(ph?['মোবাইল','ইমেইল']:[],['নিয়োজিত দায়িত্ব','তদারকি অফিসার','লিঙ্গ','শাখায় যোগদান','রোস্টার ক্রম','বিশেষ ডিউটি','রোস্টার সম্পন্ন (সপ্তাহ)','নির্ধারিত দিন','করেছেন (দিন)','বেশি / কম','বিশেষ ডিউটি সম্পন্ন',bn(y)+' সালে ছুটি (দিন)']);
+  {const ro=ordIds('r'),cols=['ক্রম','ছবি','নাম (পদবীসহ)','বিপি নম্বর'].concat(ph?['মোবাইল','ইমেইল']:[],['সাইড','নিয়োজিত দায়িত্ব','তদারকি অফিসার','লিঙ্গ','শাখায় যোগদান','রোস্টার ক্রম','বিশেষ ডিউটি','রোস্টার সম্পন্ন (সপ্তাহ)','নির্ধারিত দিন','করেছেন (দিন)','বেশি / কম','বিশেষ ডিউটি সম্পন্ন',bn(y)+' সালে ছুটি (দিন)']);
    const rows=head('সদস্য ও ডিউটির হিসাব'),imgs=[];rows.push(hr(cols));let n=0;
-   memIds().forEach(id=>{const p=P(id);n++;const c=cn[id],lv=(S.leaves||[]).filter(l=>l.pid===id).reduce((a,l)=>a+ovDays(l,y),0),ri=ro.indexOf(id);imgs.push({r:rows.length,c:1,pid:id});
-     rows.push({h:42,c:[{v:n,s:4},{v:'',s:3},{v:fullnm(id),s:5},{v:p.bp||'',s:4}].concat(ph?[{v:p.phone||'',s:4},{v:emv(id),s:3}]:[],[{v:p.role||'',s:3},{v:p.sup||'',s:3},{v:p.g==='m'?'পুরুষ':p.g==='f'?'মহিলা':'',s:4},{v:p.join?fd(p.join):'',s:4},{v:ri>=0?ri+1:'—',s:4},{v:p.sp?'হ্যাঁ':'—',s:4},{v:c.r,s:4},{v:c.bd,s:4},{v:c.sd,s:4},{v:exTxt(c),s:4},{v:c.s,s:4},{v:lv,s:4}])})});
-   sheets.push({name:'সদস্য ও হিসাব',w:[6,8,34,16].concat(ph?[15,32]:[],[18,22,10,14,12,12,16,12,12,18,16,16]),rows:rows,imgs:imgs,merges:mg(cols.length)})}
+   psIds().forEach(id=>{const p=P(id);if(PSIDE==='sep'&&sideOf(id)!==window._ps){window._ps=sideOf(id);rows.push({h:26,c:[{v:'▌ '+SIDEN[window._ps],s:5}]})}n++;const c=cn[id],lv=(S.leaves||[]).filter(l=>l.pid===id).reduce((a,l)=>a+ovDays(l,y),0),ri=ro.indexOf(id);imgs.push({r:rows.length,c:1,pid:id});
+     rows.push({h:42,c:[{v:n,s:4},{v:'',s:3},{v:fullnm(id),s:5},{v:p.bp||'',s:4}].concat(ph?[{v:p.phone||'',s:4},{v:emv(id),s:3}]:[],[{v:SIDEN[sideOf(id)],s:4},{v:p.role||'',s:3},{v:p.sup||'',s:3},{v:p.g==='m'?'পুরুষ':p.g==='f'?'মহিলা':'',s:4},{v:p.join?fd(p.join):'',s:4},{v:ri>=0?ri+1:'—',s:4},{v:p.sp?'হ্যাঁ':'—',s:4},{v:c.r,s:4},{v:c.bd,s:4},{v:c.sd,s:4},{v:exTxt(c),s:4},{v:c.s,s:4},{v:lv,s:4}])})});
+   sheets.push({name:'সদস্য ও হিসাব',w:[6,8,34,16].concat(ph?[15,32]:[],[16,18,22,10,14,12,12,16,12,12,18,16,16]),rows:rows,imgs:imgs,merges:mg(cols.length)})}
   {const rows=head('ডিউটির ক্রম (সর্বশেষ সাজানো অনুযায়ী)'),imgs=[],nx=id=>{const w=out.find(x=>x.date>=upStart()&&x.duty===id);return w?fd(w.date):'—'};
    rows.push({h:26,c:[{v:'রোস্টারের ক্রম (পরের সপ্তাহ '+fd(nextF())+' থেকে কার্যকর)',s:5}]});rows.push(hr(['ক্রম','ছবি','নাম (পদবীসহ)','বিপি নম্বর','পরবর্তী ডিউটি']));
    ordIds('r').forEach((id,i)=>{imgs.push({r:rows.length,c:1,pid:id});rows.push({h:42,c:[{v:i+1,s:4},{v:'',s:3},{v:fullnm(id),s:5},{v:bpv(id),s:4},{v:nx(id),s:4}]})});
@@ -1112,6 +1233,9 @@ function buildSheets(){
   ins.forEach((s,i)=>{const p=P(s.id)||{};imgs.push({r:rows.length,c:1,pid:s.id});rows.push(cell(s,i,i<3&&!s.now?'⭐ বেশি অগ্রাধিকার':s.auto?'—':'ম্যানুয়ালি যুক্ত'+(p.prn?' — '+p.prn:'')))});
   if(showOut){rows.push({c:[]});rows.push({h:26,c:[{v:'অগ্রাধিকারের বাইরে — '+PR_NOTE_G,s:5}]});rows.push(hr(H));outs.forEach((s,i)=>{imgs.push({r:rows.length,c:1,pid:s.id});rows.push(cell(s,i,'বাইরে'))})}
   sheets.push({name:'ছুটির অগ্রাধিকার',w:[6,8,34,16,18,18,26],rows:rows,imgs:imgs,merges:mg(7)})}
+  if(riOn()&&S.ri&&(S.ri.log||[]).length){const cols=['ক্রম','তারিখ','ধরন','সদস্যের নাম / বিষয়','মন্তব্য / স্মারক','এন্ট্রি করেছেন'],rows=head('আর আই অফিস — ছুটি ও ডাক সিসি'),lg=S.ri.log.filter(l=>l.d>=from&&l.d<=to);rows.push(hr(cols));
+   lg.forEach((l,i)=>{const x=RIT.find(z=>z[0]===l.t)||RIT[0];rows.push({h:30,c:[{v:i+1,s:4},{v:fd(l.d),s:4},{v:x[1],s:3},{v:l.n,s:5},{v:l.x||'—',s:3},{v:l.by||'—',s:3}]})});
+   sheets.push({name:'আর আই অফিস',w:[6,16,26,34,34,28],rows:rows,imgs:[],merges:mg(cols.length)})}
   return sheets}
 function makeXlsx(){
   const sheets=buildSheets(),enc=new TextEncoder(),U=s=>enc.encode(s),files=[],mediaMap={},media=[],X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
@@ -1181,6 +1305,7 @@ function sheetsToHtml(sheets){
     });
     closeT();h+='</div>'});
   return h+'</body></html>'}
+function pdfAsk(){const o=document.createElement('div');o.className='mdl';o.style.zIndex=90;o.innerHTML='<div class="box"><div class="dt">🖨 প্রিন্টের ধরন</div><div class="sub" style="margin-bottom:6px">সদস্য তালিকা কীভাবে সাজানো হবে</div>'+[['all','👥 সব সদস্য একসাথে'],['sep','🗂 সব সাইড আলাদা আলাদা'],['ro','📋 শুধু রোস্টার (আমাদের পাশের)']].map(x=>'<button class="fw" data-p="'+x[0]+'">'+x[1]+'</button>').join('')+'<button class="fw" data-p="">বাতিল</button></div>';o.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==o)return;o.remove();const v=b&&b.dataset.p;if(v){PSIDE=v;try{printStatement()}finally{PSIDE='all'}}};document.body.appendChild(o)}
 function printStatement(){try{const html=sheetsToHtml(buildSheets()),f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentWindow.document;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('প্রিন্ট খোলেনি: '+e.message)}},700);setTimeout(()=>f.remove(),120000)}catch(e){alert('তৈরি হয়নি: '+e.message)}}
 function printHtml(html){try{const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentWindow.document;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('প্রিন্ট খোলেনি: '+e.message)}},700);setTimeout(()=>f.remove(),120000)}catch(e){alert('তৈরি হয়নি: '+e.message)}}
 function profileHtml(id,wl){const p=P(id)||{},y=new Date().getFullYear(),out=sim(),sp=simSp(),cur=curFri(),td=iso(new Date()),c=counts(out,sp,cur)[id]||{r:0,s:0,sd:0,bd:0},st=lvStat(id,y),nr=out.find(w=>w.date>=upStart()&&w.duty===id),ns=sp.find(x=>x.date>=td&&x.duty===id),L=leaveStats().find(x=>x.id===id),now=new Date();
@@ -1209,8 +1334,18 @@ document.addEventListener('click',()=>{wlOn()});
 wlOn();
 function dlXlsx(){try{const b=makeXlsx(),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='roster-statement-'+iso(new Date())+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){alert('এক্সেল তৈরি হয়নি: '+e.message)}}
 let wxD=null;
+const phase=()=>{const d=new Date(),h=d.getHours()+d.getMinutes()/60;return (h<4.5||h>=19.5)?'night':h<7?'dawn':h<16?'day':'eve'};
+function fxHtml(){const n=(a,f)=>Array.from({length:a},(_,i)=>f(i)).join('');let h='<s class="shn"></s>';if(!wxD)return h;const c=wxD.c,t=wxD.t;let k;
+ if(c>=95)k='storm';else if((c>=51&&c<=67)||(c>=80&&c<=82))k='rain';else if((c>=71&&c<=77)||c===85||c===86)k='snow';else if(c===45||c===48)k='mist';else if(c>=1&&c<=3)k='cloud';else k='clear';
+ if(k==='rain'||k==='storm')h+=n(24,i=>'<s class="rd" style="left:'+((i*41)%100)+'%;animation-delay:-'+((i*0.29)%1.6).toFixed(2)+'s;animation-duration:'+(0.8+(i%4)*0.15).toFixed(2)+'s"></s>')+(k==='storm'?'<s class="fl"></s>':'');
+ if(k==='snow')h+=n(20,i=>'<s class="sn" style="left:'+((i*29)%100)+'%;animation-delay:-'+((i*0.7)%6).toFixed(1)+'s;animation-duration:'+(5+(i%4)*1.2).toFixed(1)+'s"></s>');
+ if(k==='cloud'||k==='mist'||k==='rain'||k==='storm')h+=n(3,i=>'<s class="cl" style="top:'+(8+i*22)+'px;animation-duration:'+(26+i*9)+'s;animation-delay:-'+(i*8)+'s"></s>');
+ if(k==='mist')h+='<s class="ms"></s>';
+ if(t>=32&&(k==='clear'||k==='cloud'))h+='<s class="gl"></s>';
+ if(t<=17&&(k==='clear'||k==='cloud'||k==='mist'))h+='<s class="ms"></s>'+n(7,i=>'<s class="sp" style="left:'+((i*53)%100)+'%;top:'+((i*37)%80+8)+'%;animation-delay:-'+(i*0.5)+'s"></s>');
+ return h}
 const WXI=c=>c===0?'☀️':c<=2?'🌤':c===3?'☁️':c<=48?'🌫':c<=67?'🌧':c<=77?'❄️':c<=82?'🌦':'⛈';
-function wxShow(){const el=$('wx');if(el&&wxD)el.innerHTML='ঢাকা<br><b>'+WXI(wxD.c)+' '+bn(Math.round(wxD.t))+'°সে</b>'}
+function wxShow(){const el=$('wx');if(el&&wxD)el.innerHTML='ঢাকা<br><b><span class="wxi">'+WXI(wxD.c)+'</span> '+bn(Math.round(wxD.t))+'°সে</b>';const f=$('fxw');if(f&&wxD){const h=fxHtml();if(f._h!==h){f.innerHTML=h;f._h=h}}const b=document.querySelector('.ban');if(b&&b.dataset.ph!==phase())b.dataset.ph=phase()}
 function wxLoad(){try{fetch('https://api.open-meteo.com/v1/forecast?latitude=23.8103&longitude=90.4125&current=temperature_2m,weather_code&timezone=Asia%2FDhaka').then(r=>r.json()).then(j=>{if(j&&j.current){wxD={t:j.current.temperature_2m,c:j.current.weather_code};wxShow()}}).catch(()=>{})}catch(e){}}
 norm();
 /* ===== লগইন / অনুমোদন / পাবলিক পেজ ===== */
@@ -1221,8 +1356,8 @@ const hasG=()=>!!(U&&U.providerData.some(p=>p.providerId==='google.com'));
 const normBp=s=>{s=String(s||'').replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/^\s*bp[-\s]*/i,'').replace(/\D/g,'');return s.length>=6?s:''};
 const memOK=()=>!!(U&&M&&M.approved===true&&M.banned!==true&&M.pwSet===true&&!M.needPw&&!ui.forcePw&&hasG());
 const viewer=()=>isAdm||memOK();
-const PERMS=[['lv','ছুটি যোগ ও এডিট'],['lvd','ছুটি মুছে ফেলা'],['att','অনুপস্থিতি, বদলি ও হাজিরা'],['ro','ম্যানুয়াল রোস্টার ও ক্রম পরিবর্তন'],['ho','সরকারি ছুটির দিন'],['sp','বিশেষ ডিউটি বদলি ও ক্রম'],['nt','নোটিশ বোর্ড'],['tk','টিকার'],['ms','মেসেজ পাঠানো'],['cfg','সেটিংস দেখা ও সংরক্ষণ'],['pm','সদস্য যোগ ও সরানো']];
-const ACT={lv:'ladd clyes clno lmdlg lmyes lmed led lesv lcal lcd lcp lcn lcc lcok lvab lvar',lvd:'lmrm lrm',att:'abs cvd absyes rmabs st att',ro:'mdlg mrm myes mv ordt rmday dayd dayyes cov mgup mgdn mgab mgrs mgov',ho:'hadd hrm hrmyes hed hedsv hrest hdef',sp:'spdlg spyes spc spot',nt:'nadd nno nyes nrm ned nec nupd',tk:'tkt tkc tksv',ms:'bc bcsel bcall bcnone bcgo bcsent bcback wa wyes sent yes unsent spsent pn bcn ntfall',cfg:'set save psave pset',pm:'addp rmp rpl'};
+const PERMS=[['lv','ছুটি যোগ ও এডিট'],['lvd','ছুটি মুছে ফেলা'],['att','অনুপস্থিতি, বদলি ও হাজিরা'],['ro','ম্যানুয়াল রোস্টার ও ক্রম পরিবর্তন'],['ho','সরকারি ছুটির দিন'],['sp','বিশেষ ডিউটি বদলি ও ক্রম'],['nt','নোটিশ বোর্ড'],['tk','টিকার'],['ms','মেসেজ পাঠানো'],['ri','আর আই অফিস এন্ট্রি'],['cfg','সেটিংস দেখা ও সংরক্ষণ'],['pm','সদস্য যোগ ও সরানো']];
+const ACT={lv:'ladd clyes clno lmdlg lmyes lmed led lesv lcal lcd lcp lcn lcc lcok lvab lvar',lvd:'lmrm lrm',att:'abs cvd absyes rmabs st att',ro:'mdlg mrm myes mv ordt rmday dayd dayyes cov mgup mgdn mgab mgrs mgov',ho:'hadd hrm hrmyes hed hedsv hrest hdef',sp:'spdlg spyes spc spot',nt:'nadd nno nyes nrm ned nec nupd',tk:'tkt tkc tksv',ms:'bc bcsel bcall bcnone bcgo bcsent bcback wa wyes sent yes unsent spsent pn bcn ntfall',ri:'riadd rirm',cfg:'set save psave pset',pm:'addp rmp rpl'};
 const PEXP={lv:['lvd'],ro:['att'],ho:['sp'],nt:['tk'],cfg:['pm']};
 const expP=l=>{const s=new Set(l||[]);(l||[]).forEach(k=>(PEXP[k]||[]).forEach(x=>s.add(x)));return[...s]};
 const plOf=m=>m?(m.pv===2?(m.perms||[]):expP(m.perms)):[];
@@ -1953,6 +2088,7 @@ async function pubWeek(){
 }
 {const _t=tick,_w=wxShow;tick=function(){try{_t.apply(this,arguments)}catch(e){}};wxShow=function(){try{_w.apply(this,arguments)}catch(e){}}}
 
+thmApply();
 try{gateInit()}catch(x){console.error(x);authReady=true}
 setInterval(tick,1000);
 render();
