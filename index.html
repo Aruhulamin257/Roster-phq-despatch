@@ -1216,9 +1216,6 @@ function lsChk(x,pr,pd){const g=n=>+n||0,B=bn,p=[];
     const o=g(a[1]),r=g(a[2]),s=a[3],m=g(a[4]);
     if(a[5]){const v=o+r-s;if(v!==m||v<0)p.push(a[0]+': '+B(o)+'+'+B(r)+'−'+B(s)+'='+(v<0?'প্রেরণ বেশি':B(v))+', ঘরে '+B(m))}
     else{const u=r-s;if(u<0)p.push(a[0]+': প্রেরণ ('+B(s)+') গ্রহণের ('+B(r)+') চেয়ে বেশি');else if(m<u)p.push(a[0]+': মুলতবি '+B(m)+' < না-পাঠানো '+B(u))}});
-  if(pr){const c=[['নরমাল',x.po,pr.mn],['জিইপি',x.pg,pr.mg],['আগত বাহক',x.pb,pr.mb]].filter(a=>g(a[1])!==g(a[2]));
-    if(c.length)p.push('আগের মুলতবি '+fd(pd)+' তারিখের হিসাবের মুলতবির সাথে মেলেনি — '+c.map(a=>a[0]+' '+B(g(a[1]))+' (আগের হিসাবে '+B(g(a[2]))+')').join(', '));
-    const pe=pr.r2||pd,st=x.r1||x.r2||x.d;if(st<=pe)p.push('গ্রহণের সময়কাল আগের হিসাবের ('+fd(pe)+' পর্যন্ত) সাথে মিশে গেছে — দুইবার গণনা হতে পারে')}
   return p}
 function lsAgg(ym){const rc=(S.lt&&S.lt.recs)||{},all=Object.keys(rc).sort(),ks=all.filter(k=>k.slice(0,7)===ym),T={rn:0,rb:0,rg:0,sn:0,sg:0,sb:0,rt:0,st:0,mp:0,days:ks.length,rows:[],best:null,op:null,cl:null,last:null};
   ks.forEach(k=>{const x=rc[k],t=ltTot(x),sg=(+x.sgm||0)+(+x.sga||0),mp=(+x.mn||0)+(+x.mg||0)+(+x.mb||0),ix=all.indexOf(k),pd=ix>0?all[ix-1]:'',pr=pd?rc[pd]:null;
@@ -1230,7 +1227,7 @@ function lsAgg(ym){const rc=(S.lt&&S.lt.recs)||{},all=Object.keys(rc).sort(),ks=
   return T}
 function lsLedger(T){if(!T.days)return '';
   const nm=['নরমাল/অর্ডিনারী','জিইপি','আগত বাহক মারফত'],op=[T.op.n,T.op.g,T.op.b],rc=[T.rn,T.rg,T.rb],sn=[T.sn,T.sg,T.sb],cl=[T.cl.n,T.cl.g,T.cl.b],bad=T.rows.filter(r=>r.pr.length),sum=a=>a.reduce((t,v)=>t+v,0);
-  let h='<div class="note'+(bad.length?'':' n2c')+'" style="font-size:13px"><b>'+(bad.length?'⚠ '+bn(T.days)+' টি হিসাবের মধ্যে '+bn(bad.length)+' টিতে অমিল পাওয়া গেছে':'✅ এই মাসের '+bn(T.days)+' টি হিসাবই নিয়মমতো মিলেছে')+'</b>'+bad.map(r=>'<div style="margin-top:5px"><b>'+fd(r.d)+'</b><br>'+r.pr.map(esc).join('<br>')+'</div>').join('')+'<div style="margin-top:6px;font-size:11px;opacity:.85">যাচাইয়ের নিয়ম চিঠির হিসাবের ঘরের মতোই: নরমাল/জিইপিতে মুলতবি না-পাঠানোর কম হবে না; আগত বাহকে আগের + গ্রহণ − প্রেরণ = মুলতবি; আর প্রতিটি হিসাবের আগের মুলতবি = আগের হিসাবের মুলতবি।</div></div>';
+  let h='<div class="note'+(bad.length?'':' n2c')+'" style="font-size:13px"><b>'+(bad.length?'⚠ '+bn(T.days)+' টি হিসাবের মধ্যে '+bn(bad.length)+' টিতে অমিল পাওয়া গেছে':'✅ এই মাসের '+bn(T.days)+' টি হিসাবই নিয়মমতো মিলেছে')+'</b>'+bad.map(r=>'<div style="margin-top:5px"><b>'+fd(r.d)+'</b><br>'+r.pr.map(esc).join('<br>')+'</div>').join('')+'<div style="margin-top:6px;font-size:11px;opacity:.85">যাচাইয়ের নিয়ম চিঠির হিসাবের ঘরের মতোই: নরমাল/জিইপিতে মুলতবি না-পাঠানোর কম হবে না; আগত বাহকে আগের + গ্রহণ − প্রেরণ = মুলতবি।</div></div>';
   h+='<h2>🧾 মাসের হিসাব</h2><div class="card tw"><table><tr><th>ধরন</th><th>শুরুতে মুলতবি</th><th>গ্রহণ</th><th>প্রেরণ</th><th>সর্বশেষ মুলতবি</th></tr>'+nm.map((n,i)=>'<tr><td>'+n+'</td><td>'+bn(op[i])+'</td><td>'+bn(rc[i])+'</td><td>'+bn(sn[i])+'</td><td>'+bn(cl[i])+'</td></tr>').join('')+'<tr><td><b>সর্বমোট</b></td><td><b>'+bn(sum(op))+'</b></td><td><b>'+bn(sum(rc))+'</b></td><td><b>'+bn(sum(sn))+'</b></td><td><b>'+bn(sum(cl))+'</b></td></tr></table></div><div class="sub" style="margin:-4px 2px 8px;font-size:11px">শুরুতে মুলতবি = মাসের প্রথম হিসাবের "আগের মুলতবি"; সর্বশেষ মুলতবি = '+fd(T.last)+' তারিখের হিসাব। নরমাল ও জিইপির মুলতবি হাতে গোনা সংখ্যা, তাই শুধু যোগ-বিয়োগে মিলতে বাধ্য নয়।</div>';
   return h}
 function lsSix(ym){const o=[];for(let i=-5;i<=0;i++){const m=lsShift(i,ym),T=lsAgg(m);o.push({l:LSM[+m.slice(5,7)-1],s:LMS[+m.slice(5,7)-1],a:T.rt,b:T.st})}return o}
@@ -1294,7 +1291,7 @@ function lsDoc(ym,pv,bw){const T=lsAgg(ym),six=lsSix(ym),me=ltMe(),avg=T.days?Ma
   +(T.days?kp+vb+led+'<div class="s">দিনভিত্তিক গ্রহণ ও প্রেরণ</div><div class="ch">'+lsDBars(T.rows,'d',bw,700,180)+lg+'</div>'
   +'<div class="two"><div><div class="s">গ্রহণের ভাগ</div><div class="ch" style="height:calc(100% - 30px);display:flex;align-items:center;justify-content:center">'+dn+'</div></div><div><div class="s">ধরন অনুযায়ী</div><div class="ch">'+ty+lg+'</div></div></div>'
   +'<div class="s">গত ৬ মাসের তুলনা</div><div class="ch">'+lsDBars(six.map(x=>({l:x.s,a:x.a,b:x.b})),'m',bw,700,150)+lg+'</div>'+tb
-  +'<div class="nt">যাচাইয়ের নিয়ম: নরমাল/জিইপিতে মুলতবি না-পাঠানোর কম হবে না; আগত বাহকে আগের + গ্রহণ − প্রেরণ = মুলতবি; প্রতিটি হিসাবের আগের মুলতবি আগের হিসাবের মুলতবির সমান। "প্রতি হিসাবে গড়" = মোট প্রেরণ ÷ হিসাবের দিন।</div>':'<div class="vb no" style="margin-top:12px"><span class="vi">!</span><div><b>এই মাসে কোনো হিসাব সংরক্ষিত নেই</b></div></div>')
+  +'<div class="nt">যাচাইয়ের নিয়ম: নরমাল/জিইপিতে মুলতবি না-পাঠানোর কম হবে না; আগত বাহকে আগের + গ্রহণ − প্রেরণ = মুলতবি। "প্রতি হিসাবে গড়" = মোট প্রেরণ ÷ হিসাবের দিন।</div>':'<div class="vb no" style="margin-top:12px"><span class="vi">!</span><div><b>এই মাসে কোনো হিসাব সংরক্ষিত নেই</b></div></div>')
   +'<div class="sg"><div><i></i>প্রস্তুতকারী: '+esc(me.n)+(me.s?' ('+esc(me.s)+')':'')+'</div><div><i></i>শাখা প্রধানের স্বাক্ষর ও সীল</div></div>'
   +'<div class="ft"><span>প্রিন্টের সময়: '+bn(new Date().toLocaleString('bn-BD',{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}))+'</span><span>কেন্দ্রীয় ডেসপাচ শাখা · পুলিশ হেডকোয়ার্টার্স</span></div></body></html>'}
 function lsPrClose(){const e=$('lspm');if(e)e.remove()}
