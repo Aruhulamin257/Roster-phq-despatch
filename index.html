@@ -92,6 +92,7 @@ select,input,textarea{border:1px solid var(--bd);background:var(--card);color:va
 .ban .nbell .nbt{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;margin-left:0;font-size:12.5px;font-weight:600;letter-spacing:.3px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;transition:max-width .28s ease,opacity .2s ease,margin .28s ease}
 @media (hover:hover) and (pointer:fine){.ban .nbell:hover{background:rgba(255,255,255,.28)}.ban .nbell:hover .nbt,.ban .nbell:focus-visible .nbt{max-width:110px;opacity:1;margin-left:8px}}
 .ban .wx{position:absolute;z-index:5;left:10px;top:8px;font-size:11px;line-height:1.3;text-align:left;color:#dfe6ff;background:rgba(255,255,255,.12);border-radius:10px;padding:3px 8px}.ban .wx:empty{display:none}
+.hero.sp{border:2px solid var(--gd);background:linear-gradient(135deg,var(--wrbg),var(--card) 78%);box-shadow:0 3px 16px rgba(201,162,74,.38)}.hero.sp .hl{color:var(--wr);font-weight:800;font-size:15px;letter-spacing:.2px}
 .sky{transition:opacity .8s,filter .8s}.ban[data-wx=rain] .sky,.ban[data-wx=storm] .sky{opacity:.25;filter:blur(2px)}.ban[data-wx=cloud] .sky,.ban[data-wx=mist] .sky,.ban[data-wx=snow] .sky{opacity:.55;filter:blur(1px)}.tabs.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.ban .wx b{font-size:13px;color:#fff}
 .hero{background:linear-gradient(135deg,var(--acbg),var(--card) 70%)}
 #app{display:flex;flex-direction:column}.colL,.colR{display:contents}.a-ban{order:1}.a-tabs{order:2}.a-nt{order:3}.a-hero{order:4}.a-main{order:5}.a-ft{order:6}
@@ -600,15 +601,19 @@ function heroHtml(out,sp){
   const ftm=t=>{try{return new Date(t).toLocaleTimeString('bn-BD',{timeZone:'Asia/Dhaka',hour:'numeric',minute:'2-digit',hour12:true})}catch(e){return ''}};
   const aR=on&&who?attOf('r',who):null;
   const st=S.status[today]||(aR?'in':''),stT=st==='in'?(S.status[today]==='in'?'✅ ডিউটিতে আছেন':'✅ ডিউটিতে আছেন (নিজে উপস্থিতি দিয়েছেন)'):st==='out'?'❌ আজ ডিউটিতে নেই':'⏳ এখনো নিশ্চিত হয়নি';
-  let h='<div class="hero">';
-  if(w&&who){const p=P(who);
+  const sx=on?null:sp.find(x=>x.date===today&&x.duty),aS=sx?attOf('s',sx.duty):null;
+  let h='<div class="hero'+(sx?' sp':'')+'">';
+  if(sx){const p=P(sx.duty);
+    h+='<div class="hl">⭐ আজ বিশেষ ডিউটি'+(sx.name?' — '+esc(sx.name):'')+'</div><div class="hr">'+avt(sx.duty,72)+'<div><div class="hn"><span data-a="prof" data-id="'+sx.duty+'" class="lk2">'+esc(fullnm(sx.duty))+'</span>'+tg(sx.duty)+'</div>'+(p&&p.role?'<div class="sub">'+esc(p.role)+'</div>':'')+(aS?'<div style="margin-top:2px">✅ হাজির হয়েছেন ('+ftm(aS.t)+')</div>':'')+'</div></div>';
+    h+='<div class="hd2">🗓 '+wkdn(today)+' ('+fd(today)+')</div>';
+    if(w&&who)h+='<div class="sub" style="margin-top:8px">আগামী রোস্টার ডিউটি: <b>'+esc(fullnm(who))+'</b> — '+rgs(w.date)+'</div>';
+  }else if(w&&who){const p=P(who);
     h+='<div class="hl">'+(on?'আজ ডিউটিতে ('+wkdn(today)+')':'আগামী রোস্টার ডিউটি')+'</div><div class="hr">'+avt(who,72)+'<div><div class="hn"><span data-a="prof" data-id="'+who+'" class="lk2">'+esc(fullnm(who))+'</span>'+tg(who)+'</div>'+(p.role?'<div class="sub">'+esc(p.role)+'</div>':'')+(on?'<div style="margin-top:2px">'+stT+'</div>':'')+'</div></div>';
     h+='<div class="hd2">🗓 '+rgs(w.date)+'</div>';
     if(on&&nx)h+='<div class="sub" style="margin-top:6px">পরবর্তী ডিউটি: <b>'+esc(fullnm(nx.duty))+'</b> — '+rgs(nx.date)+'</div>';
   }else h+='<div class="hl">রোস্টার ডিউটি</div><div class="sub">রোস্টারে কোনো সদস্য নেই</div>';
-  const sx=sp.find(x=>x.date===today&&x.duty),aS=sx?attOf('s',sx.duty):null,sn=sp.find(x=>x.date>today&&x.duty);
-  if(sx)h+='<div class="note" style="background:var(--acbg);color:var(--tx)">⭐ আজ বিশেষ ডিউটি ('+esc(sx.name)+'): <b>'+esc(fullnm(sx.duty))+'</b></div>';
-  else if(sn)h+='<div class="sub" style="margin-top:6px">⭐ আগামী বিশেষ ডিউটি ('+esc(sn.name)+'): <b>'+esc(fullnm(sn.duty))+'</b> — '+fd(sn.date)+'</div>';
+  const sn=sp.find(x=>x.date>today&&x.duty);
+  if(!sx&&sn)h+='<div class="sub" style="margin-top:6px">⭐ আগামী বিশেষ ডিউটি ('+esc(sn.name)+'): <b>'+esc(fullnm(sn.duty))+'</b> — '+fd(sn.date)+'</div>';
   let r='';
   if(on&&who&&isMe(who)&&!aR&&S.status[today]!=='out')r+='<button class="pri" data-a="selfatt" data-k="r">🙋 আমি হাজির হয়েছি</button>';
   if(sx&&isMe(sx.duty)&&!aS)r+='<button class="pri" data-a="selfatt" data-k="s">🙋 আমি বিশেষ ডিউটিতে হাজির হয়েছি</button>';
@@ -619,7 +624,9 @@ function heroHtml(out,sp){
       r+='<button class="wa" data-a="wa" data-u="https://wa.me/?text='+encodeURIComponent(mo)+'" data-m="আপনি কি আজকের হাজিরার ঘোষণা WhatsApp-এ জানাতে চান?">📢 হাজিরার ঘোষণা (WhatsApp)</button>'+((isAdm&&NOTIFY_URL)?'<button data-a="ntfall" data-m="'+esc(mo)+'" data-t="ডিউটিতে কর্তব্যরত">🔔 সবাইকে নোটিফিকেশনে জানান</button>':'');
       if(S.onsent&&S.onsent[today])ann='<div class="sent">✓ আজকের হাজিরার ঘোষণা নোটিফিকেশনে পাঠানো হয়েছে ('+esc(S.onsent[today])+')</div>'}
     else ann='<div class="sub" style="margin-top:6px">হাজিরার ঘোষণা দিতে আগে "✅ আছেন" চাপুন।</div>'}
-  if(w&&who){const hm=(on?'আজকের রোস্টার ডিউটি: ':'আগামী রোস্টার ডিউটি: ')+fullnm(who)+' — '+rgs(w.date)+(on?' ('+stT+')':'');
+  if(sx){const hm='আজকের বিশেষ ডিউটি'+(sx.name?' ('+sx.name+')':'')+': '+fullnm(sx.duty);
+    r+='<button class="wa" data-a="wa" data-u="https://wa.me/?text='+encodeURIComponent(hm)+'" data-m="আপনি কি ডিউটির তথ্য WhatsApp-এ জানাতে চান?">WhatsApp-এ জানান</button>'+(vcall()?callBtn(sx.duty,'📞 ডিউটিকারীকে কল'):'')}
+  else if(w&&who){const hm=(on?'আজকের রোস্টার ডিউটি: ':'আগামী রোস্টার ডিউটি: ')+fullnm(who)+' — '+rgs(w.date)+(on?' ('+stT+')':'');
     r+='<button class="wa" data-a="wa" data-u="https://wa.me/?text='+encodeURIComponent(hm)+'" data-m="আপনি কি ডিউটির তথ্য WhatsApp-এ জানাতে চান?">WhatsApp-এ জানান</button>'+(vcall()?callBtn(who,'📞 ডিউটিকারীকে কল'):'')}
   if(S.office)r+='<button data-a="call" data-cn="'+esc(String(S.office).replace(/[^\d+]/g,''))+'" data-p="অফিসের সরকারি নম্বর">☎ অফিস: '+esc(S.office)+'</button>';
   let sl='';
