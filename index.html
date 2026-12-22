@@ -410,20 +410,20 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--acbg) 0%,var(--bg) 62%)
 .lsmw button{background:linear-gradient(135deg,#172554,#1e3a8a 60%,#2d4bb3);color:#f8e7b0;border:1px solid #c9a24a;border-radius:999px;padding:9px 22px;font-weight:800;box-shadow:0 6px 16px rgba(23,37,84,.28)}
 .lsmw button small{font-weight:500;opacity:.85}
 .lsmw button.lsls{background:var(--card);color:var(--ac);box-shadow:none;padding:9px 16px}
-.lcm{display:flex;align-items:center;justify-content:space-between;margin:10px 2px}
-.lcm b{font-size:15px}
-.lcg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.lcw{font-size:11px;text-align:center;opacity:.7;padding:2px 0}
-.lcc{position:relative;aspect-ratio:1/1.05;border-radius:12px;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
-.lcc.fr{background:rgba(220,38,38,.06)}
-.lcc.has{background:linear-gradient(145deg,var(--acbg),var(--card));border-color:rgba(201,162,74,.65);box-shadow:0 2px 6px rgba(30,58,138,.12)}
-.lcc small{font-size:9px;line-height:1.1;opacity:.85}
-.lcc u{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;text-decoration:none}
-.lcc u.pn{background:#c9a24a}.lcc u.ok{background:#16a34a}
-.lcc.td{box-shadow:0 0 0 2px var(--ac)}
-.lcc.sl{background:linear-gradient(135deg,#172554,#2d4bb3);color:#fff;border-color:#c9a24a}
-.lcc.lce{background:none;border:0;box-shadow:none;cursor:default}
-.lcs{display:flex;justify-content:space-around;gap:6px;margin:10px 0 4px;padding:7px 8px;border-radius:12px;background:rgba(30,58,138,.08);font-size:12.5px;font-weight:600}
+.kvm{display:flex;align-items:center;justify-content:space-between;margin:10px 2px}
+.kvm b{font-size:15px}
+.kvg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.kvw{font-size:11px;text-align:center;opacity:.7;padding:2px 0}
+.kvc{position:relative;aspect-ratio:1/1.05;border-radius:12px;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+.kvc.fr{background:rgba(220,38,38,.06)}
+.kvc.has{background:linear-gradient(145deg,var(--acbg),var(--card));border-color:rgba(201,162,74,.65);box-shadow:0 2px 6px rgba(30,58,138,.12)}
+.kvc small{font-size:9px;line-height:1.1;opacity:.85}
+.kvc u{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;text-decoration:none}
+.kvc u.pn{background:#c9a24a}.kvc u.ok{background:#16a34a}
+.kvc.td{box-shadow:0 0 0 2px var(--ac)}
+.kvc.sl{background:linear-gradient(135deg,#172554,#2d4bb3);color:#fff;border-color:#c9a24a}
+.kvc.lce{background:none;border:0;box-shadow:none;cursor:default}
+.kvs{display:flex;justify-content:space-around;gap:6px;margin:10px 0 4px;padding:7px 8px;border-radius:12px;background:rgba(30,58,138,.08);font-size:12.5px;font-weight:600}
 </style></head>
 <body><main id="app"></main>
 <script type="application/json" id="data">{"start":"2026-11-06","people":[]}</script>
@@ -1306,12 +1306,12 @@ function ltCard(k,recs){const x=recs[k],T=ltTot(x),c=ltCost(x),pd2=(+x.mn||0)+(+
   +(x.gn?'<div class="ltnt"><b>নোট:</b> '+esc(x.gn)+'</div>':'')+(x.pn?'<div class="ltnt"><b>⏳ মুলতবির মন্তব্য:</b> '+esc(x.pn)+'</div>':'')
   +'<div class="lsx2">'+(au?'<div class="ltnt au ex"><b>অটো নোট:</b> '+esc(au)+'</div>':'')+ltWhoC(x)+ltEd(x)+'</div></div>'}
 function ltCalView(recs){const ym=ui.ltcm||iso(new Date()).slice(0,7),Y=+ym.slice(0,4),M=+ym.slice(5,7),first=new Date(Y,M-1,1).getDay(),nd=new Date(Y,M,0).getDate(),today=iso(new Date()),sel=ui.ltcd||'',T=lsAgg(ym);
-  let h='<div class="lcm"><button class="mini" onclick="ui.ltcm=lsShift(-1,\''+ym+'\');ui.ltcd=\'\';render()">◀</button><b>'+lsYM(ym)+'</b><button class="mini" onclick="ui.ltcm=lsShift(1,\''+ym+'\');ui.ltcd=\'\';render()">▶</button></div><div class="lcg">';
-  ['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'].forEach(n=>{h+='<div class="lcw">'+n+'</div>'});
-  for(let i=0;i<first;i++)h+='<i class="lcc lce"></i>';
-  for(let d=1;d<=nd;d++){const k=ym+'-'+('0'+d).slice(-2),x=recs[k],pd=x?(+x.mn||0)+(+x.mg||0)+(+x.mb||0):0,cl='lcc'+(x?' has':'')+(k===today?' td':'')+(k===sel?' sl':'')+(new Date(Y,M-1,d).getDay()===5?' fr':'');
+  let h='<div class="kvm"><button class="mini" onclick="ui.ltcm=lsShift(-1,\''+ym+'\');ui.ltcd=\'\';render()">◀</button><b>'+lsYM(ym)+'</b><button class="mini" onclick="ui.ltcm=lsShift(1,\''+ym+'\');ui.ltcd=\'\';render()">▶</button></div><div class="kvg">';
+  ['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'].forEach(n=>{h+='<div class="kvw">'+n+'</div>'});
+  for(let i=0;i<first;i++)h+='<i class="kvc lce"></i>';
+  for(let d=1;d<=nd;d++){const k=ym+'-'+('0'+d).slice(-2),x=recs[k],pd=x?(+x.mn||0)+(+x.mg||0)+(+x.mb||0):0,cl='kvc'+(x?' has':'')+(k===today?' td':'')+(k===sel?' sl':'')+(new Date(Y,M-1,d).getDay()===5?' fr':'');
     h+='<div class="'+cl+'" onclick="ui.ltcd=\''+(k===sel?'':k)+'\';render()"><b>'+bn(d)+'</b>'+(x?'<small>📤'+bn(ltTot(x).st)+'</small><u class="'+(pd>0?'pn':'ok')+'"></u>':'')+'</div>'}
-  h+='</div><div class="lcs"><span>🗓 '+bn(T.days)+' দিনের হিসাব</span><span>📥 '+bn(T.rt)+'</span><span>📤 '+bn(T.st)+'</span></div><div class="sub" style="margin:2px 2px 8px;font-size:11px"><span style="color:#c9a24a">●</span> মুলতবি আছে · <span style="color:#16a34a">●</span> মুলতবি নেই · হিসাব আছে এমন দিনে চাপুন</div>';
+  h+='</div><div class="kvs"><span>🗓 '+bn(T.days)+' দিনের হিসাব</span><span>📥 '+bn(T.rt)+'</span><span>📤 '+bn(T.st)+'</span></div><div class="sub" style="margin:2px 2px 8px;font-size:11px"><span style="color:#c9a24a">●</span> মুলতবি আছে · <span style="color:#16a34a">●</span> মুলতবি নেই · হিসাব আছে এমন দিনে চাপুন</div>';
   if(sel)h+=recs[sel]?ltCard(sel,recs):'<div class="card sub">'+fd(sel)+' তারিখে কোনো হিসাব নেই।'+(ltEdit()?' <button class="mini" data-a="ltop" data-d="'+sel+'">➕ হিসাব লিখুন</button>':'')+'</div>';
   return h}
 function ltSaved(recs){const v=ui.ltsv==='cal'?'cal':'list',q=ui.ltq||'',all=Object.keys(recs),ks0=all.slice().sort().reverse().filter(k=>!q||k===q),N=ui.ltn||5,rest=ks0.length-Math.min(ks0.length,N),ks=ks0.slice(0,N);
