@@ -453,6 +453,31 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--acbg) 0%,var(--bg) 62%)
 body:not(.selon){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
 }
+
+/* চিঠির হিসাব — প্রিমিয়াম ঘড়ি */
+.ltmw{display:block}
+.ltmb{width:100%;min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:4px 8px;border-radius:999px;border:1px solid #c9a24a;background:linear-gradient(135deg,#172554,#2d4bb3);color:#f8e7b0;font-size:12.5px;font-weight:700;box-shadow:0 3px 10px rgba(23,37,84,.28);white-space:nowrap}
+.ltmb.em{background:var(--card);color:var(--ac);box-shadow:none;border-style:dashed}
+.ltmb:disabled{opacity:.6}
+#ltpk{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-end;justify-content:center;-webkit-user-select:none;user-select:none}
+#ltpk .ltpb{position:absolute;inset:0;background:rgba(8,14,40,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#ltpk .ltps{position:relative;width:min(420px,100%);padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:linear-gradient(165deg,#0f1f4d,#1b2f8f 70%);color:#fff;border-top:3px solid #c9a24a;box-shadow:0 -12px 40px rgba(0,0,0,.45);animation:ltup .22s ease-out}
+@keyframes ltup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:600px){#ltpk{align-items:center}#ltpk .ltps{border-radius:26px;border:1px solid #c9a24a}}
+#ltpk .ltpt2{text-align:center;font-weight:800;color:#f8e7b0;font-size:14px;margin-bottom:6px}
+#ltpk .ltph{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 8px}
+#ltpk .ltph>span{font-size:44px;font-weight:800;line-height:1}
+#ltpk .ltpt{min-width:84px;padding:6px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:42px;font-weight:800;line-height:1.1}
+#ltpk .ltpt.on{background:linear-gradient(135deg,#fde68a,#c9a24a);color:#1b2559;border-color:#fde68a}
+#ltpk .ltpa{display:flex;flex-direction:column;gap:6px;margin-left:8px}
+#ltpk .ltpa button{padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:13px}
+#ltpk .ltpa button.on{background:linear-gradient(135deg,#fde68a,#c9a24a);color:#1b2559}
+#ltpk .ltpd{width:min(300px,86vw);margin:6px auto;touch-action:none;cursor:pointer}
+#ltpk .ltpd svg{width:100%;height:auto;display:block;pointer-events:none}
+#ltpk .ltph2{text-align:center;font-size:12px;opacity:.75;margin-bottom:10px}
+#ltpk .ltpf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#ltpk .ltpf button{padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700}
+#ltpk .ltpf button.pri{background:linear-gradient(135deg,#fde68a,#c9a24a);color:#1b2559;border-color:#fde68a;flex:1;min-width:130px}
 </style></head>
 <body><main id="app"></main>
 <script type="application/json" id="data">{"start":"2026-11-06","people":[]}</script>
@@ -1122,6 +1147,26 @@ function ltAutoNote(r){const g=n=>+n||0,pg=g(r.pg),rg=g(r.rg),sm=g(r.sgm),sa=g(r
   if(sm>pg)t+='। কমপক্ষে '+bn(sm-pg)+' টি জিইপি আগের হিসাবের পর থেকে সকালের প্রেরণের আগে এসেছে';
   return t}
 function ltNoteUp(){const na=$('lt_gna');if(!na)return;const gn=$('lt_gn'),t=gn&&gn.value.trim()?'':ltAutoNote({pg:ltN('lt_pg'),rg:ltN('lt_rg'),sgm:ltN('lt_sgm'),sga:ltN('lt_sga'),mg:ltN('lt_mg'),tgm:ltV('lt_tgm'),tga:ltV('lt_tga')});na.textContent=t?'অটো নোট: '+t:'';na.style.display=t?'':'none'}
+function ltTmFmt(v){if(!/^\d\d:\d\d/.test(v||''))return 'সময়';let h=+v.slice(0,2),p=h>=12?'PM':'AM';h=h%12||12;return bn(('0'+h).slice(-2))+':'+bn(v.slice(3,5))+' '+p}
+var ltPk=null;
+function ltTmOpen(k){const old=$('ltpk');if(old)old.remove();const e=$('lt_'+k),v=(e&&e.value)||'',n=new Date();let h24=n.getHours(),m=n.getMinutes();if(/^\d\d:\d\d/.test(v)){h24=+v.slice(0,2);m=+v.slice(3,5)}
+ltPk={k:k,h:h24%12||12,m:m,pm:h24>=12,mode:'h'};const o=document.createElement('div');o.id='ltpk';o.innerHTML='<div class="ltpb" onclick="ltTmClose()"></div><div class="ltps"></div>';document.body.appendChild(o);
+if(!window._ltpL)window._ltpL=hlPush(()=>{window._ltpL=false;ltTmClose(1)});ltTmDraw()}
+function ltTmClose(fromBack){const o=$('ltpk');if(o)o.remove();ltPk=null;if(window._ltpL){window._ltpL=false;if(fromBack!==1)hlBack()}}
+function ltTmSvg(){const p=ltPk,isH=p.mode==='h',pad=n=>('0'+n).slice(-2),pos=(d,r)=>[130+r*Math.sin(d*Math.PI/180),130-r*Math.cos(d*Math.PI/180)],sd=isH?(p.h%12)*30:p.m*6,sp=pos(sd,100);
+let g='<svg viewBox="0 0 260 260"><defs><radialGradient id="ltg" cx="50%" cy="40%"><stop offset="0" stop-color="#2a409f"/><stop offset="1" stop-color="#101d52"/></radialGradient><linearGradient id="ltgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs><circle cx="130" cy="130" r="126" fill="url(#ltg)" stroke="#c9a24a" stroke-width="2"/>';
+for(let i=0;i<60;i++){const a=pos(i*6,i%5?119:113),b=pos(i*6,123);g+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="rgba(255,255,255,'+(i%5?.2:.45)+')" stroke-width="'+(i%5?1:1.8)+'"/>'}
+g+='<line x1="130" y1="130" x2="'+sp[0].toFixed(1)+'" y2="'+sp[1].toFixed(1)+'" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><circle cx="130" cy="130" r="6" fill="#fbbf24"/><circle cx="'+sp[0].toFixed(1)+'" cy="'+sp[1].toFixed(1)+'" r="22" fill="url(#ltgd)"/>';
+for(let i=1;i<=12;i++){const val=isH?i:(i*5)%60,q=pos(i*30,100),sel=isH?p.h===i:p.m===val;g+='<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+6).toFixed(1)+'" text-anchor="middle" font-size="17" font-weight="700" fill="'+(sel?'#1b2559':'#fff')+'">'+bn(isH?i:pad(val))+'</text>'}
+if(!isH&&p.m%5)g+='<text x="'+sp[0].toFixed(1)+'" y="'+(sp[1]+6).toFixed(1)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#1b2559">'+bn(pad(p.m))+'</text>';
+return g+'</svg>'}
+function ltTmDraw(){const p=ltPk,box=document.querySelector('#ltpk .ltps');if(!p||!box)return;const isH=p.mode==='h',pad=n=>('0'+n).slice(-2),T={tn:'নরমাল প্রেরণের সময়',tgm:'জিইপি সকালের প্রেরণের সময়',tga:'জিইপি বিকালের প্রেরণের সময়'};
+box.innerHTML='<div class="ltpt2">🕒 '+(T[p.k]||'সময় বাছুন')+'</div><div class="ltph"><button class="ltpt'+(isH?' on':'')+'" id="ltph1" onclick="ltPk.mode=\'h\';ltTmDraw()">'+bn(pad(p.h))+'</button><span>:</span><button class="ltpt'+(isH?'':' on')+'" id="ltph2" onclick="ltPk.mode=\'m\';ltTmDraw()">'+bn(pad(p.m))+'</button><div class="ltpa"><button class="'+(p.pm?'':'on')+'" onclick="ltPk.pm=false;ltTmDraw()">AM</button><button class="'+(p.pm?'on':'')+'" onclick="ltPk.pm=true;ltTmDraw()">PM</button></div></div><div class="ltpd" id="ltdw">'+ltTmSvg()+'</div><div class="ltph2">'+(isH?'ঘণ্টা বাছুন — ঘড়িতে চাপুন বা আঙুল টানুন':'মিনিট বাছুন — ঘড়িতে চাপুন বা আঙুল টানুন')+'</div><div class="ltpf"><button onclick="ltTmNow()">এখন</button><button onclick="ltTmSet(\'\')">মুছুন</button><button onclick="ltTmClose()">বাতিল</button><button class="pri" onclick="ltTmOk()">✓ ঠিক আছে</button></div>';
+const w=$('ltdw');let down=false;const f=e=>{const r=w.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;let d=Math.atan2(x,-y)*180/Math.PI;if(d<0)d+=360;if(ltPk.mode==='h')ltPk.h=Math.round(d/30)%12||12;else ltPk.m=Math.round(d/6)%60;w.innerHTML=ltTmSvg();const a=$('ltph1'),b=$('ltph2');if(a)a.textContent=bn(pad(ltPk.h));if(b)b.textContent=bn(pad(ltPk.m))};
+w.addEventListener('pointerdown',e=>{down=true;try{w.setPointerCapture(e.pointerId)}catch(x){}f(e);e.preventDefault()});w.addEventListener('pointermove',e=>{if(down)f(e)});const up=()=>{if(!down)return;down=false;if(ltPk&&ltPk.mode==='h'){ltPk.mode='m';setTimeout(ltTmDraw,160)}};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',()=>{down=false})}
+function ltTmNow(){const n=new Date(),h=n.getHours();ltPk.h=h%12||12;ltPk.pm=h>=12;ltPk.m=n.getMinutes();ltPk.mode='m';ltTmDraw()}
+function ltTmOk(){const p=ltPk;if(!p)return;const h24=(p.h%12)+(p.pm?12:0);ltTmSet(('0'+h24).slice(-2)+':'+('0'+p.m).slice(-2))}
+function ltTmSet(v){const p=ltPk;if(!p)return;const e=$('lt_'+p.k),t=$('lt_'+p.k+'_t'),b=$('lt_'+p.k+'_b');if(e)e.value=v;if(t)t.textContent=ltTmFmt(v);if(b)b.classList.toggle('em',!v);ltTmClose();ltCalc()}
 function ltRev(b){ui.ltrev=!ui.ltrev;ui.ltrevPref=ui.ltrev;['rn','rg','rb'].forEach(k=>{const e=$('lt_'+k);if(e)delete e.dataset.r});if(b)b.classList.toggle('pri',!!ui.ltrev);ltCalc()}
 function ltRevFill(){if(!ui.ltrev)return;[['rn',['sn'],'mn','po'],['rg',['sgm','sga'],'mg','pg'],['rb',['sb'],'mb','pb']].forEach(a=>{const e=$('lt_'+a[0]);if(!e||e.dataset.r)return;const v=a[1].reduce((t,k)=>t+ltN('lt_'+k),0)+ltN('lt_'+a[2])-(a[3]?ltN('lt_'+a[3]):0);e.value=v>0?bn(v):''});['mn','mg','mb'].forEach(k=>{const e=$('lt_'+k);if(e)e.dataset.m=1})}
 function ltCalc(){try{ltNoteUp()}catch(e){} ltRevFill();[['n','lt_mn'],['g','lt_mg'],['b','lt_mb']].forEach(a=>{const w=$('lt_pnw_'+a[0]),t=$('lt_pn_'+a[0]);if(w)w.style.display=(ltN(a[1])>0||(t&&t.value.trim()))?'':'none'})
@@ -1311,7 +1356,7 @@ function ltForm(recs){
   const cf=(k,l)=>'<label><span class="lqc">'+l+'</span>'+qi(k,r[k])+'</label>';
   const pcv=(k,rk,sk)=>recs[d]?(r[k]||0):Math.max(0,ov(k)+(+r[rk]||0)-sk.reduce((t,x)=>t+(+r[x]||0),0));
   const pcf=(k,rk,sk)=>qi(k,pcv(k,rk,sk),(recs[d]?'data-m="1" ':'')+'oninput="this.dataset.m=1;ltIn(this)"');
-  const tm=k=>'<label class="lt0">🕒<input id="lt_'+k+'" type="time" onchange="ltCalc()" value="'+esc(r[k]||'')+'"></label>';
+  const tm=k=>'<span class="ltmw"><button type="button" class="ltmb'+(r[k]?'':' em')+'" id="lt_'+k+'_b" onclick="ltTmOpen(\''+k+'\')">🕒 <b id="lt_'+k+'_t">'+ltTmFmt(r[k]||'')+'</b></button><input id="lt_'+k+'" type="hidden" value="'+esc(r[k]||'')+'"></span>';
   const sr=(l,k,t)=>'<div class="lsr"><span>'+l+'</span>'+qi(k,r[k])+(t?tm(t):'<i></i>')+'</div>';
   const sy=s=>{const a=s.split('-');return bn(a[2]+'/'+a[1])},per=r.r1&&r.r1!==r.r2?sy(r.r1)+' – '+sy(r.r2||d):fd(r.r2||d),wd=pd(d).getDay();
   let h='<section class="lq"><div class="ldr">'+ltCal(d)+'<div class="ldi"><div class="ltl" style="margin:0 0 3px"><span class="ltk">'+wkdn(d)+'</span> '+(recs[d]?'<b>সংরক্ষিত — সম্পাদনা</b>':'নতুন হিসাব')+'</div>'+ltDsel('lt_d',d)+'</div></div>';
