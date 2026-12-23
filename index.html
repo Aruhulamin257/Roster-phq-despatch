@@ -478,6 +478,68 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 #ltpk .ltpf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #ltpk .ltpf button{padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700}
 #ltpk .ltpf button.pri{background:linear-gradient(135deg,#fde68a,#c9a24a);color:#1b2559;border-color:#fde68a;flex:1;min-width:130px}
+
+/* গুটিয়ে ফোল্ড হওয়ার ট্রাঞ্জিশন + আরও ছোট ছোট অবস্থা */
+@keyframes cxfade{from{opacity:0}to{opacity:.85}}
+@media(max-width:959px){
+.card.nt:not(.cxo){padding:7px 12px}
+.card.nt:not(.cxo) .ct{font-size:14px}
+.card.nt:not(.cxo) .cxp{-webkit-line-clamp:1;font-size:12px;margin-top:1px;animation:cxfade .6s ease}
+.hero:not(.cxo){padding:7px 12px;margin:8px 0}
+.hero:not(.cxo) .hl{font-size:12.5px;margin-bottom:2px}
+.hero:not(.cxo) .hr{gap:8px}
+.hero:not(.cxo) .hr>:first-child{width:30px!important;height:30px!important;font-size:17px!important}
+.hero:not(.cxo) .hn{font-size:14.5px}
+.hero:not(.cxo) .hd2{margin-top:2px;font-size:12px}
+.card.nt>:not(.ct):not(.cxp){transition:opacity .5s ease}
+.hero>:not(.hl):not(.hr):not(.hd2){transition:opacity .5s ease}
+.hero .hr>:first-child{transition:width .8s cubic-bezier(.4,0,.2,1),height .8s cubic-bezier(.4,0,.2,1),font-size .8s}
+.hero .hn,.hero .hl,.hero .hd2{transition:font-size .8s cubic-bezier(.4,0,.2,1),margin .8s cubic-bezier(.4,0,.2,1)}
+.card.nt.cxc{padding:7px 12px}
+.card.nt.cxc .ct{font-size:14px}
+.card.nt.cxc>:not(.ct):not(.cxp){opacity:0}
+.hero.cxc{padding:7px 12px;margin:8px 0}
+.hero.cxc>:not(.hl):not(.hr):not(.hd2){opacity:0}
+.hero.cxc .hl{font-size:12.5px;margin-bottom:2px}
+.hero.cxc .hr{gap:8px}
+.hero.cxc .hr>:first-child{width:30px!important;height:30px!important;font-size:17px!important}
+.hero.cxc .hn{font-size:14.5px}
+.hero.cxc .hd2{margin-top:2px;font-size:12px}
+.hero.cxc .hr .sub,.hero.cxc .hr>div>div:not(.hn){opacity:0}
+}
+
+/* আসছে সপ্তাহগুলো — আরও প্রিমিয়াম ভাইব */
+.wlist.upl2 .wk{position:relative;border:1px solid rgba(201,162,74,.45);border-left-width:1px;background:linear-gradient(135deg,var(--card) 0%,var(--card) 52%,color-mix(in srgb,var(--gd) 11%,var(--card)) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(30,58,138,.11),0 2px 6px rgba(30,58,138,.07);transition:transform .2s ease,box-shadow .2s ease}
+.wlist.upl2 .wk::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#1e3a8a,#c9a24a)}
+.wlist.upl2 .wk:active{transform:scale(.99)}
+.wlist.upl2 .wh>.ser{background:radial-gradient(circle at 32% 28%,#3f5fd0,#172554 70%);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px #c9a24a,0 4px 10px rgba(23,37,84,.35);color:#fde68a;font-weight:800}
+.wlist.upl2 .wh>.db{background:linear-gradient(120deg,rgba(255,255,255,.55),rgba(201,162,74,.10));box-shadow:inset 0 0 0 1px rgba(201,162,74,.4);gap:1px 5px}
+.wlist.upl2 .db b{font-size:12.5px;color:#1e3a8a;font-weight:800}
+.wlist.upl2 .db i{font-size:10.5px;letter-spacing:.2px}
+.wlist.upl2 .db .cd2{background:linear-gradient(135deg,#fde68a,#e2b84f);color:#6b4a00;padding:1px 9px;border-radius:999px;font-size:10.5px;font-weight:800;box-shadow:0 2px 6px rgba(201,162,74,.4)}
+.wlist.upl2 .wm>:first-child:not(.wn){border:2px solid #c9a24a!important;box-shadow:0 4px 12px rgba(23,37,84,.22),0 0 0 3px var(--card)}
+.wlist.upl2 .n1{font-weight:800;color:#172554;letter-spacing:.1px}
+.wlist.upl2 .n1 .lk2,.wlist.upl2 .n1.lk2{border-bottom:1px solid rgba(201,162,74,.7)}
+.wlist.upl2 .ws .chip{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(30,58,138,.08));border:1px solid rgba(201,162,74,.6);color:#1e3a8a;font-weight:700;box-shadow:0 2px 6px rgba(30,58,138,.12)}
+.wlist.upl2 .note{background:linear-gradient(120deg,color-mix(in srgb,var(--gd) 20%,var(--card)),var(--card));border:1px solid rgba(201,162,74,.5);border-left:3px solid #c9a24a;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* ছুটির সদস্য-তালিকা — মোবাইলে কার্ড, টেনে দেখতে হবে না */
+@media(max-width:700px){
+.card.tw:has(table.lvtb){padding:0;background:none;border:0;box-shadow:none;overflow:visible}
+table.lvtb,table.lvtb tbody{display:block;width:100%}
+table.lvtb tr:first-child{display:none}
+table.lvtb tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;margin:0 0 10px;border:1px solid rgba(201,162,74,.45);border-radius:16px;background:linear-gradient(135deg,var(--card) 55%,color-mix(in srgb,var(--gd) 11%,var(--card)));box-shadow:0 8px 20px rgba(30,58,138,.10)}
+table.lvtb td{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0!important;padding:6px 4px;border-radius:10px;white-space:normal;text-align:center;background:rgba(127,127,127,.07);font-size:15px}
+table.lvtb td::before{content:attr(data-l);font-size:10.5px;font-weight:600;opacity:.75;white-space:normal;line-height:1.25}
+table.lvtb td:first-child{grid-column:1/-1;flex-direction:row;justify-content:flex-start;background:none;padding:2px 2px 6px;border-bottom:1px solid rgba(201,162,74,.35)!important;border-radius:0;font-size:15px;text-align:left}
+table.lvtb td:first-child::before{display:none}
+table.lvtb td.rl{grid-column:1/-1;background:none;align-items:flex-start;text-align:left;font-size:12px;padding:0 2px}
+table.lvtb td.rl::before{display:none}
+table.lvtb td.z{display:none}
+table.lvtb td.tt{grid-column:1/-1;flex-direction:row;justify-content:space-between;background:linear-gradient(135deg,#172554,#2d4bb3)!important;color:#f8e7b0!important;padding:7px 14px}
+table.lvtb td.tt::before{opacity:1;font-size:12px;color:#f8e7b0}
+table.lvtb td.tt b{font-size:17px}
+}
 </style></head>
 <body><main id="app"></main>
 <script type="application/json" id="data">{"start":"2026-11-06","people":[]}</script>
@@ -692,6 +754,12 @@ function tickerHtml(){const tk=S.tk||{},tx=(tk.text||'').trim()||(S.notices||[])
   if(hasPerm('tk'))h+='<div class="row" style="margin:6px 0"><button data-a="tkt" class="mini">⚙ বিজ্ঞপ্তি-পট্টি সেটিং (চালু/বন্ধ, গতি, রং)</button></div>'+(ui.tkset?tkSet():'');
   return h}
 const cxE=v=>v===undefined?ui.tab==='h':!!v;
+function cxAnim(sel,toOpen){try{if(innerWidth>959||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;const el=document.querySelector(sel);if(!el)return;
+const hF=el.getBoundingClientRect().height,T='height .8s cubic-bezier(.4,0,.2,1),padding .8s cubic-bezier(.4,0,.2,1),margin .8s cubic-bezier(.4,0,.2,1)';let fin=false;
+const done=()=>{if(fin)return;fin=true;el.style.height='';el.style.overflow='';el.style.transition='';el.classList.remove('cxc');if(toOpen)el.classList.add('cxo');else el.classList.remove('cxo')};
+if(toOpen){el.classList.remove('cxo');const hS=el.getBoundingClientRect().height;el.style.height=hS+'px';el.style.overflow='hidden';el.classList.add('cxo','cxc');void el.offsetHeight;el.style.transition=T;requestAnimationFrame(()=>{el.classList.remove('cxc');el.style.height=hF+'px'})}
+else{el.classList.add('cxo');const hS=el.getBoundingClientRect().height;el.style.height=hS+'px';el.style.overflow='hidden';void el.offsetHeight;el.style.transition=T;requestAnimationFrame(()=>{el.classList.add('cxc');el.style.height=hF+'px'})}
+el.addEventListener('transitionend',e=>{if(e.target===el&&e.propertyName==='height')done()});setTimeout(done,1100)}catch(e){}}
 function noticeHtml(){const n=S.notices||[];if(!n.length&&!hasPerm('nt'))return '';
   return '<div class="card nt'+(cxE(ui.cxN)?' cxo':'')+'"><div class="ct" data-a="cxn">📢 নোটিশ বোর্ড</div>'+(n.length?'<div class="cxp" data-a="cxn">'+esc(n[0].t)+'</div>':'')+(n.length?n.map(x=>'<div class="ni">'+(hasPerm('nt')&&ui.nedit===x.id?'<textarea id="nedtx" rows="3" class="ta">'+esc(ui.nedv!=null?ui.nedv:x.t)+'</textarea><div class="row"><button class="pri" data-a="nupd" data-i="'+x.id+'">সংরক্ষণ</button><button data-a="nec">বাতিল</button></div>':'<div style="white-space:pre-wrap">'+esc(x.t)+'</div>')+'<div class="sub">'+esc(x.d)+(x.e?' (সম্পাদিত: '+esc(x.e)+')':'')+(hasPerm('nt')&&ui.nedit!==x.id?' <b data-a="ned" data-i="'+x.id+'" class="lk">✎ সম্পাদনা</b> <b data-a="nrm" data-i="'+x.id+'" class="lk">✕ মুছুন</b>':'')+'</div></div>').join(''):'<div class="sub">কোনো নোটিশ নেই</div>')
    +(hasPerm('nt')?(ui.npend?'<textarea id="ntxt" rows="3" placeholder="নোটিশ লিখুন..." class="ta">'+esc(ui.ntxtv||'')+'</textarea><div class="row"><button class="pri" data-a="nyes">প্রকাশ করুন</button><button data-a="nno">বাতিল</button></div>':'<div class="row"><button data-a="nadd">✍ নোটিশ লিখুন</button></div>'):'')+'</div>'}
@@ -894,7 +962,7 @@ function leaveTab(out,sp){
   if(upc.length)h+='<div class="upl"><div class="uph"><b>🧳 সামনে ছুটিতে যাবেন</b><span class="lmb">'+bn(upc.length)+' জন</span></div>'+upc.map(l=>{const f=lvFrom(l);return '<div class="upc"><span class="lmav">'+avt(l.pid,34)+'</span><div class="upi"><div class="upn" data-a="prof" data-id="'+l.pid+'">'+esc(fullnm(l.pid))+pxT(l.pid)+'</div><div class="upm"><span class="lmty">'+esc(l.type)+'</span><span class="upr">'+lvRng(l)+'</span></div><div class="upr">হাজির: '+fd(retDate(l))+' ('+wkdn(retDate(l))+')</div></div>'+lvBadge(f)+'</div>'}).join('')+'</div>';
   if(hasPerm('lv'))h+=lvFormHtml();
   h+='<div class="row"><b>বছর:</b><select data-a="ly">'+[y-1,y,y+1].map(v=>'<option value="'+v+'"'+(v===y?' selected':'')+'>'+bn(v)+'</option>').join('')+'</select><button class="pri" data-a="xls">📥 এক্সেল (.xlsx)</button><button data-a="pdf">🖨 PDF/প্রিন্ট</button></div>';
-  h+='<div class="sub">CL (Casual Leave) প্রতি সদস্যের বছরে '+bn(q)+' দিন পাওনা। অন্য ছুটির নির্দিষ্ট সংখ্যা নেই।</div><div class="row" style="margin:6px 0"><button data-a="lrole">'+(ui.lrole?'🙈 নিয়োজিত দায়িত্ব লুকান':'👁 নিয়োজিত দায়িত্ব দেখান')+'</button><button data-a="lros"'+(ui.lros?' class="pri"':'')+'>'+(ui.lros?'👥 সবাইকে দেখান':'📋 শুধু রোস্টার ('+bn(lvIds().filter(id=>sideOf(id)==='ro').length)+' জন)')+'</button></div>'+(ui.lros?'<div class="sub" style="margin-bottom:4px">এখন শুধু রোস্টার (ডেসপাচ) সদস্যদের তালিকা দেখানো হচ্ছে — মেসেঞ্জার ও আর আই অফিসের সদস্যরা বাদ।</div>':'')+'<div class="sub" style="margin-bottom:6px">এক্সেল ও PDF/প্রিন্টেও এই অবস্থা প্রযোজ্য হবে।</div><div class="card tw"><table><tr><th>নাম</th>'+(ui.lrole?'<th>নিয়োজিত দায়িত্ব</th>':'')+'<th class="hb">CL পাওনা</th><th class="hr">CL ভোগ</th><th class="hg">CL বাকি</th>'+LTS.map(t=>'<th>'+(t==='CL+PL'?'CL+PL (যুক্ত)':t)+'</th>').join('')+'<th>মোট ভোগ</th></tr>'+ps.map(p=>{const st=lvStat(p.id,y);return '<tr><td><span class="ia">'+avt(p.id,22)+'<span data-a="prof" data-id="'+p.id+'" class="lk2">'+esc(fullnm(p.id))+pxT(p.id)+'</span></span></td>'+(ui.lrole?'<td class="rl">'+(p.role?esc(p.role):'—')+'</td>':'')+'<td class="cb">'+bn(q)+'</td><td class="cr">'+bn(st.clU)+'</td><td class="cg">'+(st.clRem<0?'−'+bn(-st.clRem)+' (বেশি)':bn(st.clRem))+'</td>'+LTS.map(t=>'<td>'+bn(st.c[t]||0)+'</td>').join('')+'<td><b>'+bn(st.tot)+'</b></td></tr>'}).join('')+'</table></div>';
+  h+='<div class="sub">CL (Casual Leave) প্রতি সদস্যের বছরে '+bn(q)+' দিন পাওনা। অন্য ছুটির নির্দিষ্ট সংখ্যা নেই।</div><div class="row" style="margin:6px 0"><button data-a="lrole">'+(ui.lrole?'🙈 নিয়োজিত দায়িত্ব লুকান':'👁 নিয়োজিত দায়িত্ব দেখান')+'</button><button data-a="lros"'+(ui.lros?' class="pri"':'')+'>'+(ui.lros?'👥 সবাইকে দেখান':'📋 শুধু রোস্টার ('+bn(lvIds().filter(id=>sideOf(id)==='ro').length)+' জন)')+'</button></div>'+(ui.lros?'<div class="sub" style="margin-bottom:4px">এখন শুধু রোস্টার (ডেসপাচ) সদস্যদের তালিকা দেখানো হচ্ছে — মেসেঞ্জার ও আর আই অফিসের সদস্যরা বাদ।</div>':'')+'<div class="sub" style="margin-bottom:6px">এক্সেল ও PDF/প্রিন্টেও এই অবস্থা প্রযোজ্য হবে।</div><div class="card tw"><table class="lvtb"><tr><th>নাম</th>'+(ui.lrole?'<th>নিয়োজিত দায়িত্ব</th>':'')+'<th class="hb">CL পাওনা</th><th class="hr">CL ভোগ</th><th class="hg">CL বাকি</th>'+LTS.map(t=>'<th>'+(t==='CL+PL'?'CL+PL (যুক্ত)':t)+'</th>').join('')+'<th>মোট ভোগ</th></tr>'+ps.map(p=>{const st=lvStat(p.id,y);return '<tr><td><span class="ia">'+avt(p.id,22)+'<span data-a="prof" data-id="'+p.id+'" class="lk2">'+esc(fullnm(p.id))+pxT(p.id)+'</span></span></td>'+(ui.lrole?'<td class="rl" data-l="নিয়োজিত দায়িত্ব">'+(p.role?esc(p.role):'—')+'</td>':'')+'<td class="cb" data-l="CL পাওনা">'+bn(q)+'</td><td class="cr" data-l="CL ভোগ">'+bn(st.clU)+'</td><td class="cg" data-l="CL বাকি">'+(st.clRem<0?'−'+bn(-st.clRem)+' (বেশি)':bn(st.clRem))+'</td>'+LTS.map(t=>'<td data-l="'+(t==='CL+PL'?'CL+PL (যুক্ত)':t)+'"'+((st.c[t]||0)?'':' class="z"')+'>'+bn(st.c[t]||0)+'</td>').join('')+'<td class="tt" data-l="মোট ভোগ"><b>'+bn(st.tot)+'</b></td></tr>'}).join('')+'</table></div>';
   const endOf=l=>lspans(l).reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00'),act=ls.filter(l=>endOf(l)>=tn),ended=ls.filter(l=>endOf(l)<tn);
   h+=prioHtml()+'<div class="row"><button data-a="lvt"'+(ui.lvl?' class="pri"':'')+'>📋 ছুটির তালিকা '+(ui.lvl?'লুকান':'দেখুন')+' ('+bn(act.length)+(act.some(l=>lvFrom(l)>tn)?' · আসন্ন '+bn(act.filter(l=>lvFrom(l)>tn).length):'')+')</button><button data-a="lvht">🕘 ছুটির ইতিহাস '+(ui.lvh?'লুকান':'দেখুন')+' ('+bn(ended.length)+')</button>'+(hasPerm('lv')?'<button data-a="lmt"'+(ui.lmShow?' class="pri"':'')+'>✍ ম্যানুয়াল এন্ট্রির তালিকা '+bn(y)+' '+(ui.lmShow?'লুকান':'দেখুন')+'</button>':'')+'</div>';
   if(ui.lvl)h+='<div class="wlist">'+(act.slice().sort((a,b)=>(lvPhase(a)==='on'?0:1)-(lvPhase(b)==='on'?0:1)||(lvFrom(a)<lvFrom(b)?-1:1)).map(l=>leaveCard(l,out,sp)).join('')||'<div class="sub">চলমান বা আসন্ন কোনো ছুটি নেই</div>')+'</div>';
@@ -1605,7 +1673,7 @@ document.addEventListener('click',e=>{
       S.sporder=sw(S.sporder);S.morder=sw(S.morder);if(S.msgr&&S.msgr.ord)S.msgr.ord=sw(S.msgr.ord);
       setDuty(p,false);p.gone=true;S.people.push(np);ui.setOpen=nid;render()},
     mgup(){mgMove(b.dataset.id,-1)},mgdn(){mgMove(b.dataset.id,1)},mgab(){mgAbsent(d,b.dataset.id)},mgrs(){mgReset(d)},
-    ntf(){enableNotif(false)},selfatt(){selfAtt(b.dataset.k,b)},ntfask(){ui.dlg=null;render();enableNotif(false)},pn(){ntfPerson(b.dataset.id,b.dataset.m,b.dataset.t,b,b.dataset.mk,b.dataset.md)},ntfall(){ntfAll(b.dataset.m,b.dataset.t,b)},bcn(){ntfBc(b)},tab(){ui.tab=b.dataset.t;ui.cxN=ui.cxH=(b.dataset.t==='h');render()},cxn(){if(innerWidth>959)return;ui.cxN=!cxE(ui.cxN);render()},cxh(){if(innerWidth>959)return;ui.cxH=!cxE(ui.cxH);render()},open(){ui.open=ui.open===d?null:d;render()},nbmore(){const q=[...document.querySelectorAll('.nbx,.nbx .nl')].map(e=>[e,e.scrollTop]);ui.nbN=(ui.nbN||5)+5;render();q.forEach(a=>{const e=a[0].isConnected?a[0]:(a[0].classList.contains('nl')?document.querySelector('.nbx .nl'):document.querySelector('.nbx'));if(e)e.scrollTop=a[1]})},ntgl(){ntgToggle()},set(){ui.showSet=!ui.showSet;render()},ordt(){ui.ord=!ui.ord;render()},spot(){ui.sord=!ui.sord;render()},
+    ntf(){enableNotif(false)},selfatt(){selfAtt(b.dataset.k,b)},ntfask(){ui.dlg=null;render();enableNotif(false)},pn(){ntfPerson(b.dataset.id,b.dataset.m,b.dataset.t,b,b.dataset.mk,b.dataset.md)},ntfall(){ntfAll(b.dataset.m,b.dataset.t,b)},bcn(){ntfBc(b)},tab(){const pN=cxE(ui.cxN),pH=cxE(ui.cxH),nv=b.dataset.t==='h';ui.tab=b.dataset.t;ui.cxN=ui.cxH=nv;render();if(pN!==nv)cxAnim('.card.nt',nv);if(pH!==nv)cxAnim('.hero',nv)},cxn(){if(innerWidth>959)return;ui.cxN=!cxE(ui.cxN);render();cxAnim('.card.nt',ui.cxN)},cxh(){if(innerWidth>959)return;ui.cxH=!cxE(ui.cxH);render();cxAnim('.hero',ui.cxH)},open(){ui.open=ui.open===d?null:d;render()},nbmore(){const q=[...document.querySelectorAll('.nbx,.nbx .nl')].map(e=>[e,e.scrollTop]);ui.nbN=(ui.nbN||5)+5;render();q.forEach(a=>{const e=a[0].isConnected?a[0]:(a[0].classList.contains('nl')?document.querySelector('.nbx .nl'):document.querySelector('.nbx'));if(e)e.scrollTop=a[1]})},ntgl(){ntgToggle()},set(){ui.showSet=!ui.showSet;render()},ordt(){ui.ord=!ui.ord;render()},spot(){ui.sord=!ui.sord;render()},
     prof(){ui.dlg={k:'prof',id:b.dataset.id};render()},dno(){ui.dlg=null;setTimeout(render,0)},nbox(){try{ui.nprev=+(localStorage.getItem(ntcSeenKey())||0)}catch(e){ui.nprev=0}ui.nbN=5;ui.dlg={k:'nbox'};ntcMarkSeen();render()},
     call(){ui.dlg={k:'call',n:b.dataset.cn,p:b.dataset.p};render()},
     ccopy(){const m=$('cmsg'),n=ui.dlg.n.replace(/^\+88/,'');try{navigator.clipboard.writeText(n).then(()=>{m.textContent='নম্বর কপি হয়েছে'},()=>{m.textContent='নম্বরটি চেপে ধরে কপি করুন'})}catch(x){m.textContent='নম্বরটি চেপে ধরে কপি করুন'}},
@@ -1637,6 +1705,7 @@ document.addEventListener('click',e=>{
      hdef(){const y=ui.cm.y,mm=String(ui.cm.m+1).padStart(2,'0');let n=0;ANNUAL.forEach(x=>{if(x[0].slice(0,2)!==mm)return;const k=y+'-'+x[0];if(!S.hol[k]){S.hol[k]=x[1];n++}if(S.holdel)delete S.holdel[k]});if(n)save();else alert('এ মাসে ফিরিয়ে আনার মতো ডিফল্ট ছুটি নেই')},
     ladd(){const pid=$('lp').value,ty=$('lt').value,f=fixYr($('lf').value),e2=fixYr($('le').value),pf=fixYr($('lpf').value),pe=fixYr($('lpe').value);
       if(!pid||!okLvDate(f)||!okLvDate(e2)||e2<f){alert('শুরু ও শেষের তারিখ ঠিকমতো দিন (বছর ৪ অঙ্কে, যেমন ২০২৬)');return}
+      if((ty==='CL'||ty==='CL+PL')&&f.slice(0,4)!==e2.slice(0,4)){alert('CL এক বছরের মধ্যেই নিতে হয়, এক বছর থেকে আরেক বছরে যায় না।\n'+fd(f)+' – '+fd(e2)+' দুই বছরে পড়েছে।\nডিসেম্বরের শেষ পর্যন্ত একটা আর জানুয়ারি থেকে আরেকটা, আলাদা দুটো এন্ট্রি দিন।\n(শুধু LAP এক বছর থেকে আরেক বছরে যেতে পারে।)');return}
       const rec={id:Date.now().toString(36),pid:pid,type:ty,from:f,to:e2,note:($('ln').value||'').trim()};
       if(ty==='CL+PL'){if(!okLvDate(pf)||!okLvDate(pe)||pe<pf){alert('CL+PL-এর জন্য PL-এর শুরু ও শেষের তারিখও ঠিকমতো দিন');return}rec.cl=[f,e2];rec.pl=[pf,pe];rec.from=f<pf?f:pf;rec.to=e2>pe?e2:pe}
       if(rec.to<iso(new Date())){alert('এই ছুটির শেষ তারিখ ('+fd(rec.to)+') পার হয়ে গেছে।\nআগে ভোগ করা ছুটি "✍ ম্যানুয়ালি ছুটি এন্ট্রি" থেকে দিন।');return}
@@ -1658,7 +1727,7 @@ document.addEventListener('click',e=>{
     clrj(){const e=document.querySelector('[data-f="join"][data-i="'+b.dataset.i+'"]');if(e){e.value='';e.dispatchEvent(new Event('change',{bubbles:true}));b.textContent='✔ মুছে গেছে — এবার সংরক্ষণ করুন';b.disabled=true}},
     lvab(){const l=S.leaves.find(x=>x.id===b.dataset.id);if(!l)return;if(!confirm(fullnm(l.pid)+' আজ হাজির হননি — গরহাজির হিসেবে চিহ্নিত করবেন?'))return;l.ab={d:retDate(l),r:''};save()},
     lvar(){const l=S.leaves.find(x=>x.id===b.dataset.id);if(!l||!l.ab)return;l.ab.r=iso(new Date());save()},
-    lesv(){const l=S.leaves.find(x=>x.id===ui.dlg.id);if(!l)return;const ty=$('let').value,f=fixYr($('lef').value),e2=fixYr($('lee').value),pf=fixYr($('lepf').value),pe=fixYr($('lepe').value);if(!okLvDate(f)||!okLvDate(e2)||e2<f){alert('শুরু ও শেষের তারিখ ঠিকমতো দিন (বছর ৪ অঙ্কে, যেমন ২০২৬)');return}
+    lesv(){const l=S.leaves.find(x=>x.id===ui.dlg.id);if(!l)return;const ty=$('let').value,f=fixYr($('lef').value),e2=fixYr($('lee').value),pf=fixYr($('lepf').value),pe=fixYr($('lepe').value);if(!okLvDate(f)||!okLvDate(e2)||e2<f){alert('শুরু ও শেষের তারিখ ঠিকমতো দিন (বছর ৪ অঙ্কে, যেমন ২০২৬)');return} if((ty==='CL'||ty==='CL+PL')&&f.slice(0,4)!==e2.slice(0,4)){alert('CL এক বছরের মধ্যেই নিতে হয়, এক বছর থেকে আরেক বছরে যায় না।\n'+fd(f)+' – '+fd(e2)+' দুই বছরে পড়েছে।\nডিসেম্বরের শেষ পর্যন্ত একটা আর জানুয়ারি থেকে আরেকটা, আলাদা দুটো এন্ট্রি দিন।\n(শুধু LAP এক বছর থেকে আরেক বছরে যেতে পারে।)');return}
       {const nw=iso(new Date()),oe=lspans(l).reduce((m,x)=>x[1]>m?x[1]:m,'0000-00-00'),ne=ty==='CL+PL'&&pe&&pe>e2?pe:e2;if(ne<nw&&oe>=nw){alert('ছুটির শেষ তারিখ ('+fd(ne)+') পার হয়ে গেছে।\nআগে ভোগ করা ছুটি "✍ ম্যানুয়ালি ছুটি এন্ট্রি" থেকে দিন।');return}}
       const oldL=JSON.parse(JSON.stringify(l));
       l.pid=$('lep').value;l.type=ty;l.note=($('len').value||'').trim();delete l.cl;delete l.pl;l.from=f;l.to=e2;
