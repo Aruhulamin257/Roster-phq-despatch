@@ -424,6 +424,35 @@ body{background:radial-gradient(130% 55% at 50% 0%,var(--acbg) 0%,var(--bg) 62%)
 .kvc.sl{background:linear-gradient(135deg,#172554,#2d4bb3);color:#fff;border-color:#c9a24a}
 .kvc.lce{background:none;border:0;box-shadow:none;cursor:default}
 .kvs{display:flex;justify-content:space-around;gap:6px;margin:10px 0 4px;padding:7px 8px;border-radius:12px;background:rgba(30,58,138,.08);font-size:12.5px;font-weight:600}
+
+/* মোবাইলে নোটিশ বোর্ড ও রোস্টার কার্ড — শুরুতে ছোট, চাপলে বড় */
+.cxp{display:none}
+@media(max-width:959px){
+.card.nt .ct{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.card.nt .ct::after{content:"▾";font-size:15px;opacity:.7;margin-left:8px}
+.card.nt.cxo .ct::after{content:"▴"}
+.card.nt:not(.cxo)>:not(.ct):not(.cxp){display:none}
+.card.nt:not(.cxo) .cxp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;opacity:.85;margin-top:3px;cursor:pointer}
+.hero .hl{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.hero .hl::after{content:"▾";font-size:15px;opacity:.7;margin-left:8px}
+.hero.cxo .hl::after{content:"▴"}
+.hero:not(.cxo) .hd2{cursor:pointer;margin-top:4px;font-size:13.5px}
+.hero:not(.cxo)>:not(.hl):not(.hr):not(.hd2){display:none}
+.hero:not(.cxo){padding:10px 14px}
+.hero:not(.cxo) .hl{margin-bottom:4px}
+.hero:not(.cxo) .hr{gap:10px}
+.hero:not(.cxo) .hr>:first-child{width:38px!important;height:38px!important;font-size:21px!important}
+.hero:not(.cxo) .hn{font-size:16px}
+.hero:not(.cxo) .hr .sub,.hero:not(.cxo) .hr>div>div:not(.hn){display:none}
+}
+
+.tabs button.tl{min-width:96px;text-align:center;font-size:11.5px;line-height:1.25}
+
+/* মোবাইলে: চাপলে লেখা সিলেক্ট হবে না, চেপে ধরে রাখলে কপির অপশন আসবে */
+@media (pointer:coarse){
+body:not(.selon){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
+}
 </style></head>
 <body><main id="app"></main>
 <script type="application/json" id="data">{"start":"2026-11-06","people":[]}</script>
@@ -630,15 +659,16 @@ function homeTab(out,sp,cur){const t=iso(new Date()),nw=out.find(w=>w.date>=upSt
   const opt=(tb,ic,ti,sb)=>'<button class="opt" data-a="tab" data-t="'+tb+'"><span class="oi">'+ic+'</span><span class="ot">'+ti+'</span><span class="os">'+(sb||'')+'</span></button>';
   return (hasPerm('ms')?'<div class="row" style="justify-content:flex-end;margin:0 0 6px"><button data-a="bc">✉ জরুরি মেসেজ পাঠান</button></div>':'')+'<h2>কী দেখতে চান?</h2><div class="opts">'+opt('r','📋','রোস্টার ডিউটির তালিকা',nw?'পরবর্তী: '+esc(fullnm(nw.duty)):'')+opt('s','⭐','বিশেষ ডিউটির তালিকা',ns?esc(fullnm(ns.duty))+' — '+fd(ns.date):'কোনো বিশেষ ডিউটি নেই')+'</div><div class="opts opts3">'+opt('c',calIco(true),'ক্যালেন্ডার','')+opt('l','🏖','ছুটির হিসাব','')+opt('m','👥','সদস্য','')+'</div>'+homeMgRi()}
 function calIco(big){const q=iso(new Date()).split('-'),M=['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];return '<i class="dcal'+(big?' big':'')+'"><u>'+M[(+q[1]||1)-1]+'</u><b>'+bn(+q[2])+'</b></i>'}
-function tabsHtml(){return '<div class="tabs">'+[['h','🏠','হোম'],['r','📋','রোস্টার'],['s','⭐','বিশেষ'],['c',calIco(),'ক্যালেন্ডার'],['l','🏖','ছুটি']].concat(mgOn()?[['x',MGI(24),'মেসেঞ্জার']]:[],riOn()?[['ri','🏢','আর আই অফিস']]:[],ltVis()?[['lt','📮','চিঠির হিসাব']]:[],lsVis()?[['ls','📊','পরিসংখ্যান']]:[],[['m','👥','সদস্য']]).map(t=>'<button data-a="tab" data-t="'+t[0]+'" class="'+(ui.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join('')+'</div>'}
+function tabsHtml(){return '<div class="tabs">'+[['h','🏠','হোম'],['r','📋','সাপ্তাহিক রোস্টার ডিউটি'],['s','⭐','বিশেষ ডিউটি'],['c',calIco(),'ক্যালেন্ডার'],['l','🏖','ছুটি']].concat(mgOn()?[['x',MGI(24),'মেসেঞ্জার']]:[],riOn()?[['ri','🏢','আর আই অফিস']]:[],ltVis()?[['lt','📮','চিঠির হিসাব']]:[],lsVis()?[['ls','📊','পরিসংখ্যান']]:[],[['m','👥','সদস্য']]).map(t=>'<button data-a="tab" data-t="'+t[0]+'" class="'+(ui.tab===t[0]?'on':'')+((t[0]==='r'||t[0]==='s')?' tl':'')+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join('')+'</div>'}
 const TKC=['#1e3a8a','#0f766e','#b45309','#9f1239','#4c1d95','#166534','#111827'];
 function tkSet(){const tk=S.tk||{};return '<div class="card"><label><input type="checkbox" id="tkon"'+(tk.on!==false?' checked':'')+' style="width:auto"> বিজ্ঞপ্তি-পট্টি চালু</label><input id="tktx" class="fw" value="'+esc(tk.text||'')+'" placeholder="বিজ্ঞপ্তির লেখা (ফাঁকা রাখলে নোটিশগুলো চলবে)"><div class="sub">চলার গতি:</div><select id="tksp">'+[['0.5','খুব ধীর'],['0.75','ধীর'],['1','স্বাভাবিক'],['1.5','দ্রুত'],['2','খুব দ্রুত']].map(o=>'<option value="'+o[0]+'"'+(String(tk.sp||1)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><div class="sub">রং বাছুন:</div><div class="row">'+TKC.map(c=>'<button data-a="tkc" data-c="'+c+'" style="background:'+c+';width:30px;height:30px;padding:0;border:'+(tk.color===c?'3px solid var(--gd)':'1px solid var(--bd)')+'"></button>').join('')+'<input type="color" id="tkcol" value="'+esc(tk.color||'#1e3a8a')+'" style="width:44px;padding:0;height:32px"></div><div class="row"><button class="pri" data-a="tksv">সংরক্ষণ করুন</button></div></div>'}
 function tickerHtml(){const tk=S.tk||{},tx=(tk.text||'').trim()||(S.notices||[]).map(n=>n.t.replace(/\s+/g,' ')).join('   •   ');const D=Math.max(6,Math.round(Math.max(14,Math.round(tx.length*.3))/(parseFloat(tk.sp)||1)));let h='';
   if(tk.on!==false&&tx)h='<div class="tkr" style="background:'+esc(tk.color||'#1e3a8a')+'"><span class="tkl">📢 বিজ্ঞপ্তি</span><div class="tkw"><div class="tkt" style="animation-duration:'+D+'s;animation-delay:-'+((performance.now()/1000)%D).toFixed(2)+'s">'+esc(tx)+'</div></div></div>';
   if(hasPerm('tk'))h+='<div class="row" style="margin:6px 0"><button data-a="tkt" class="mini">⚙ বিজ্ঞপ্তি-পট্টি সেটিং (চালু/বন্ধ, গতি, রং)</button></div>'+(ui.tkset?tkSet():'');
   return h}
+const cxE=v=>v===undefined?ui.tab==='h':!!v;
 function noticeHtml(){const n=S.notices||[];if(!n.length&&!hasPerm('nt'))return '';
-  return '<div class="card nt"><div class="ct">📢 নোটিশ বোর্ড</div>'+(n.length?n.map(x=>'<div class="ni">'+(hasPerm('nt')&&ui.nedit===x.id?'<textarea id="nedtx" rows="3" class="ta">'+esc(ui.nedv!=null?ui.nedv:x.t)+'</textarea><div class="row"><button class="pri" data-a="nupd" data-i="'+x.id+'">সংরক্ষণ</button><button data-a="nec">বাতিল</button></div>':'<div style="white-space:pre-wrap">'+esc(x.t)+'</div>')+'<div class="sub">'+esc(x.d)+(x.e?' (সম্পাদিত: '+esc(x.e)+')':'')+(hasPerm('nt')&&ui.nedit!==x.id?' <b data-a="ned" data-i="'+x.id+'" class="lk">✎ সম্পাদনা</b> <b data-a="nrm" data-i="'+x.id+'" class="lk">✕ মুছুন</b>':'')+'</div></div>').join(''):'<div class="sub">কোনো নোটিশ নেই</div>')
+  return '<div class="card nt'+(cxE(ui.cxN)?' cxo':'')+'"><div class="ct" data-a="cxn">📢 নোটিশ বোর্ড</div>'+(n.length?'<div class="cxp" data-a="cxn">'+esc(n[0].t)+'</div>':'')+(n.length?n.map(x=>'<div class="ni">'+(hasPerm('nt')&&ui.nedit===x.id?'<textarea id="nedtx" rows="3" class="ta">'+esc(ui.nedv!=null?ui.nedv:x.t)+'</textarea><div class="row"><button class="pri" data-a="nupd" data-i="'+x.id+'">সংরক্ষণ</button><button data-a="nec">বাতিল</button></div>':'<div style="white-space:pre-wrap">'+esc(x.t)+'</div>')+'<div class="sub">'+esc(x.d)+(x.e?' (সম্পাদিত: '+esc(x.e)+')':'')+(hasPerm('nt')&&ui.nedit!==x.id?' <b data-a="ned" data-i="'+x.id+'" class="lk">✎ সম্পাদনা</b> <b data-a="nrm" data-i="'+x.id+'" class="lk">✕ মুছুন</b>':'')+'</div></div>').join(''):'<div class="sub">কোনো নোটিশ নেই</div>')
    +(hasPerm('nt')?(ui.npend?'<textarea id="ntxt" rows="3" placeholder="নোটিশ লিখুন..." class="ta">'+esc(ui.ntxtv||'')+'</textarea><div class="row"><button class="pri" data-a="nyes">প্রকাশ করুন</button><button data-a="nno">বাতিল</button></div>':'<div class="row"><button data-a="nadd">✍ নোটিশ লিখুন</button></div>'):'')+'</div>'}
 const rgs=d=>'শুক্রবার ('+fd(d)+') – শনিবার ('+fd(addD(d,1))+')';
 const gap=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
@@ -677,14 +707,14 @@ function heroHtml(out,sp){
   const aR=on&&who?attOf('r',who):null;
   const st=S.status[today]||(aR?'in':''),stT=st==='in'?(S.status[today]==='in'?'✅ ডিউটিতে আছেন':'✅ ডিউটিতে আছেন (নিজে উপস্থিতি দিয়েছেন)'):st==='out'?'❌ আজ ডিউটিতে নেই':'⏳ এখনো নিশ্চিত হয়নি';
   const sx=on?null:sp.find(x=>x.date===today&&x.duty),aS=sx?attOf('s',sx.duty):null;
-  let h='<div class="hero'+(sx?' sp':'')+'">';
+  let h='<div class="hero'+(sx?' sp':'')+(cxE(ui.cxH)?' cxo':'')+'">';
   if(sx){const p=P(sx.duty);
-    h+='<div class="hl">⭐ আজ বিশেষ ডিউটি'+(sx.name?' — '+esc(sx.name):'')+'</div><div class="hr">'+avt(sx.duty,72)+'<div><div class="hn"><span data-a="prof" data-id="'+sx.duty+'" class="lk2">'+esc(fullnm(sx.duty))+'</span>'+tg(sx.duty)+'</div>'+(p&&p.role?'<div class="sub">'+esc(p.role)+'</div>':'')+(aS?'<div style="margin-top:2px">✅ হাজির হয়েছেন ('+ftm(aS.t)+')</div>':'')+'</div></div>';
-    h+='<div class="hd2">🗓 '+wkdn(today)+' ('+fd(today)+')</div>';
+    h+='<div class="hl" data-a="cxh">⭐ আজ বিশেষ ডিউটি'+(sx.name?' — '+esc(sx.name):'')+'</div><div class="hr">'+avt(sx.duty,72)+'<div><div class="hn"><span data-a="prof" data-id="'+sx.duty+'" class="lk2">'+esc(fullnm(sx.duty))+'</span>'+tg(sx.duty)+'</div>'+(p&&p.role?'<div class="sub">'+esc(p.role)+'</div>':'')+(aS?'<div style="margin-top:2px">✅ হাজির হয়েছেন ('+ftm(aS.t)+')</div>':'')+'</div></div>';
+    h+='<div class="hd2" data-a="cxh">🗓 '+wkdn(today)+' ('+fd(today)+')</div>';
     if(w&&who)h+='<div class="sub" style="margin-top:8px">আগামী রোস্টার ডিউটি: <b>'+esc(fullnm(who))+'</b> — '+rgs(w.date)+'</div>';
   }else if(w&&who){const p=P(who);
-    h+='<div class="hl">'+(on?'আজ ডিউটিতে ('+wkdn(today)+')':'আগামী রোস্টার ডিউটি')+'</div><div class="hr">'+avt(who,72)+'<div><div class="hn"><span data-a="prof" data-id="'+who+'" class="lk2">'+esc(fullnm(who))+'</span>'+tg(who)+'</div>'+(p.role?'<div class="sub">'+esc(p.role)+'</div>':'')+(on?'<div style="margin-top:2px">'+stT+'</div>':'')+'</div></div>';
-    h+='<div class="hd2">🗓 '+rgs(w.date)+'</div>';
+    h+='<div class="hl" data-a="cxh">'+(on?'আজ ডিউটিতে ('+wkdn(today)+')':'আগামী রোস্টার ডিউটি')+'</div><div class="hr">'+avt(who,72)+'<div><div class="hn"><span data-a="prof" data-id="'+who+'" class="lk2">'+esc(fullnm(who))+'</span>'+tg(who)+'</div>'+(p.role?'<div class="sub">'+esc(p.role)+'</div>':'')+(on?'<div style="margin-top:2px">'+stT+'</div>':'')+'</div></div>';
+    h+='<div class="hd2" data-a="cxh">🗓 '+rgs(w.date)+'</div>';
     if(on&&nx)h+='<div class="sub" style="margin-top:6px">পরবর্তী ডিউটি: <b>'+esc(fullnm(nx.duty))+'</b> — '+rgs(nx.date)+'</div>';
   }else h+='<div class="hl">রোস্টার ডিউটি</div><div class="sub">রোস্টারে কোনো সদস্য নেই</div>';
   const sn=sp.find(x=>x.date>today&&x.duty);
@@ -773,12 +803,12 @@ function spFull(x,sp,t,upc){return '<div class="wk xo"><div class="wh" data-a="x
     +(x.sk&&x.sk.length?'<div class="note">🔁 <b>'+esc(x.sk.map(fullnm).join(', '))+'</b> অনুপস্থিত ('+esc(x.rs||'')+') — <b>'+esc(x.duty?fullnm(x.duty):'বদলি নেই')+'</b> ডিউটি '+dutyVerb(x.date)+'</div>':'')+(x.ov?'<div class="note n2c">✍ অ্যাডমিন নির্ধারিত</div>':'')+(S.att[x.date]?'<div class="sent">✅ উপস্থিত হয়ে ডিউটি করেছেন (অ্যাডমিন নিশ্চিত)</div>':'')+(S.spsent[x.date]?'<div class="sent">✓ মেসেজ পাঠানো হয়েছে ('+esc(S.spsent[x.date])+')</div>':'')
     +(hasPerm('ms')&&x.duty?'<div class="row"><button class="wa" data-a="wa" data-u="'+esc(waUrl(x.duty,msgSp(x)))+'" data-m="'+esc('আপনি কি '+fullnm(x.duty)+'-কে '+fd(x.date)+' তারিখের বিশেষ ডিউটি জানাতে চান?')+'">WhatsApp-এ পাঠান</button>'+ntfB(x.duty,msgSp(x),'বিশেষ ডিউটি',['spsent',x.date])+callBtn(x.duty)+'<button data-a="spsent" data-d="'+x.date+'">✓ পাঠানো</button><button data-a="spdlg" data-d="'+x.date+'">🔁 ব্যক্তি বদলান</button><button data-a="att" data-d="'+x.date+'">'+(S.att[x.date]?'↩ উপস্থিতি বাতিল':'☑ উপস্থিত হয়ে ডিউটি করেছেন')+'</button></div>':'')+'</div>'}
 function spRow(x,t,upc){
-  const un=x.date>=t;
-  return '<div class="cr sr" data-a="xs" data-d="'+x.date+'">'
+  const un=x.date>=t,dd=un?0:Math.round((pd(t)-pd(x.date))/864e5),rc=!un&&dd>=1&&dd<=5;
+  return '<div class="cr sr'+(rc?' rc rc'+dd:'')+'" data-a="xs" data-d="'+x.date+'">'
    +(un?'<div class="ser">'+bn(upc.indexOf(x)+1)+'</div>':'<div class="ser" style="opacity:.4">–</div>')
-   +'<div class="db"><b>'+bn(x.date.slice(8))+'/'+bn(x.date.slice(5,7))+'</b><i>'+wkdn(x.date)+'</i>'+(cdS(x)?'<em class="cd2">'+cdS(x)+'</em>':'')+'</div>'
+   +'<div class="db"><b>'+bn(x.date.slice(8))+'/'+bn(x.date.slice(5,7))+'</b><i>'+wkdn(x.date)+'</i>'+(cdS(x)?'<em class="cd2">'+cdS(x)+'</em>':'')+(rc?'<span class="rcl">'+(dd===1?'গতকাল শেষ':bn(dd)+' দিন আগে শেষ')+'</span>':'')+'</div>'
    +(x.duty?avt(x.duty,34)+'<div class="nm2"><b>'+esc(fullnm(x.duty))+pxT(x.duty)+'</b><span>'+esc(x.name)+'</span></div>':'<div class="nm2"><b class="sub">কেউ নেই</b><span>'+esc(x.name)+'</span></div>')
-   +(x.date===t?'<span class="chip c1">আজ</span>':'<span class="chip c3">▾</span>')+'</div>'}
+   +(x.date===t?'<span class="chip c1">আজ</span>':rc?'<span class="chip c2"><b>✓</b><i class="rcv">▾</i></span>':'<span class="chip c3">▾</span>')+'</div>'}
 function calHtml(out,sp){
   const y=ui.cm.y,m=ui.cm.m,first=new Date(y,m,1),dim=new Date(y,m+1,0).getDate(),off=first.getDay(),tdy=iso(new Date());
   const mn=first.toLocaleDateString('bn-BD',{month:'long',year:'numeric'}),by={},spm={};
@@ -1070,8 +1100,8 @@ function ltT(v,d){if(!v)return d||'';const a=v.split(':'),h=+a[0],m=+a[1]||0;con
 function ltDef(d){let p=addD(d,-1);while([5,6].includes(pd(p).getDay()))p=addD(p,-1);return {d:d,r1:p,r2:d,rn:0,rb:0,rg:0,sn:0,sgm:0,sga:0,sb:0,tn:'',tgm:'',tga:'',mn:0,mg:0,mb:0,nh:0,gh:0}}
 const ltTot=r=>({rt:(+r.rn||0)+(+r.rb||0)+(+r.rg||0),st:(+r.sn||0)+(+r.sgm||0)+(+r.sga||0)+(+r.sb||0)});
 function ltDown(r){const b=new Blob(['\ufeff',ltDoc(r,true)],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chithir-hisab-'+r.d+'.doc';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
-function ltRead(){const d=ltDget('lt_d');if(!d){alert('তারিখ দিন');return null}const r={d:d,r1:ltDget('lt_r1'),r2:ltDget('lt_r2')||d};['rn','rb','rg','sn','sgm','sga','sb','mn','mg','mb','nh','gh'].forEach(k=>r[k]=ltN('lt_'+k));['tn','tgm','tga'].forEach(k=>r[k]=ltV('lt_'+k));r.po=ltN('lt_po');r.pg=ltN('lt_pg');r.pb=ltN('lt_pb');r.gn=(($('lt_gn')||{}).value||'').trim().slice(0,600);r.pn=((r.mn+r.mg+r.mb)>0?(($('lt_pn')||{}).value||'').trim().slice(0,600):'');r.by=isAdm?(adminEmail||''):(memLabel()||'');r.bp=isAdm?'':(bpOf(U)||'');r.at=Date.now();return r}
-function ltPut(r){if(!hasPerm('lt')){alert('চিঠির হিসাব সংরক্ষণের অনুমতি নেই');return false}S.lt=S.lt||{};S.lt.recs=S.lt.recs||{};const ex=S.lt.recs[r.d],K=['r1','r2','rn','rb','rg','sn','sgm','sga','sb','tn','tgm','tga','mn','mg','mb','po','pg','pb','nh','gh','gn','pn'],nv=x=>x==null||x===0||x==='0'?'':String(x);
+function ltRead(){const d=ltDget('lt_d');if(!d){alert('তারিখ দিন');return null}const r={d:d,r1:ltDget('lt_r1'),r2:ltDget('lt_r2')||d};['rn','rb','rg','sn','sgm','sga','sb','mn','mg','mb','nh','gh'].forEach(k=>r[k]=ltN('lt_'+k));['tn','tgm','tga'].forEach(k=>r[k]=ltV('lt_'+k));r.po=ltN('lt_po');r.pg=ltN('lt_pg');r.pb=ltN('lt_pb');r.gn=(($('lt_gn')||{}).value||'').trim().slice(0,600);const pv3=(m,id)=>(m>0?(($(id)||{}).value||'').trim().slice(0,600):'');r.pnn=pv3(r.mn,'lt_pn_n');r.png=pv3(r.mg,'lt_pn_g');r.pnb=pv3(r.mb,'lt_pn_b');r.pn='';r.by=isAdm?(adminEmail||''):(memLabel()||'');r.bp=isAdm?'':(bpOf(U)||'');r.at=Date.now();return r}
+function ltPut(r){if(!hasPerm('lt')){alert('চিঠির হিসাব সংরক্ষণের অনুমতি নেই');return false}S.lt=S.lt||{};S.lt.recs=S.lt.recs||{};const ex=S.lt.recs[r.d],K=['r1','r2','rn','rb','rg','sn','sgm','sga','sb','tn','tgm','tga','mn','mg','mb','po','pg','pb','nh','gh','gn','pn','pnn','png','pnb'],nv=x=>x==null||x===0||x==='0'?'':String(x);
   if(ex){if(K.every(k=>nv(ex[k])===nv(r[k]))){ui.ltd=r.d;ltToast('কোনো পরিবর্তন নেই');return true}const cur={by:r.by,bp:r.bp,at:Date.now()};r.by=ex.by;r.bp=ex.bp;r.at=ex.at;r.ed=(ex.ed||[]).concat([cur]).slice(-30)}
   S.lt.recs[r.d]=r;ui.ltd=r.d;ltToast('✅ সংরক্ষিত');save();if(ex)ltNextHint(ex,r);return true}
 function ltHint(t){const e=document.createElement('div');e.textContent=t;e.style.cssText='position:fixed;left:12px;right:12px;bottom:150px;z-index:99998;background:#92400e;color:#fff;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.35)';e.onclick=()=>e.remove();document.body.appendChild(e);setTimeout(()=>e.remove(),12000)}
@@ -1092,17 +1122,17 @@ function ltAutoNote(r){const g=n=>+n||0,pg=g(r.pg),rg=g(r.rg),sm=g(r.sgm),sa=g(r
   if(sm>pg)t+='। কমপক্ষে '+bn(sm-pg)+' টি জিইপি আগের হিসাবের পর থেকে সকালের প্রেরণের আগে এসেছে';
   return t}
 function ltNoteUp(){const na=$('lt_gna');if(!na)return;const gn=$('lt_gn'),t=gn&&gn.value.trim()?'':ltAutoNote({pg:ltN('lt_pg'),rg:ltN('lt_rg'),sgm:ltN('lt_sgm'),sga:ltN('lt_sga'),mg:ltN('lt_mg'),tgm:ltV('lt_tgm'),tga:ltV('lt_tga')});na.textContent=t?'অটো নোট: '+t:'';na.style.display=t?'':'none'}
-function ltRev(b){ui.ltrev=!ui.ltrev;['rn','rg','rb'].forEach(k=>{const e=$('lt_'+k);if(e)delete e.dataset.r});if(b)b.classList.toggle('pri',!!ui.ltrev);ltCalc()}
-function ltRevFill(){if(!ui.ltrev)return;[['rn',['sn'],'mn',null],['rg',['sgm','sga'],'mg',null],['rb',['sb'],'mb','pb']].forEach(a=>{const e=$('lt_'+a[0]);if(!e||e.dataset.r)return;const v=a[1].reduce((t,k)=>t+ltN('lt_'+k),0)+ltN('lt_'+a[2])-(a[3]?ltN('lt_'+a[3]):0);e.value=v>0?bn(v):''});['mn','mg','mb'].forEach(k=>{const e=$('lt_'+k);if(e)e.dataset.m=1})}
-function ltCalc(){try{ltNoteUp()}catch(e){} ltRevFill();{const w=$('lt_pnw'),t=$('lt_pn');if(w)w.style.display=(ltN('lt_mn')+ltN('lt_mg')+ltN('lt_mb')>0||(t&&t.value.trim()))?'':'none'}
+function ltRev(b){ui.ltrev=!ui.ltrev;ui.ltrevPref=ui.ltrev;['rn','rg','rb'].forEach(k=>{const e=$('lt_'+k);if(e)delete e.dataset.r});if(b)b.classList.toggle('pri',!!ui.ltrev);ltCalc()}
+function ltRevFill(){if(!ui.ltrev)return;[['rn',['sn'],'mn','po'],['rg',['sgm','sga'],'mg','pg'],['rb',['sb'],'mb','pb']].forEach(a=>{const e=$('lt_'+a[0]);if(!e||e.dataset.r)return;const v=a[1].reduce((t,k)=>t+ltN('lt_'+k),0)+ltN('lt_'+a[2])-(a[3]?ltN('lt_'+a[3]):0);e.value=v>0?bn(v):''});['mn','mg','mb'].forEach(k=>{const e=$('lt_'+k);if(e)e.dataset.m=1})}
+function ltCalc(){try{ltNoteUp()}catch(e){} ltRevFill();[['n','lt_mn'],['g','lt_mg'],['b','lt_mb']].forEach(a=>{const w=$('lt_pnw_'+a[0]),t=$('lt_pn_'+a[0]);if(w)w.style.display=(ltN(a[1])>0||(t&&t.value.trim()))?'':'none'})
   const S3=[['নরমাল','po','rn',['sn'],'mn'],['জিইপি','pg','rg',['sgm','sga'],'mg'],['আগত বাহক','pb','rb',['sb'],'mb']];let bad=0,ch='';
   S3.forEach((a,ix)=>{const e=$('lt_'+a[4]),o=ltN('lt_'+a[1]),rv=ltN('lt_'+a[2]),sv=a[3].reduce((t,k)=>t+ltN('lt_'+k),0),v=o+rv-sv;
-    if(ix<2){const u=rv-sv;if(e&&!e.dataset.m)e.value=u>0?bn(u):'';const m=ltN('lt_'+a[4]),ok=u>=0&&m>=u;if(!ok)bad++;
+    if(0){const u=rv-sv;if(e&&!e.dataset.m)e.value=u>0?bn(u):'';const m=ltN('lt_'+a[4]),ok=u>=0&&m>=u;if(!ok)bad++;
       ch+='<span class="ltcp'+(ok?'':' bd')+'">'+a[0]+' '+bn(rv)+'−'+bn(sv)+'=না-পাঠানো <b>'+bn(Math.max(u,0))+'</b>'+(ok?(m>u?' · পাঠানোর পরে নতুন '+bn(m-u):'')+' ✅':(u<0?' ⚠ প্রেরণ বেশি':' ⚠ মুলতবি '+bn(m)+' < না-পাঠানো'))+(ok&&rv<o?' · আগের মুলতবি '+bn(o)+' কি গ্রহণে ধরা আছে?':'')+'</span>';return}
     if(e&&!e.dataset.m)e.value=v>0?bn(v):'';
     const m=ltN('lt_'+a[4]),ok=v===m&&v>=0;if(!ok)bad++;
     ch+='<span class="ltcp'+(ok?'':' bd')+'">'+a[0]+' '+bn(o)+'+'+bn(rv)+'−'+bn(sv)+'=<b>'+bn(v)+'</b> '+(ok?'✅':'⚠'+(v<0?' প্রেরণ বেশি':' ঘরে '+bn(m)))+'</span>'});
-  const ck=$('lt_chk');if(ck)ck.innerHTML='<div class="lchh">🔍 যাচাই <small>নরমাল/জিইপি: গ্রহণ − প্রেরণ = না-পাঠানো (মুলতবি তার কম হবে না) · আগত বাহক: আগের + গ্রহণ − প্রেরণ = মুলতবি · প্রিন্টে আসে না</small></div>'+ch+'<div class="lchs'+(bad?' bd':'')+'">'+(bad?'⚠ কিছু সংখ্যা মেলেনি (না মিললেও সংরক্ষণ করা যাবে)':'✅ সব হিসাব মিলেছে')+'</div>';
+  const ck=$('lt_chk');if(ck)ck.innerHTML='<div class="lchh">🔍 যাচাই <small>আগের + গ্রহণ − প্রেরণ = মুলতবি (তিনটাতেই) · প্রিন্টে আসে না</small></div>'+ch+'<div class="lchs'+(bad?' bd':'')+'">'+(bad?'⚠ কিছু সংখ্যা মেলেনি (না মিললেও সংরক্ষণ করা যাবে)':'✅ সব হিসাব মিলেছে')+'</div>';
   const a=$('lt_rt'),b=$('lt_st');if(a)a.textContent=bn(ltN('lt_rn')+ltN('lt_rb')+ltN('lt_rg'));if(b)b.textContent=bn(ltN('lt_sn')+ltN('lt_sgm')+ltN('lt_sga')+ltN('lt_sb'));
   ltCostLive()}
 /* ---- ডাকটিকিট খরচ (শুধু অ্যাপের ভেতরে; সাক্ষরের রিপোর্টে আসে না) ---- */
@@ -1273,7 +1303,7 @@ function ltTab(){ltCss();lsCss();const recs=(S.lt&&S.lt.recs)||{},ed=ltEdit();le
   const nav=[['e','✍ হিসাব'],['s','🗂 সংরক্ষিত'],['c','💰 খরচ']].filter(x=>x[0]!=='e'||ed).map(x=>'<button class="'+(v===x[0]?'on':'')+'" onclick="ui.ltv=\''+x[0]+'\';render()">'+x[1]+'</button>').join('');
   const wk=lsWalker();return '<div class="mgh lhd">'+lsAnimBtn(2)+'<div class="ic">📮</div><div><b>চিঠির হিসাব</b><span>গ্রহণ · প্রেরণ · মুলতবি — কেন্দ্রীয় ডেসপাচ শাখা</span></div><div class="lnav">'+nav+'</div></div>'+(wk?'<div class="lsm2">'+wk+'</div>':'')+(v==='e'?ltForm(recs):v==='c'?lcView():ltSaved(recs))}
 function ltForm(recs){
-  const d=ui.ltd||iso(new Date());if((recs||{})[d])ui.ltrev=false;
+  const d=ui.ltd||iso(new Date());ui.ltrev=(recs||{})[d]?false:ui.ltrevPref!==false;
   const df=ltDef(d),r=recs[d]||(ui.ltdraft?Object.assign({},df,ui.ltdraft,{d:d,r1:df.r1,r2:d}):df),R=ltTot(r),lk=!!recs[d]&&!(ui.ltun===d&&Date.now()-(ui.ltut||0)<9e5);
   const prev=Object.keys(recs).filter(k=>k<d).sort().pop(),pv=prev?recs[prev]:null;ui.ltpv=pv||{mn:0,mg:0,mb:0};
   const PM={mn:'po',mg:'pg',mb:'pb'},ov=k=>r[PM[k]]!=null?(+r[PM[k]]||0):(+ui.ltpv[k]||0);
@@ -1297,13 +1327,13 @@ function ltForm(recs){
   if(!pv)h+='<div class="note n2c" style="margin:4px 0">ℹ এটাই প্রথম হিসাব। এই হিসাব শুরুর আগে হাতে থাকা চিঠি "আগের" ঘরে লিখুন (বিশেষ করে আগত বাহক), নইলে হিসাব মিলবে না।</div>';
   h+='<div class="lchk" id="lt_chk"></div></fieldset>'+(recs[d]?ltWho(recs[d])+ltEd(recs[d]):'')+'</section>';
   h+='<div class="ltb">'+(lk?'<button class="p" data-a="ltun">✎ সম্পাদনা করুন</button>':'<button class="p" data-a="ltsv">💾 সংরক্ষণ</button>')+'<button data-a="ltvw">👁 প্রিভিউ</button><button data-a="ltpr">🖨 প্রিন্ট</button><button data-a="ltdoc">📄 Word</button></div><div class="sub" style="margin:4px;font-size:11px">প্রিন্টে Paper size "A4" বাছুন; "Save as PDF" দিলে পিডিএফ হবে। কে লিখেছেন তা সংরক্ষিত থাকে, প্রিন্টে আসে না।</div>';
-  h+='<div class="lgn lgc" id="lt_pnw" style="display:none"><label for="lt_pn">⏳ মুলতবি চিঠির মন্তব্য <small>— কেন পাঠানো যায়নি / দেরির কারণ · শুধু অ্যাপে সংরক্ষিত থাকবে, প্রিন্ট ও রিপোর্টে যাবে না</small></label><textarea id="lt_pn" rows="2" maxlength="600"'+(lk?' disabled':'')+' placeholder="যেমন: ঠিকানা অস্পষ্ট বলে ১০টি আটকে আছে; বিকালে পাঠানো হবে">'+esc(r.pn||'')+'</textarea></div>';
+  [['n','নরমাল','pnn'],['g','জিইপি','png'],['b','আগত বাহক','pnb']].forEach(a=>{const val=r[a[2]]||(a[0]==='n'&&r.pn&&!r.png&&!r.pnb?r.pn:'');h+='<div class="lgn lgc" id="lt_pnw_'+a[0]+'" style="display:none"><label for="lt_pn_'+a[0]+'">⏳ '+a[1]+' চিঠির মুলতবির মন্তব্য <small>— কেন পাঠানো যায়নি / দেরির কারণ · শুধু অ্যাপে থাকবে, প্রিন্ট ও রিপোর্টে যাবে না</small></label><textarea id="lt_pn_'+a[0]+'" rows="2" maxlength="600"'+(lk?' disabled':'')+' placeholder="যেমন: ঠিকানা অস্পষ্ট বলে ১০টি আটকে আছে; বিকালে পাঠানো হবে">'+esc(val)+'</textarea></div>'});
   h+='<div class="lgn lgc"><label for="lt_gn">📝 নোট <small>— ঐচ্ছিক · না লিখলে অটো নোট আসবে</small></label><textarea id="lt_gn" oninput="ltNoteUp()" rows="2" maxlength="600"'+(lk?' disabled':'')+' placeholder="যেমন: গতকাল বিকালের পর জিইপি ২০টি এসেছে; আজ সকালে ৫০টি পাঠানো হয়েছে">'+esc(r.gn||'')+'</textarea><div class="ltan" id="lt_gna" style="display:none"></div><div class="lgb"><span>নোট ও অতিরিক্ত তথ্যসহ আলাদা কপি:</span><button class="mini" data-a="ltin">📋 অফিস কপি দেখুন</button><button class="mini" data-a="ltinp">🖨 অফিস কপি প্রিন্ট</button></div></div>';
   setTimeout(ltCalc,0);return h}
 function ltCard(k,recs){const x=recs[k],T=ltTot(x),c=ltCost(x),pd2=(+x.mn||0)+(+x.mg||0)+(+x.mb||0),au=ltAutoNote(x);
   return '<div class="lsc lsc2"><div class="lsc1">'+ltCal(k)+'<div class="lsci"><div class="lsd"><b>'+fd(k)+'</b><small>'+wkdn(k)+'</small></div><div class="lsch"><span>📥 '+bn(T.rt)+'</span><span>📤 '+bn(T.st)+'</span><span>⏳ '+bn(pd2)+'</span>'+(c.c?'<span class="g">'+ltMoney(c.c)+'</span>':'')+'</div></div></div>'
   +'<div class="lsca2"><button class="mini" data-a="ltop" data-d="'+k+'">✎</button><button class="mini" data-a="ltpr" data-d="'+k+'">🖨</button><button class="mini" data-a="ltdoc" data-d="'+k+'">📄</button><button class="mini" data-a="ltrm" data-d="'+k+'">🗑</button><button class="mini lsof" data-a="ltinps" data-d="'+k+'">🏢 অফিস কপি</button><button class="mini lsmr" onclick="this.closest(\'.lsc\').classList.toggle(\'lso\')">ℹ বিস্তারিত</button></div>'
-  +(x.gn?'<div class="ltnt"><b>নোট:</b> '+esc(x.gn)+'</div>':'')+(x.pn?'<div class="ltnt"><b>⏳ মুলতবির মন্তব্য:</b> '+esc(x.pn)+'</div>':'')
+  +(x.gn?'<div class="ltnt"><b>নোট:</b> '+esc(x.gn)+'</div>':'')+[['pnn','নরমাল'],['png','জিইপি'],['pnb','আগত বাহক'],['pn','মুলতবি']].map(p=>x[p[0]]?'<div class="ltnt"><b>⏳ '+p[1]+' চিঠির মন্তব্য:</b> '+esc(x[p[0]])+'</div>':'').join('')
   +'<div class="lsx2">'+(au?'<div class="ltnt au ex"><b>অটো নোট:</b> '+esc(au)+'</div>':'')+ltWhoC(x)+ltEd(x)+'</div></div>'}
 function ltCalView(recs){const ym=ui.ltcm||iso(new Date()).slice(0,7),Y=+ym.slice(0,4),M=+ym.slice(5,7),first=new Date(Y,M-1,1).getDay(),nd=new Date(Y,M,0).getDate(),today=iso(new Date()),sel=ui.ltcd||'',T=lsAgg(ym);
   let h='<div class="kvm"><button class="mini" onclick="ui.ltcm=lsShift(-1,\''+ym+'\');ui.ltcd=\'\';render()">◀</button><b>'+lsYM(ym)+'</b><button class="mini" onclick="ui.ltcm=lsShift(1,\''+ym+'\');ui.ltcd=\'\';render()">▶</button></div><div class="kvg">';
@@ -1358,11 +1388,11 @@ function lsTab(){lsCss();const ym=lsCur(),T=lsAgg(ym),avg=T.days?Math.round(T.st
   return h}
 function lsSlides(){lsCss();const ym=lsCur(),T=lsAgg(ym),six=lsSix(ym),avg=T.days?Math.round(T.st/T.days):0,k=(t,n)=>'<div><small>'+t+'</small><b data-n="'+n+'">'+bn(n)+'</b></div>';
   const list=['<h1>কেন্দ্রীয় ডেসপাচ শাখা, পুলিশ হেডকোয়ার্টার্স</h1><h1 style="font-size:clamp(20px,4vw,34px)">চিঠির মাসিক পরিসংখ্যান</h1><h1 style="color:#fbbf24">'+lsYM(ym)+'</h1>','<h1>এক নজরে '+lsYM(ym)+'</h1><div class="lsk">'+k('মোট গ্রহণ',T.rt)+k('মোট প্রেরণ',T.st)+k('সর্বশেষ মুলতবি',T.mp)+k('প্রতি হিসাবে গড় প্রেরণ',avg)+'</div><p>হিসাবের দিন: '+bn(T.days)+(T.best?' · সবচেয়ে ব্যস্ত দিন: '+fd(T.best.d)+' ('+bn(T.best.b)+' টি)':'')+'</p>','<h1>কোন দিন কত চিঠি</h1>'+lsBars(T.rows,1),'<h1>চিঠির ধরন অনুযায়ী</h1><div style="text-align:left">'+lsMeters(T)+'</div>','<h1>গত ৬ মাসের তুলনা</h1>'+lsBars(six,1)];
-  window.lsSl={i:0,list:list};const o=document.createElement('div');o.id='lsov';o.innerHTML='<div class="lsh"><span>📊 চিঠির পরিসংখ্যান</span><span>'+lsAnimBtn(1)+'<button onclick="lsFs()">⛶</button><button onclick="lsClose()">✕</button></span></div><div id="lsbody"></div><div class="lsnav"><button onclick="lsGo(-1)">◀</button><span id="lspg"></span><button onclick="lsGo(1)">▶</button></div>'+lsWalker();document.body.appendChild(o);document.addEventListener('keydown',lsKey);lsGo(0)}
+  window.lsSl={i:0,list:list};const o=document.createElement('div');o.id='lsov';o.innerHTML='<div class="lsh"><span>📊 চিঠির পরিসংখ্যান</span><span>'+lsAnimBtn(1)+'<button onclick="lsFs()">⛶</button><button onclick="lsClose()">✕</button></span></div><div id="lsbody"></div><div class="lsnav"><button onclick="lsGo(-1)">◀</button><span id="lspg"></span><button onclick="lsGo(1)">▶</button></div>'+lsWalker();document.body.appendChild(o);document.addEventListener('keydown',lsKey);if(!window._lssL)window._lssL=hlPush(()=>{window._lssL=false;lsClose(1)});lsGo(0)}
 function lsGo(n){const s=window.lsSl;if(!s)return;s.i=Math.max(0,Math.min(s.list.length-1,s.i+n));const b=$('lsbody');b.innerHTML='<div class="lss">'+s.list[s.i]+'</div>';$('lspg').textContent=bn(s.i+1)+' / '+bn(s.list.length);b.querySelectorAll('[data-n]').forEach(e=>{const to=+e.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);e.textContent=bn(Math.round(to*p));if(p<1)requestAnimationFrame(f)})(t0)})}
 function lsKey(e){if(e.key==='ArrowRight'||e.key===' ')lsGo(1);else if(e.key==='ArrowLeft')lsGo(-1);else if(e.key==='Escape')lsClose()}
 function lsFs(){const e=$('lsov');if(e&&e.requestFullscreen)e.requestFullscreen().catch(()=>{})}
-function lsClose(){document.removeEventListener('keydown',lsKey);const e=$('lsov');if(e)e.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function lsClose(nb){document.removeEventListener('keydown',lsKey);const e=$('lsov');if(e)e.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(window._lssL){window._lssL=false;if(nb!==1)hlBack()}}
 function lsDBars(rows,id,bw,w,h){const n=rows.length;if(!n)return '<div class="nt">এই মাসে কোনো হিসাব নেই</div>';
   w=w||700;h=h||180;const px=30,slot=(w-px)/n,rot=slot<44,pt=rot?34:20,pb=20,y0=h-pb,mx=Math.max(1,...rows.map(r=>Math.max(r.a,r.b))),bwid=Math.max(3,Math.min(26,slot/2-3)),gc=bw?'#999':'#d5ddf2';
   let g='<defs>'+(bw?'':'<linearGradient id="ga'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8bff"/><stop offset="1" stop-color="#1b2f8f"/></linearGradient><linearGradient id="gb'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>')
@@ -1447,9 +1477,9 @@ function mgTab0(){
   if(!L.length)return h+'<div class="card sub">এখনো কাউকে মেসেঞ্জার হিসেবে চিহ্নিত করা হয়নি। সেটিংসে সদস্যের ঘরে "👮 মেসেঞ্জার" টিক দিন।</div>';
   const t=iso(new Date()),g0=S.msgr||{},isDone=w=>addD(w.date,1)<t,all=mgSim(0,(g0.start&&g0.start<=cur)?g0.start:cur,addD(cur,7*(L.length+12))),upAll=all.filter(w=>!isDone(w)),up=upAll.slice(0,10),hist=all.filter(isDone).reverse(),UN=ui.mgU?up.length:Math.min(4,up.length),HN=ui.mgH?hist.length:Math.min(4,hist.length);
   const mg2=(k,n,tot)=>(tot>4)?'<div class="row"><button onclick="ui.'+k+'='+(n>4?0:1)+';render()">'+(n>4?'⬆ কম দেখুন':'⬇ আরও '+bn(tot-n)+' টি দেখুন')+'</button></div>':'';
-  const mgRow=w=>{const s2=addD(w.date,1);return '<div class="cr" style="cursor:default"><div class="ser" style="opacity:.4">–</div><div class="cdt">'+bn(w.date.slice(8))+'/'+bn(w.date.slice(5,7))+' – '+bn(s2.slice(8))+'/'+bn(s2.slice(5,7))+'</div>'+(w.duty?avt(w.duty,26)+'<div class="cnm">'+esc(fullnm(w.duty))+'</div>':'<div class="cnm sub">কেউ নেই</div>')+'<span class="chip c2">✓ সম্পন্ন</span></div>'};
+  const mgRow=w=>{const s2=addD(w.date,1),dd=Math.round((pd(t)-pd(s2))/864e5),rc=dd>=1&&dd<=5;return '<div class="cr'+(rc?' rc rc'+dd:'')+'" style="cursor:default"><div class="ser" style="opacity:.4">–</div><div class="cdt">'+bn(w.date.slice(8))+'/'+bn(w.date.slice(5,7))+' – '+bn(s2.slice(8))+'/'+bn(s2.slice(5,7))+(rc?'<span class="rcl">'+(dd===1?'গতকাল শেষ':bn(dd)+' দিন আগে শেষ')+'</span>':'')+'</div>'+(w.duty?avt(w.duty,26)+'<div class="cnm">'+esc(fullnm(w.duty))+'</div>':'<div class="cnm sub">কেউ নেই</div>')+(rc?'<span class="chip c2"><b>✓</b></span>':'<span class="chip c3" style="opacity:.55">✓</span>')+'</div>'};
   h+='<h2>আসছে সপ্তাহগুলো</h2><div class="sub">বামের গোল নম্বর = ডিউটির ক্রমিক (১ = সবচেয়ে কাছের সপ্তাহ)</div>'+(up.length?'<div class="wlist">'+up.slice(0,UN).map((w,i)=>mgCard(w,i,cur,i+1)).join('')+'</div>'+mg2('mgU',UN,up.length):'<div class="sub">কিছু নেই</div>');
-  if(hist.length)h+='<h2>আগের ডিউটি (সম্পন্ন)</h2><div class="wlist">'+hist.slice(0,HN).map(mgRow).join('')+'</div>'+mg2('mgH',HN,hist.length);
+  if(hist.length)h+='<h2>আগের ডিউটি (সম্পন্ন)</h2><div class="wlist phist">'+hist.slice(0,HN).map(mgRow).join('')+'</div>'+mg2('mgH',HN,hist.length);
   const cnt={};hist.forEach(w=>{if(w.duty)cnt[w.duty]=(cnt[w.duty]||0)+1});
   h+='<h2>ডিউটির হিসাব</h2><div class="card tw"><table><tr><th>ক্রম</th><th>নাম</th><th>সম্পন্ন (সপ্তাহ)</th><th>পরবর্তী ডিউটি</th></tr>'+L.map((id,i)=>{const nx=upAll.find(w=>w.duty===id);return '<tr><td>'+bn(i+1)+'</td><td><span class="ia">'+avt(id,22)+'<span data-a="prof" data-id="'+id+'" class="lk2">'+esc(fullnm(id))+'</span></span></td><td>'+bn(cnt[id]||0)+'</td><td>'+(nx?fd(nx.date)+(t>=nx.date&&t<=addD(nx.date,1)?' (এই সপ্তাহ)':''):'—')+'</td></tr>'}).join('')+'</table></div>';
   if(ed)h+='<div class="card"><div class="ct" style="font-size:15px">🔁 মেসেঞ্জারদের ক্রম</div>'+L.map((id,i)=>'<div class="cr">'+avt(id,26)+'<div class="cnm">'+bn(i+1)+'. '+esc(fullnm(id))+'</div><button class="mini" data-a="mgup" data-id="'+id+'">▲</button><button class="mini" data-a="mgdn" data-id="'+id+'">▼</button></div>').join('')+'<div class="sub">ছুটিতে বা অনুপস্থিত থাকলে পরের জন নিজে থেকে বদলি হন।</div></div>';
@@ -1530,7 +1560,7 @@ document.addEventListener('click',e=>{
       S.sporder=sw(S.sporder);S.morder=sw(S.morder);if(S.msgr&&S.msgr.ord)S.msgr.ord=sw(S.msgr.ord);
       setDuty(p,false);p.gone=true;S.people.push(np);ui.setOpen=nid;render()},
     mgup(){mgMove(b.dataset.id,-1)},mgdn(){mgMove(b.dataset.id,1)},mgab(){mgAbsent(d,b.dataset.id)},mgrs(){mgReset(d)},
-    ntf(){enableNotif(false)},selfatt(){selfAtt(b.dataset.k,b)},ntfask(){ui.dlg=null;render();enableNotif(false)},pn(){ntfPerson(b.dataset.id,b.dataset.m,b.dataset.t,b,b.dataset.mk,b.dataset.md)},ntfall(){ntfAll(b.dataset.m,b.dataset.t,b)},bcn(){ntfBc(b)},tab(){ui.tab=b.dataset.t;render()},open(){ui.open=ui.open===d?null:d;render()},nbmore(){const q=[...document.querySelectorAll('.nbx,.nbx .nl')].map(e=>[e,e.scrollTop]);ui.nbN=(ui.nbN||5)+5;render();q.forEach(a=>{const e=a[0].isConnected?a[0]:(a[0].classList.contains('nl')?document.querySelector('.nbx .nl'):document.querySelector('.nbx'));if(e)e.scrollTop=a[1]})},ntgl(){ntgToggle()},set(){ui.showSet=!ui.showSet;render()},ordt(){ui.ord=!ui.ord;render()},spot(){ui.sord=!ui.sord;render()},
+    ntf(){enableNotif(false)},selfatt(){selfAtt(b.dataset.k,b)},ntfask(){ui.dlg=null;render();enableNotif(false)},pn(){ntfPerson(b.dataset.id,b.dataset.m,b.dataset.t,b,b.dataset.mk,b.dataset.md)},ntfall(){ntfAll(b.dataset.m,b.dataset.t,b)},bcn(){ntfBc(b)},tab(){ui.tab=b.dataset.t;ui.cxN=ui.cxH=(b.dataset.t==='h');render()},cxn(){if(innerWidth>959)return;ui.cxN=!cxE(ui.cxN);render()},cxh(){if(innerWidth>959)return;ui.cxH=!cxE(ui.cxH);render()},open(){ui.open=ui.open===d?null:d;render()},nbmore(){const q=[...document.querySelectorAll('.nbx,.nbx .nl')].map(e=>[e,e.scrollTop]);ui.nbN=(ui.nbN||5)+5;render();q.forEach(a=>{const e=a[0].isConnected?a[0]:(a[0].classList.contains('nl')?document.querySelector('.nbx .nl'):document.querySelector('.nbx'));if(e)e.scrollTop=a[1]})},ntgl(){ntgToggle()},set(){ui.showSet=!ui.showSet;render()},ordt(){ui.ord=!ui.ord;render()},spot(){ui.sord=!ui.sord;render()},
     prof(){ui.dlg={k:'prof',id:b.dataset.id};render()},dno(){ui.dlg=null;setTimeout(render,0)},nbox(){try{ui.nprev=+(localStorage.getItem(ntcSeenKey())||0)}catch(e){ui.nprev=0}ui.nbN=5;ui.dlg={k:'nbox'};ntcMarkSeen();render()},
     call(){ui.dlg={k:'call',n:b.dataset.cn,p:b.dataset.p};render()},
     ccopy(){const m=$('cmsg'),n=ui.dlg.n.replace(/^\+88/,'');try{navigator.clipboard.writeText(n).then(()=>{m.textContent='নম্বর কপি হয়েছে'},()=>{m.textContent='নম্বরটি চেপে ধরে কপি করুন'})}catch(x){m.textContent='নম্বরটি চেপে ধরে কপি করুন'}},
@@ -1834,6 +1864,10 @@ async function wlOn(){try{if(wlWant()&&('wakeLock' in navigator)&&!wlk&&document
 function setWl(on){try{localStorage.setItem('wl',on?'1':'0')}catch(e){}if(on)wlOn();else if(wlk){try{wlk.release()}catch(e){}wlk=null}}
 try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.ntf)setTimeout(()=>{_ntfPend=Date.now();ntfTry()},1500)})}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wlOn();setTimeout(()=>{try{if(typeof NTC!=='undefined'&&NTC&&NTC.length&&ntcUnseen()>0&&Date.now()-(NTC[0].t||0)<180000&&!ui.dlg){_ntfPend=Date.now();ntfTry()}}catch(e){}},1200)}});
+(function(){let tm=0,sx=0,sy=0;const B=()=>document.body,on=()=>B().classList.add('selon'),off=()=>B().classList.remove('selon');
+document.addEventListener('touchstart',e=>{clearTimeout(tm);const t=e.touches[0];if(!t)return;sx=t.clientX;sy=t.clientY;const g=window.getSelection&&getSelection();if(!g||g.isCollapsed)off();tm=setTimeout(on,280)},{passive:true});
+document.addEventListener('touchmove',e=>{const t=e.touches[0];if(t&&(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10))clearTimeout(tm)},{passive:true});
+['touchend','touchcancel'].forEach(n=>document.addEventListener(n,()=>clearTimeout(tm),{passive:true}));})();
 document.addEventListener('click',e=>{try{if(ui.dlg||document.querySelector('#gx,#nx,#ltov,#lsov,#lsprov'))return;const t=e.target;if(!t||!t.closest)return;const b=t.closest('[data-a]');if(b&&['xw','xs','open'].indexOf(b.dataset.a)>-1)return;if(t.closest('.xo,input,select,textarea,label,summary,details,a,[contenteditable]'))return;let ch=false;['xw','xs'].forEach(m=>Object.keys(ui[m]).forEach(k=>{if(ui[m][k]===true){delete ui[m][k];ch=true}}));if(ui.open){ui.open=null;ch=true}if(ch)render()}catch(x){}});
 document.addEventListener('click',()=>{wlOn()});
 wlOn();
